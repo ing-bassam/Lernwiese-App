@@ -51,13 +51,13 @@ und kann gelöscht werden (wartet auf Karims OK).
 
 - `claude/uebergabe-verbesserungsplan` – Entwurfs-PR #3: `UEBERGABE.md`, `VERBESSERUNGSPLAN.md`, `skills/`,
   CI ignoriert `skills/**`. Kein App-Code geändert.
-- `claude/fehlerbehebung-1` – Entwurfs-PR #4: behebt F1–F4, F8–F10 (Prüfung über „Build & Test“ am PR;
+- `claude/fehlerbehebung-1` – Entwurfs-PR #4: behebt F1–F4, F6, F8–F10 (Prüfung über „Build & Test“ am PR;
   F3/F4 nur auf echtem Gerät per TestFlight überprüfbar).
 
 ## 3. Bekannte Fehler und offene Punkte
 
 Aus einer Code-Durchsicht am 05.12.2026 (gelesen, nicht kompiliert; F1–F3 selbst nachgeprüft).
-**F1–F4 und F8–F10 sind in PR #4 behoben (noch nicht gemergt).** Offen: F5 (Entscheidung), F6, F7.
+**F1–F4, F6 und F8–F10 sind in PR #4 behoben (noch nicht gemergt).** Offen: F5 (Entscheidung), F7.
 
 | # | Fehler | Stelle | Schwere |
 | --- | --- | --- | --- |
@@ -145,7 +145,7 @@ nie umbenennen – Sterne und ausgeblendete Spiele hängen daran. Store-Text „
 ## 7. Nächste Schritte
 
 1. Karim: Status von Version 1.0 in App Store Connect nachsehen und mitteilen.
-2. PR #4 (Fehler F1–F4, F8–F10) prüfen lassen und nach Karims OK mergen; danach F6, F5 nach Karims Entscheidung.
+2. PR #4 (Fehler F1–F4, F6, F8–F10) prüfen lassen und nach Karims OK mergen; F5 nach Karims Entscheidung.
 3. Versionsnummer im Release-Ablauf einstellbar machen (für 1.1).
 4. Danach Plan in `VERBESSERUNGSPLAN.md` nach Karims Prioritäten abarbeiten.
 

@@ -3,7 +3,7 @@ name: Build & Test
 on:
   push:
     branches: [main]
-    paths-ignore: ["docs/**", "fastlane/**", "**.md", "scripts/setup_apple_key.command"]
+    paths-ignore: ["docs/**", "fastlane/**", "skills/**", "**.md", "scripts/setup_apple_key.command"]
   pull_request:
   workflow_dispatch:
 

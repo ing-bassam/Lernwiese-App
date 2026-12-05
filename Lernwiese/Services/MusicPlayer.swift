@@ -48,6 +48,11 @@ final class MusicPlayer {
                                                queue: .main) { [weak self] note in
             self?.handleInterruption(note)
         }
+        // Headphones or Bluetooth plugged in or out: the system stops the engine, so start it again.
+        NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange, object: engine,
+                                               queue: .main) { [weak self] _ in
+            self?.startMood()
+        }
         renderQueue.async { [weak self] in
             guard let self else { return }
             var rendered: [String: AVAudioPCMBuffer] = [:]
@@ -74,8 +79,10 @@ final class MusicPlayer {
     }
 
     /// Called by the settings when music is switched on or off or the volume changes.
+    /// A pure volume change only adjusts the volume, so moving the slider does not restart the song.
     func settingsChanged() {
         applyVolume()
+        if settings.musicEnabled, mood.song != nil, engine.isRunning, musicNode.isPlaying { return }
         startMood()
     }
 

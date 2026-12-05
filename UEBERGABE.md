@@ -138,7 +138,7 @@ nie umbenennen – Sterne und ausgeblendete Spiele hängen daran. Store-Text „
 | bis 11/2026 | App-Store-Kategorie Bildung, zweite Kategorie Spiele › Familie; Kids-Kategorie |
 | bis 11/2026 | Eigene Musik statt fremder Audiodateien; Bildschirmzeit nach AWMF-Leitlinie |
 | 05.12.2026 | Auftrag: Bestandsaufnahme, Übergabe, Verbesserungsplan, Skills laden; Grafiken mit Higgsfield erst nach Kostennennung |
-| 05.12.2026 | Sitzungen in der Claude-Seitenleiste übersichtlich halten (Titel „App · …“, Schlagwort „Apps“) |
+| 05.12.2026 | Sitzungen in der Claude-Seitenleiste übersichtlich halten: Titel beginnt mit der Gruppe („App ·“, „BIB-Software ·“, „Website ·“, „Büro ·“, „IT ·“, „Claude ·“), dazu das gleichnamige Schlagwort (bei Apps: „Apps“). Neue Lernwiese-Sitzungen: „App · Lernwiese – …“ |
 
 *Offene Grundsatzfragen an Karim (gestellt am 05.12.2026, Antworten hier eintragen):* siehe Abschnitt 8.
 

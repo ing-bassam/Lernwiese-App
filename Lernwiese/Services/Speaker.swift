@@ -1,4 +1,5 @@
 import AVFoundation
+import UIKit
 
 /// Reads tasks and answers aloud with the most natural German voice on the device. Runs entirely on the device.
 final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
@@ -59,6 +60,11 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
     func say(_ text: String, interrupt: Bool = true) {
         let settings = AppSettings.shared
         guard settings.speechEnabled, !settings.isDemo, !text.isEmpty else { return }
+        // With VoiceOver on, two voices would talk at once: hand the text to VoiceOver instead.
+        if UIAccessibility.isVoiceOverRunning {
+            UIAccessibility.post(notification: .announcement, argument: text)
+            return
+        }
         speak(text, interrupt: interrupt)
     }
 

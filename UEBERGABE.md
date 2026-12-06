@@ -75,7 +75,8 @@ PR #3 und PR #4 sind mit Karims OK (06.12.2026) in `main` gemergt.
 | Schritt | Was | Stand |
 | --- | --- | --- |
 | 1 | Zentrale App-Sprache, Stimme und Datumsformat sprachabhängig | erledigt (`AppLanguage`) |
-| 2 | Oberflächentexte (`Text("…")`, Knöpfe, Eltern-Bereich) in einen String-Katalog `Localizable.xcstrings`, Deutsch als Quelle | offen |
+| 2a | Bestandsliste aller Texte: `python3 scripts/collect_texts.py` erzeugt `i18n/texte_de.tsv` (Art UI/INHALT, Datei, Zeile, Deutsch) – Stand 06.12.: 684 Texte, davon 68 Oberfläche, 616 Spielinhalt | erledigt |
+| 2b | Oberflächentexte in einen String-Katalog `Localizable.xcstrings`, Deutsch als Quelle. **Erst zusammen mit Schritt 3 ausliefern:** sobald der Katalog eine arabische Übersetzung enthält, meldet iOS die App als arabisch (`AppLanguage.current`), die Spielinhalte wären dann aber noch deutsch | offen |
 | 3 | Inhalte sprachabhängig: Tiere, Futter, Jahreszeiten usw. stehen heute mit deutscher Grammatik (Artikel, Mehrzahl) in `Content.swift`/`RoundFactory`. Plan: je Sprache eigene Inhaltsdatei mit Namen, Satzbausteinen und Mehrzahlregeln; Emoji und Spiel-Logik bleiben gemeinsam | offen, größter Teil |
 | 4 | Rechts-nach-links: SwiftUI spiegelt `HStack` automatisch; prüfen müssen wir `.offset`/`.position`-Layouts (Wiese, Sterne), Pfeile bei „Was kommt danach?“ und „Muster legen“ (Leserichtung!) | offen |
 | 5 | Arabisch: levantinisch, kindgerecht, einfache Wörter. **Achtung:** iOS hat keine levantinische Stimme, nur Hocharabisch (`ar-001`) – Texte zum Vorlesen daher eher einfaches Hocharabisch mit levantinischen Wörtern, wo es natürlich klingt. Übersetzung von einer Muttersprachlerin/einem Muttersprachler prüfen lassen | offen |

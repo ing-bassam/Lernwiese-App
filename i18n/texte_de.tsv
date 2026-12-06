@@ -1,0 +1,685 @@
+art	datei	zeile	deutsch
+INHALT	Lernwiese/Models/Content.swift	22	Hier ist \(one)
+INHALT	Lernwiese/Models/Content.swift	22	Hier sind \(number) \(plural)
+INHALT	Lernwiese/Models/Content.swift	102	Marienkäfer
+INHALT	Lernwiese/Models/Content.swift	102	ein Marienkäfer
+INHALT	Lernwiese/Models/Content.swift	103	krabbelt weg
+INHALT	Lernwiese/Models/Content.swift	103	krabbeln weg
+INHALT	Lernwiese/Models/Content.swift	104	Apfel
+INHALT	Lernwiese/Models/Content.swift	104	Äpfel
+INHALT	Lernwiese/Models/Content.swift	104	ein Apfel
+INHALT	Lernwiese/Models/Content.swift	105	wird gegessen
+INHALT	Lernwiese/Models/Content.swift	105	werden gegessen
+INHALT	Lernwiese/Models/Content.swift	106	Fisch
+INHALT	Lernwiese/Models/Content.swift	106	Fische
+INHALT	Lernwiese/Models/Content.swift	106	ein Fisch
+INHALT	Lernwiese/Models/Content.swift	107	schwimmt weg
+INHALT	Lernwiese/Models/Content.swift	107	schwimmen weg
+INHALT	Lernwiese/Models/Content.swift	108	Blume
+INHALT	Lernwiese/Models/Content.swift	108	Blumen
+INHALT	Lernwiese/Models/Content.swift	108	eine Blume
+INHALT	Lernwiese/Models/Content.swift	109	wird gepflückt
+INHALT	Lernwiese/Models/Content.swift	109	werden gepflückt
+INHALT	Lernwiese/Models/Content.swift	110	Küken
+INHALT	Lernwiese/Models/Content.swift	110	ein Küken
+INHALT	Lernwiese/Models/Content.swift	111	läuft weg
+INHALT	Lernwiese/Models/Content.swift	111	laufen weg
+INHALT	Lernwiese/Models/Content.swift	112	Schmetterling
+INHALT	Lernwiese/Models/Content.swift	112	Schmetterlinge
+INHALT	Lernwiese/Models/Content.swift	112	ein Schmetterling
+INHALT	Lernwiese/Models/Content.swift	113	fliegt weg
+INHALT	Lernwiese/Models/Content.swift	113	fliegen weg
+INHALT	Lernwiese/Models/Content.swift	114	Erdbeere
+INHALT	Lernwiese/Models/Content.swift	114	Erdbeeren
+INHALT	Lernwiese/Models/Content.swift	114	eine Erdbeere
+INHALT	Lernwiese/Models/Content.swift	116	Schnecke
+INHALT	Lernwiese/Models/Content.swift	116	Schnecken
+INHALT	Lernwiese/Models/Content.swift	116	eine Schnecke
+INHALT	Lernwiese/Models/Content.swift	117	kriecht weg
+INHALT	Lernwiese/Models/Content.swift	117	kriechen weg
+INHALT	Lernwiese/Models/Content.swift	118	Ente
+INHALT	Lernwiese/Models/Content.swift	118	Enten
+INHALT	Lernwiese/Models/Content.swift	118	eine Ente
+INHALT	Lernwiese/Models/Content.swift	119	watschelt weg
+INHALT	Lernwiese/Models/Content.swift	119	watscheln weg
+INHALT	Lernwiese/Models/Content.swift	120	Kastanie
+INHALT	Lernwiese/Models/Content.swift	120	Kastanien
+INHALT	Lernwiese/Models/Content.swift	120	eine Kastanie
+INHALT	Lernwiese/Models/Content.swift	121	wird eingesammelt
+INHALT	Lernwiese/Models/Content.swift	121	werden eingesammelt
+INHALT	Lernwiese/Models/Content.swift	126	Wald
+INHALT	Lernwiese/Models/Content.swift	126	im Wald
+INHALT	Lernwiese/Models/Content.swift	127	Meer
+INHALT	Lernwiese/Models/Content.swift	127	im Meer
+INHALT	Lernwiese/Models/Content.swift	128	Bauernhof
+INHALT	Lernwiese/Models/Content.swift	128	auf dem Bauernhof
+INHALT	Lernwiese/Models/Content.swift	129	Dschungel
+INHALT	Lernwiese/Models/Content.swift	129	im Dschungel
+INHALT	Lernwiese/Models/Content.swift	130	Savanne
+INHALT	Lernwiese/Models/Content.swift	130	in der Savanne
+INHALT	Lernwiese/Models/Content.swift	131	Eis und Schnee
+INHALT	Lernwiese/Models/Content.swift	131	im Eis und Schnee
+INHALT	Lernwiese/Models/Content.swift	141	Fuchs
+INHALT	Lernwiese/Models/Content.swift	141	der Fuchs
+INHALT	Lernwiese/Models/Content.swift	142	Hirsch
+INHALT	Lernwiese/Models/Content.swift	142	der Hirsch
+INHALT	Lernwiese/Models/Content.swift	143	Eichhörnchen
+INHALT	Lernwiese/Models/Content.swift	143	das Eichhörnchen
+INHALT	Lernwiese/Models/Content.swift	144	Igel
+INHALT	Lernwiese/Models/Content.swift	144	der Igel
+INHALT	Lernwiese/Models/Content.swift	145	Eule
+INHALT	Lernwiese/Models/Content.swift	145	die Eule
+INHALT	Lernwiese/Models/Content.swift	146	Wildschwein
+INHALT	Lernwiese/Models/Content.swift	146	das Wildschwein
+INHALT	Lernwiese/Models/Content.swift	147	Dachs
+INHALT	Lernwiese/Models/Content.swift	147	der Dachs
+INHALT	Lernwiese/Models/Content.swift	148	Wal
+INHALT	Lernwiese/Models/Content.swift	148	der Wal
+INHALT	Lernwiese/Models/Content.swift	149	Delfin
+INHALT	Lernwiese/Models/Content.swift	149	der Delfin
+INHALT	Lernwiese/Models/Content.swift	150	Krake
+INHALT	Lernwiese/Models/Content.swift	150	der Krake
+INHALT	Lernwiese/Models/Content.swift	151	Krabbe
+INHALT	Lernwiese/Models/Content.swift	151	die Krabbe
+INHALT	Lernwiese/Models/Content.swift	152	Hai
+INHALT	Lernwiese/Models/Content.swift	152	der Hai
+INHALT	Lernwiese/Models/Content.swift	153	Kuh
+INHALT	Lernwiese/Models/Content.swift	153	die Kuh
+INHALT	Lernwiese/Models/Content.swift	154	Schwein
+INHALT	Lernwiese/Models/Content.swift	154	das Schwein
+INHALT	Lernwiese/Models/Content.swift	155	Schaf
+INHALT	Lernwiese/Models/Content.swift	155	das Schaf
+INHALT	Lernwiese/Models/Content.swift	156	Huhn
+INHALT	Lernwiese/Models/Content.swift	156	das Huhn
+INHALT	Lernwiese/Models/Content.swift	157	Pferd
+INHALT	Lernwiese/Models/Content.swift	157	das Pferd
+INHALT	Lernwiese/Models/Content.swift	158	Ziege
+INHALT	Lernwiese/Models/Content.swift	158	die Ziege
+INHALT	Lernwiese/Models/Content.swift	159	Affe
+INHALT	Lernwiese/Models/Content.swift	159	der Affe
+INHALT	Lernwiese/Models/Content.swift	160	Papagei
+INHALT	Lernwiese/Models/Content.swift	160	der Papagei
+INHALT	Lernwiese/Models/Content.swift	161	Gorilla
+INHALT	Lernwiese/Models/Content.swift	161	der Gorilla
+INHALT	Lernwiese/Models/Content.swift	162	Faultier
+INHALT	Lernwiese/Models/Content.swift	162	das Faultier
+INHALT	Lernwiese/Models/Content.swift	163	Löwe
+INHALT	Lernwiese/Models/Content.swift	163	der Löwe
+INHALT	Lernwiese/Models/Content.swift	164	Giraffe
+INHALT	Lernwiese/Models/Content.swift	164	die Giraffe
+INHALT	Lernwiese/Models/Content.swift	165	Zebra
+INHALT	Lernwiese/Models/Content.swift	165	das Zebra
+INHALT	Lernwiese/Models/Content.swift	166	Nashorn
+INHALT	Lernwiese/Models/Content.swift	166	das Nashorn
+INHALT	Lernwiese/Models/Content.swift	167	Pinguin
+INHALT	Lernwiese/Models/Content.swift	167	der Pinguin
+INHALT	Lernwiese/Models/Content.swift	168	Eisbär
+INHALT	Lernwiese/Models/Content.swift	168	der Eisbär
+INHALT	Lernwiese/Models/Content.swift	172	Hase
+INHALT	Lernwiese/Models/Content.swift	172	Möhre
+INHALT	Lernwiese/Models/Content.swift	173	Der Hase knabbert gern Möhren.
+INHALT	Lernwiese/Models/Content.swift	174	Banane
+INHALT	Lernwiese/Models/Content.swift	175	Der Affe isst gern Bananen.
+INHALT	Lernwiese/Models/Content.swift	176	Nuss
+INHALT	Lernwiese/Models/Content.swift	177	Das Eichhörnchen sammelt Nüsse für den Winter.
+INHALT	Lernwiese/Models/Content.swift	178	Panda
+INHALT	Lernwiese/Models/Content.swift	178	Bambus
+INHALT	Lernwiese/Models/Content.swift	179	Der Panda frisst fast nur Bambus.
+INHALT	Lernwiese/Models/Content.swift	180	Biene
+INHALT	Lernwiese/Models/Content.swift	180	Blüte
+INHALT	Lernwiese/Models/Content.swift	181	Die Biene holt süßen Nektar aus den Blüten.
+INHALT	Lernwiese/Models/Content.swift	182	Gras
+INHALT	Lernwiese/Models/Content.swift	183	Die Kuh frisst Gras auf der Weide.
+INHALT	Lernwiese/Models/Content.swift	184	Bär
+INHALT	Lernwiese/Models/Content.swift	184	Honig
+INHALT	Lernwiese/Models/Content.swift	185	Der Bär nascht gern Honig.
+INHALT	Lernwiese/Models/Content.swift	187	Der Pinguin fängt Fische im Meer.
+INHALT	Lernwiese/Models/Content.swift	188	Frosch
+INHALT	Lernwiese/Models/Content.swift	188	Fliege
+INHALT	Lernwiese/Models/Content.swift	189	Der Frosch fängt Fliegen mit seiner langen Zunge.
+INHALT	Lernwiese/Models/Content.swift	190	Maus
+INHALT	Lernwiese/Models/Content.swift	190	Körner
+INHALT	Lernwiese/Models/Content.swift	191	Die Maus knabbert gern Körner.
+INHALT	Lernwiese/Models/Content.swift	193	Der Igel frisst Schnecken und Käfer.
+INHALT	Lernwiese/Models/Content.swift	194	Raupe
+INHALT	Lernwiese/Models/Content.swift	194	Blatt
+INHALT	Lernwiese/Models/Content.swift	195	Die Raupe frisst viele Blätter.
+INHALT	Lernwiese/Models/Content.swift	199	von der Kuh
+INHALT	Lernwiese/Models/Content.swift	199	Kalb
+INHALT	Lernwiese/Models/Content.swift	200	vom Pferd
+INHALT	Lernwiese/Models/Content.swift	200	Fohlen
+INHALT	Lernwiese/Models/Content.swift	201	vom Schaf
+INHALT	Lernwiese/Models/Content.swift	201	Lamm
+INHALT	Lernwiese/Models/Content.swift	202	vom Schwein
+INHALT	Lernwiese/Models/Content.swift	202	Ferkel
+INHALT	Lernwiese/Models/Content.swift	203	Hund
+INHALT	Lernwiese/Models/Content.swift	203	vom Hund
+INHALT	Lernwiese/Models/Content.swift	203	Welpe
+INHALT	Lernwiese/Models/Content.swift	204	Katze
+INHALT	Lernwiese/Models/Content.swift	204	von der Katze
+INHALT	Lernwiese/Models/Content.swift	204	Kätzchen
+INHALT	Lernwiese/Models/Content.swift	205	vom Huhn
+INHALT	Lernwiese/Models/Content.swift	206	von der Ziege
+INHALT	Lernwiese/Models/Content.swift	206	Zicklein
+INHALT	Lernwiese/Models/Content.swift	207	vom Frosch
+INHALT	Lernwiese/Models/Content.swift	207	Kaulquappe
+INHALT	Lernwiese/Models/Content.swift	208	vom Schmetterling
+INHALT	Lernwiese/Models/Content.swift	214	Frühling
+INHALT	Lernwiese/Models/Content.swift	215	Sommer
+INHALT	Lernwiese/Models/Content.swift	216	Herbst
+INHALT	Lernwiese/Models/Content.swift	217	Winter
+INHALT	Lernwiese/Models/Content.swift	221	Tulpe
+INHALT	Lernwiese/Models/Content.swift	221	die Tulpe
+INHALT	Lernwiese/Models/Content.swift	222	Im Frühling blühen die Tulpen.
+INHALT	Lernwiese/Models/Content.swift	223	das Küken
+INHALT	Lernwiese/Models/Content.swift	224	Im Frühling schlüpfen viele Küken.
+INHALT	Lernwiese/Models/Content.swift	225	Kirschblüte
+INHALT	Lernwiese/Models/Content.swift	225	die Kirschblüte
+INHALT	Lernwiese/Models/Content.swift	226	Im Frühling blühen die Kirschbäume.
+INHALT	Lernwiese/Models/Content.swift	227	Keimling
+INHALT	Lernwiese/Models/Content.swift	227	der Keimling
+INHALT	Lernwiese/Models/Content.swift	228	Im Frühling wachsen überall neue Pflanzen.
+INHALT	Lernwiese/Models/Content.swift	229	Eis
+INHALT	Lernwiese/Models/Content.swift	229	das Eis
+INHALT	Lernwiese/Models/Content.swift	230	Im Sommer ist es heiß. Ein Eis kühlt schön ab.
+INHALT	Lernwiese/Models/Content.swift	231	Strand
+INHALT	Lernwiese/Models/Content.swift	231	der Strand
+INHALT	Lernwiese/Models/Content.swift	232	Im Sommer kannst du am Strand spielen.
+INHALT	Lernwiese/Models/Content.swift	233	Badeanzug
+INHALT	Lernwiese/Models/Content.swift	233	der Badeanzug
+INHALT	Lernwiese/Models/Content.swift	234	Im Sommer gehen wir schwimmen.
+INHALT	Lernwiese/Models/Content.swift	235	Wassermelone
+INHALT	Lernwiese/Models/Content.swift	235	die Wassermelone
+INHALT	Lernwiese/Models/Content.swift	236	Im Sommer schmeckt eine kühle Wassermelone.
+INHALT	Lernwiese/Models/Content.swift	237	Sonnenblume
+INHALT	Lernwiese/Models/Content.swift	237	die Sonnenblume
+INHALT	Lernwiese/Models/Content.swift	238	Im Sommer blühen die Sonnenblumen.
+INHALT	Lernwiese/Models/Content.swift	239	Kürbis
+INHALT	Lernwiese/Models/Content.swift	239	der Kürbis
+INHALT	Lernwiese/Models/Content.swift	240	Im Herbst werden die Kürbisse geerntet.
+INHALT	Lernwiese/Models/Content.swift	241	die Kastanie
+INHALT	Lernwiese/Models/Content.swift	242	Im Herbst fallen die Kastanien von den Bäumen.
+INHALT	Lernwiese/Models/Content.swift	243	Pilz
+INHALT	Lernwiese/Models/Content.swift	243	der Pilz
+INHALT	Lernwiese/Models/Content.swift	244	Im Herbst wachsen im Wald viele Pilze.
+INHALT	Lernwiese/Models/Content.swift	245	Drachen
+INHALT	Lernwiese/Models/Content.swift	245	der Drachen
+INHALT	Lernwiese/Models/Content.swift	246	Im Herbst ist es windig. Dann steigen die Drachen.
+INHALT	Lernwiese/Models/Content.swift	247	Laub
+INHALT	Lernwiese/Models/Content.swift	247	das bunte Laub
+INHALT	Lernwiese/Models/Content.swift	248	Im Herbst werden die Blätter bunt und fallen herunter.
+INHALT	Lernwiese/Models/Content.swift	249	Handschuhe
+INHALT	Lernwiese/Models/Content.swift	249	die Handschuhe
+INHALT	Lernwiese/Models/Content.swift	250	Im Winter halten Handschuhe die Hände warm.
+INHALT	Lernwiese/Models/Content.swift	251	Schal
+INHALT	Lernwiese/Models/Content.swift	251	der Schal
+INHALT	Lernwiese/Models/Content.swift	252	Im Winter hält der Schal den Hals warm.
+INHALT	Lernwiese/Models/Content.swift	253	Schlitten
+INHALT	Lernwiese/Models/Content.swift	253	der Schlitten
+INHALT	Lernwiese/Models/Content.swift	254	Im Winter fährst du mit dem Schlitten den Berg hinunter.
+INHALT	Lernwiese/Models/Content.swift	255	Schneeflocke
+INHALT	Lernwiese/Models/Content.swift	255	die Schneeflocke
+INHALT	Lernwiese/Models/Content.swift	256	Im Winter fallen Schneeflocken vom Himmel.
+INHALT	Lernwiese/Models/Content.swift	257	Schlittschuh
+INHALT	Lernwiese/Models/Content.swift	257	der Schlittschuh
+INHALT	Lernwiese/Models/Content.swift	258	Im Winter kannst du auf dem Eis Schlittschuh laufen.
+INHALT	Lernwiese/Models/Content.swift	262	Regen
+INHALT	Lernwiese/Models/Content.swift	262	Es regnet.
+INHALT	Lernwiese/Models/Content.swift	263	Regenschirm
+INHALT	Lernwiese/Models/Content.swift	264	Mit dem Regenschirm bleibst du trocken.
+INHALT	Lernwiese/Models/Content.swift	265	Gummistiefel
+INHALT	Lernwiese/Models/Content.swift	266	Mit Gummistiefeln kannst du in Pfützen springen.
+INHALT	Lernwiese/Models/Content.swift	268	Sonne
+INHALT	Lernwiese/Models/Content.swift	268	Die Sonne scheint.
+INHALT	Lernwiese/Models/Content.swift	269	Sonnenbrille
+INHALT	Lernwiese/Models/Content.swift	270	Die Sonnenbrille schützt deine Augen.
+INHALT	Lernwiese/Models/Content.swift	271	Sonnenhut
+INHALT	Lernwiese/Models/Content.swift	272	Der Sonnenhut schützt deinen Kopf vor der Sonne.
+INHALT	Lernwiese/Models/Content.swift	273	Sonnencreme
+INHALT	Lernwiese/Models/Content.swift	274	Sonnencreme schützt deine Haut vor Sonnenbrand.
+INHALT	Lernwiese/Models/Content.swift	276	Schnee
+INHALT	Lernwiese/Models/Content.swift	276	Es schneit.
+INHALT	Lernwiese/Models/Content.swift	278	Handschuhe halten deine Hände warm.
+INHALT	Lernwiese/Models/Content.swift	280	Der Schal hält deinen Hals warm.
+INHALT	Lernwiese/Models/Content.swift	281	Schneemann
+INHALT	Lernwiese/Models/Content.swift	282	Aus Schnee kannst du einen Schneemann bauen.
+INHALT	Lernwiese/Models/Content.swift	284	Gewitter
+INHALT	Lernwiese/Models/Content.swift	284	Es blitzt und donnert.
+INHALT	Lernwiese/Models/Content.swift	285	Ins Haus
+INHALT	Lernwiese/Models/Content.swift	286	Bei Gewitter bist du im Haus sicher.
+INHALT	Lernwiese/Models/Content.swift	291	der Apfel
+INHALT	Lernwiese/Models/Content.swift	292	Der Apfel ist Obst. Er wächst an einem Baum.
+INHALT	Lernwiese/Models/Content.swift	293	Birne
+INHALT	Lernwiese/Models/Content.swift	293	die Birne
+INHALT	Lernwiese/Models/Content.swift	294	Die Birne ist Obst. Sie wächst an einem Baum.
+INHALT	Lernwiese/Models/Content.swift	295	die Banane
+INHALT	Lernwiese/Models/Content.swift	296	Die Banane ist Obst. Sie wächst in warmen Ländern.
+INHALT	Lernwiese/Models/Content.swift	297	die Erdbeere
+INHALT	Lernwiese/Models/Content.swift	298	Die Erdbeere ist Obst. Sie ist rot und süß.
+INHALT	Lernwiese/Models/Content.swift	299	Kirschen
+INHALT	Lernwiese/Models/Content.swift	299	die Kirschen
+INHALT	Lernwiese/Models/Content.swift	300	Kirschen sind Obst. Sie wachsen an einem Baum.
+INHALT	Lernwiese/Models/Content.swift	301	Weintrauben
+INHALT	Lernwiese/Models/Content.swift	301	die Weintrauben
+INHALT	Lernwiese/Models/Content.swift	302	Weintrauben sind Obst. Sie wachsen an langen Ranken.
+INHALT	Lernwiese/Models/Content.swift	303	Zitrone
+INHALT	Lernwiese/Models/Content.swift	303	die Zitrone
+INHALT	Lernwiese/Models/Content.swift	304	Die Zitrone ist Obst. Sie schmeckt sehr sauer.
+INHALT	Lernwiese/Models/Content.swift	305	Ananas
+INHALT	Lernwiese/Models/Content.swift	305	die Ananas
+INHALT	Lernwiese/Models/Content.swift	306	Die Ananas ist Obst. Sie wächst in warmen Ländern.
+INHALT	Lernwiese/Models/Content.swift	307	Kiwi
+INHALT	Lernwiese/Models/Content.swift	307	die Kiwi
+INHALT	Lernwiese/Models/Content.swift	308	Die Kiwi ist Obst. Innen ist sie grün.
+INHALT	Lernwiese/Models/Content.swift	309	Mandarine
+INHALT	Lernwiese/Models/Content.swift	309	die Mandarine
+INHALT	Lernwiese/Models/Content.swift	310	Die Mandarine ist Obst. Sie ist saftig und süß.
+INHALT	Lernwiese/Models/Content.swift	311	die Möhre
+INHALT	Lernwiese/Models/Content.swift	312	Die Möhre ist Gemüse. Sie wächst in der Erde.
+INHALT	Lernwiese/Models/Content.swift	313	Brokkoli
+INHALT	Lernwiese/Models/Content.swift	313	der Brokkoli
+INHALT	Lernwiese/Models/Content.swift	314	Der Brokkoli ist Gemüse. Er sieht aus wie ein kleiner Baum.
+INHALT	Lernwiese/Models/Content.swift	315	Kartoffel
+INHALT	Lernwiese/Models/Content.swift	315	die Kartoffel
+INHALT	Lernwiese/Models/Content.swift	316	Die Kartoffel ist Gemüse. Sie wächst in der Erde.
+INHALT	Lernwiese/Models/Content.swift	317	Gurke
+INHALT	Lernwiese/Models/Content.swift	317	die Gurke
+INHALT	Lernwiese/Models/Content.swift	318	Die Gurke ist Gemüse. Sie ist knackig und frisch.
+INHALT	Lernwiese/Models/Content.swift	319	Salat
+INHALT	Lernwiese/Models/Content.swift	319	der Salat
+INHALT	Lernwiese/Models/Content.swift	320	Der Salat ist Gemüse. Er hat viele grüne Blätter.
+INHALT	Lernwiese/Models/Content.swift	321	Paprika
+INHALT	Lernwiese/Models/Content.swift	321	die Paprika
+INHALT	Lernwiese/Models/Content.swift	322	Die Paprika ist Gemüse. Es gibt sie in Rot, Gelb und Grün.
+INHALT	Lernwiese/Models/Content.swift	323	Zwiebel
+INHALT	Lernwiese/Models/Content.swift	323	die Zwiebel
+INHALT	Lernwiese/Models/Content.swift	324	Die Zwiebel ist Gemüse. Beim Schneiden kommen manchmal Tränen.
+INHALT	Lernwiese/Models/Content.swift	325	Knoblauch
+INHALT	Lernwiese/Models/Content.swift	325	der Knoblauch
+INHALT	Lernwiese/Models/Content.swift	326	Der Knoblauch ist Gemüse. Er riecht sehr stark.
+INHALT	Lernwiese/Models/Content.swift	329	Ei
+INHALT	Lernwiese/Models/Content.swift	331	Baum
+INHALT	Lernwiese/Models/Content.swift	332	Nacht
+INHALT	Lernwiese/Models/Content.swift	333	roter Apfel
+INHALT	Lernwiese/Models/Content.swift	335	Regenbogen
+INHALT	Lernwiese/Models/Content.swift	342	Küken schlüpft
+INHALT	Lernwiese/Models/Content.swift	344	Aus dem Ei schlüpft ein Küken. Das Küken wird ein Huhn.
+INHALT	Lernwiese/Models/Content.swift	347	Aus dem Ei kommt eine Raupe. Die Raupe wird ein Schmetterling.
+INHALT	Lernwiese/Models/Content.swift	350	Aus einer Kastanie kann ein großer Baum wachsen.
+INHALT	Lernwiese/Models/Content.swift	351	grüner Apfel
+INHALT	Lernwiese/Models/Content.swift	353	Aus der Blüte wird ein Apfel. Er wird langsam rot und reif.
+INHALT	Lernwiese/Models/Content.swift	354	Morgen
+INHALT	Lernwiese/Models/Content.swift	354	Mittag
+INHALT	Lernwiese/Models/Content.swift	355	Abend
+INHALT	Lernwiese/Models/Content.swift	357	Morgen, Mittag, Abend und Nacht: So vergeht ein Tag.
+INHALT	Lernwiese/Models/Content.swift	361	Frühling, Sommer, Herbst und Winter: So vergeht ein Jahr.
+INHALT	Lernwiese/Models/Content.swift	362	Wasser
+INHALT	Lernwiese/Models/Content.swift	364	Wenn die Sonne scheint, schmilzt der Schneemann zu Wasser.
+INHALT	Lernwiese/Models/Content.swift	365	Wolke
+INHALT	Lernwiese/Models/Content.swift	367	Nach dem Regen kommt die Sonne. Dann siehst du oft einen Regenbogen.
+INHALT	Lernwiese/Models/GameCatalog.swift	13	Zahlen
+INHALT	Lernwiese/Models/GameCatalog.swift	14	Tiere
+INHALT	Lernwiese/Models/GameCatalog.swift	15	Natur
+INHALT	Lernwiese/Models/GameCatalog.swift	16	Knobeln
+INHALT	Lernwiese/Models/GameCatalog.swift	55	Zählen
+INHALT	Lernwiese/Models/GameCatalog.swift	56	Mehr oder weniger
+INHALT	Lernwiese/Models/GameCatalog.swift	57	Plus und Minus
+INHALT	Lernwiese/Models/GameCatalog.swift	58	Wo wohnt das Tier?
+INHALT	Lernwiese/Models/GameCatalog.swift	59	Futter-Paare
+INHALT	Lernwiese/Models/GameCatalog.swift	60	Tierbabys
+INHALT	Lernwiese/Models/GameCatalog.swift	61	Jahreszeiten
+INHALT	Lernwiese/Models/GameCatalog.swift	62	Wetter
+INHALT	Lernwiese/Models/GameCatalog.swift	63	Obst oder Gemüse
+INHALT	Lernwiese/Models/GameCatalog.swift	64	Was kommt danach?
+INHALT	Lernwiese/Models/GameCatalog.swift	65	Formen-Garten
+INHALT	Lernwiese/Models/GameCatalog.swift	66	Muster legen
+INHALT	Lernwiese/Models/GameCatalog.swift	67	Schatten-Rätsel
+INHALT	Lernwiese/Models/GameCatalog.swift	68	Was passt nicht?
+INHALT	Lernwiese/Models/GameCatalog.swift	69	Klang-Echo
+INHALT	Lernwiese/Models/GameCatalog.swift	125	Zählen. Zähle genau und tippe auf die richtige Zahl.
+INHALT	Lernwiese/Models/GameCatalog.swift	126	Mehr oder weniger. Schau genau hin.
+INHALT	Lernwiese/Models/GameCatalog.swift	127	Plus und Minus. Wie viele sind es am Ende?
+INHALT	Lernwiese/Models/GameCatalog.swift	128	Wo wohnt das Tier? Finde das richtige Zuhause.
+INHALT	Lernwiese/Models/GameCatalog.swift	129	Futter-Paare. Finde jedes Tier und sein Lieblingsfutter.
+INHALT	Lernwiese/Models/GameCatalog.swift	130	Tierbabys. Wie heißen die Tierkinder?
+INHALT	Lernwiese/Models/GameCatalog.swift	131	Jahreszeiten. Wann passt das am besten?
+INHALT	Lernwiese/Models/GameCatalog.swift	132	Wetter. Was passt zu Regen, Sonne und Schnee?
+INHALT	Lernwiese/Models/GameCatalog.swift	133	Obst oder Gemüse? Tippe auf die richtige Kiste.
+INHALT	Lernwiese/Models/GameCatalog.swift	134	Was kommt danach? So wächst und verändert sich die Natur.
+INHALT	Lernwiese/Models/GameCatalog.swift	135	Formen-Garten. Zieh jedes Ding in die Form, die passt.
+INHALT	Lernwiese/Models/GameCatalog.swift	136	Muster legen. Was kommt als Nächstes?
+INHALT	Lernwiese/Models/GameCatalog.swift	137	Schatten-Rätsel. Wem gehört der Schatten?
+INHALT	Lernwiese/Models/GameCatalog.swift	138	Was passt nicht? Ein Bild gehört nicht dazu.
+INHALT	Lernwiese/Models/GameCatalog.swift	139	Klang-Echo. Hör gut zu und spiel die Töne nach.
+INHALT	Lernwiese/Models/GameCatalog.swift	146	Zahlen und Mengen
+INHALT	Lernwiese/Models/GameCatalog.swift	147	Wissen und Wortschatz
+INHALT	Lernwiese/Models/GameCatalog.swift	148	Gedächtnis
+INHALT	Lernwiese/Models/GameCatalog.swift	149	Reihenfolgen und Logik
+INHALT	Lernwiese/Models/GameCatalog.swift	150	Formen und Feinmotorik
+INHALT	Lernwiese/Models/GameCatalog.swift	151	Genaues Hinsehen
+INHALT	Lernwiese/Models/GameCatalog.swift	152	Oberbegriffe und Denken
+INHALT	Lernwiese/Models/GameCatalog.swift	153	Hören, Merken und Rhythmus
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	26	Was kommt als Nächstes?
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	27	Schau dir das Muster an. Was kommt als Nächstes?
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	31	Das Muster geht immer so: \(unitNames.joined(separator: 
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	59	Wem gehört der Schatten?
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	60	Wem gehört dieser Schatten?
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	64	Das ist \(correct.subject).
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	92	Was passt nicht dazu?
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	93	Ein Bild passt nicht dazu. Welches ist es?
+INHALT	Lernwiese/Models/RoundFactory+Thinking.swift	97	\(odd.subject.capitalizedFirst) passt nicht dazu. Die anderen sind alle \(group.label).
+INHALT	Lernwiese/Models/RoundFactory.swift	46	Wie viele?
+INHALT	Lernwiese/Models/RoundFactory.swift	47	Wie viele \(thing.plural) siehst du?
+INHALT	Lernwiese/Models/RoundFactory.swift	51	Das ist \(thing.one).
+INHALT	Lernwiese/Models/RoundFactory.swift	51	Das sind \(number) \(thing.plural).
+INHALT	Lernwiese/Models/RoundFactory.swift	79	Hier ist nur \(thing.one)
+INHALT	Lernwiese/Models/RoundFactory.swift	79	Hier sind nur \(winner) \(thing.plural)
+INHALT	Lernwiese/Models/RoundFactory.swift	80	\(here), dort sind es \(loser).
+INHALT	Lernwiese/Models/RoundFactory.swift	83	\(thing.here(winner)), dort nur \(there).
+INHALT	Lernwiese/Models/RoundFactory.swift	87	Wo sind weniger?
+INHALT	Lernwiese/Models/RoundFactory.swift	87	Wo sind mehr?
+INHALT	Lernwiese/Models/RoundFactory.swift	88	Wo sind weniger \(thing.plural)?
+INHALT	Lernwiese/Models/RoundFactory.swift	88	Wo sind mehr \(thing.plural)?
+INHALT	Lernwiese/Models/RoundFactory.swift	121	\(thing.here(first)). Dazu \(second == 1 ? 
+INHALT	Lernwiese/Models/RoundFactory.swift	121	) \(thing.amount(second)). Wie viele sind es jetzt?
+INHALT	Lernwiese/Models/RoundFactory.swift	122	\(first) plus \(second) gleich \(result).
+INHALT	Lernwiese/Models/RoundFactory.swift	125	\(thing.here(first)). \(thing.amount(second).capitalizedFirst) \(leaves). Wie viele bleiben übrig?
+INHALT	Lernwiese/Models/RoundFactory.swift	126	\(first) minus \(second) gleich \(result).
+INHALT	Lernwiese/Models/RoundFactory.swift	130	Wie viele sind es zusammen?
+INHALT	Lernwiese/Models/RoundFactory.swift	130	Wie viele bleiben übrig?
+INHALT	Lernwiese/Models/RoundFactory.swift	154	Wo wohnt \(animal.subject)?
+INHALT	Lernwiese/Models/RoundFactory.swift	158	\(animal.subject.capitalizedFirst) wohnt \(animal.habitat.phrase).
+INHALT	Lernwiese/Models/RoundFactory.swift	175	Wie heißt das Baby?
+INHALT	Lernwiese/Models/RoundFactory.swift	176	Wie heißt das Baby \(baby.ofParent)? \(spokenList(names))?
+INHALT	Lernwiese/Models/RoundFactory.swift	180	Das Baby \(baby.ofParent) heißt \(baby.baby).
+INHALT	Lernwiese/Models/RoundFactory.swift	199	Welche Jahreszeit?
+INHALT	Lernwiese/Models/RoundFactory.swift	200	\(item.subject.capitalizedFirst). Zu welcher Jahreszeit passt das?
+INHALT	Lernwiese/Models/RoundFactory.swift	231	Was passt zum Wetter?
+INHALT	Lernwiese/Models/RoundFactory.swift	232	\(pair.weather.sentence) Was passt dazu?
+INHALT	Lernwiese/Models/RoundFactory.swift	251	Obst oder Gemüse?
+INHALT	Lernwiese/Models/RoundFactory.swift	252	\(item.subject.capitalizedFirst). Ist das Obst oder Gemüse?
+INHALT	Lernwiese/Models/RoundFactory.swift	255	Obst
+INHALT	Lernwiese/Models/RoundFactory.swift	256	Gemüse
+INHALT	Lernwiese/Models/RoundFactory.swift	285	Was fehlt?
+INHALT	Lernwiese/Models/ScreenTime.swift	50	Hüpf zehnmal wie ein Frosch.
+INHALT	Lernwiese/Models/ScreenTime.swift	51	Geh nach draußen und such drei verschiedene Blätter.
+INHALT	Lernwiese/Models/ScreenTime.swift	52	Steh auf einem Bein wie ein Flamingo. Wie lange schaffst du es?
+INHALT	Lernwiese/Models/ScreenTime.swift	53	Krabbel wie ein Bär einmal durchs Zimmer.
+INHALT	Lernwiese/Models/ScreenTime.swift	54	Mal ein Bild von deinem Lieblingstier.
+INHALT	Lernwiese/Models/ScreenTime.swift	55	Bau einen hohen Turm aus Bausteinen.
+INHALT	Lernwiese/Models/ScreenTime.swift	56	Trink ein Glas Wasser.
+INHALT	Lernwiese/Models/ScreenTime.swift	57	Schau dir mit Mama oder Papa ein Bilderbuch an.
+INHALT	Lernwiese/Models/ScreenTime.swift	58	Streck dich ganz groß wie ein Baum und mach dich dann ganz klein wie eine Maus.
+INHALT	Lernwiese/Models/ScreenTime.swift	59	Such draußen einen Käfer, eine Blume und einen Stein.
+INHALT	Lernwiese/Models/ScreenTime.swift	60	Schau aus dem Fenster: Was siehst du ganz weit weg?
+INHALT	Lernwiese/Models/ScreenTime.swift	61	Sing ein Lied und klatsch dazu.
+INHALT	Lernwiese/Models/ScreenTime.swift	97	%04d-%02d-%02d
+INHALT	Lernwiese/Models/Songs.swift	35	\n
+INHALT	Lernwiese/Models/Songs.swift	97	Wiesenlied
+INHALT	Lernwiese/Models/Songs.swift	119	Spiellied
+INHALT	Lernwiese/Models/Songs.swift	131	Pausenlied
+INHALT	Lernwiese/Models/Songs.swift	147	Richtig
+INHALT	Lernwiese/Models/Songs.swift	152	Nochmal
+INHALT	Lernwiese/Models/Songs.swift	157	Fertig
+INHALT	Lernwiese/Models/Songs.swift	159	r:3 C4:4
+INHALT	Lernwiese/Models/Songs.swift	167	Blume \(index + 1)
+INHALT	Lernwiese/Models/ThinkingContent.swift	34	Kreis
+INHALT	Lernwiese/Models/ThinkingContent.swift	35	Quadrat
+INHALT	Lernwiese/Models/ThinkingContent.swift	36	Dreieck
+INHALT	Lernwiese/Models/ThinkingContent.swift	37	Stern
+INHALT	Lernwiese/Models/ThinkingContent.swift	38	Herz
+INHALT	Lernwiese/Models/ThinkingContent.swift	45	ist rund wie ein Kreis
+INHALT	Lernwiese/Models/ThinkingContent.swift	46	hat vier gleiche Seiten wie ein Quadrat
+INHALT	Lernwiese/Models/ThinkingContent.swift	47	hat drei Ecken wie ein Dreieck
+INHALT	Lernwiese/Models/ThinkingContent.swift	48	hat fünf Zacken
+INHALT	Lernwiese/Models/ThinkingContent.swift	49	hat die Form von einem Herz
+INHALT	Lernwiese/Models/ThinkingContent.swift	78	Ball
+INHALT	Lernwiese/Models/ThinkingContent.swift	78	der Ball
+INHALT	Lernwiese/Models/ThinkingContent.swift	79	Keks
+INHALT	Lernwiese/Models/ThinkingContent.swift	79	der Keks
+INHALT	Lernwiese/Models/ThinkingContent.swift	80	Orange
+INHALT	Lernwiese/Models/ThinkingContent.swift	80	die Orange
+INHALT	Lernwiese/Models/ThinkingContent.swift	81	Uhr
+INHALT	Lernwiese/Models/ThinkingContent.swift	81	die Uhr
+INHALT	Lernwiese/Models/ThinkingContent.swift	82	Donut
+INHALT	Lernwiese/Models/ThinkingContent.swift	82	der Donut
+INHALT	Lernwiese/Models/ThinkingContent.swift	83	Geschenk
+INHALT	Lernwiese/Models/ThinkingContent.swift	83	das Geschenk
+INHALT	Lernwiese/Models/ThinkingContent.swift	84	Würfel
+INHALT	Lernwiese/Models/ThinkingContent.swift	84	der Würfel
+INHALT	Lernwiese/Models/ThinkingContent.swift	85	Waffel
+INHALT	Lernwiese/Models/ThinkingContent.swift	85	die Waffel
+INHALT	Lernwiese/Models/ThinkingContent.swift	86	Eiswürfel
+INHALT	Lernwiese/Models/ThinkingContent.swift	86	der Eiswürfel
+INHALT	Lernwiese/Models/ThinkingContent.swift	87	Pizzastück
+INHALT	Lernwiese/Models/ThinkingContent.swift	87	das Pizzastück
+INHALT	Lernwiese/Models/ThinkingContent.swift	88	Zelt
+INHALT	Lernwiese/Models/ThinkingContent.swift	88	das Zelt
+INHALT	Lernwiese/Models/ThinkingContent.swift	89	Reisdreieck
+INHALT	Lernwiese/Models/ThinkingContent.swift	89	das Reisdreieck
+INHALT	Lernwiese/Models/ThinkingContent.swift	90	Tannenbaum
+INHALT	Lernwiese/Models/ThinkingContent.swift	90	der Tannenbaum
+INHALT	Lernwiese/Models/ThinkingContent.swift	91	der Stern
+INHALT	Lernwiese/Models/ThinkingContent.swift	92	Glitzerstern
+INHALT	Lernwiese/Models/ThinkingContent.swift	92	der Glitzerstern
+INHALT	Lernwiese/Models/ThinkingContent.swift	93	rotes Herz
+INHALT	Lernwiese/Models/ThinkingContent.swift	93	das rote Herz
+INHALT	Lernwiese/Models/ThinkingContent.swift	94	grünes Herz
+INHALT	Lernwiese/Models/ThinkingContent.swift	94	das grüne Herz
+INHALT	Lernwiese/Models/ThinkingContent.swift	95	lila Herz
+INHALT	Lernwiese/Models/ThinkingContent.swift	95	das lila Herz
+INHALT	Lernwiese/Models/ThinkingContent.swift	104	Trauben
+INHALT	Lernwiese/Models/ThinkingContent.swift	106	Mond
+INHALT	Lernwiese/Models/ThinkingContent.swift	109	blauer Kreis
+INHALT	Lernwiese/Models/ThinkingContent.swift	110	grünes Quadrat
+INHALT	Lernwiese/Models/ThinkingContent.swift	128	Elefant
+INHALT	Lernwiese/Models/ThinkingContent.swift	128	der Elefant
+INHALT	Lernwiese/Models/ThinkingContent.swift	129	der Hase
+INHALT	Lernwiese/Models/ThinkingContent.swift	131	die Schnecke
+INHALT	Lernwiese/Models/ThinkingContent.swift	132	der Schmetterling
+INHALT	Lernwiese/Models/ThinkingContent.swift	133	Schildkröte
+INHALT	Lernwiese/Models/ThinkingContent.swift	133	die Schildkröte
+INHALT	Lernwiese/Models/ThinkingContent.swift	134	die Ente
+INHALT	Lernwiese/Models/ThinkingContent.swift	136	Dinosaurier
+INHALT	Lernwiese/Models/ThinkingContent.swift	136	der Dinosaurier
+INHALT	Lernwiese/Models/ThinkingContent.swift	137	Hahn
+INHALT	Lernwiese/Models/ThinkingContent.swift	137	der Hahn
+INHALT	Lernwiese/Models/ThinkingContent.swift	138	Känguru
+INHALT	Lernwiese/Models/ThinkingContent.swift	138	das Känguru
+INHALT	Lernwiese/Models/ThinkingContent.swift	142	Fahrrad
+INHALT	Lernwiese/Models/ThinkingContent.swift	142	das Fahrrad
+INHALT	Lernwiese/Models/ThinkingContent.swift	143	Schere
+INHALT	Lernwiese/Models/ThinkingContent.swift	143	die Schere
+INHALT	Lernwiese/Models/ThinkingContent.swift	144	Schlüssel
+INHALT	Lernwiese/Models/ThinkingContent.swift	144	der Schlüssel
+INHALT	Lernwiese/Models/ThinkingContent.swift	145	der Regenschirm
+INHALT	Lernwiese/Models/ThinkingContent.swift	146	Gitarre
+INHALT	Lernwiese/Models/ThinkingContent.swift	146	die Gitarre
+INHALT	Lernwiese/Models/ThinkingContent.swift	147	Hubschrauber
+INHALT	Lernwiese/Models/ThinkingContent.swift	147	der Hubschrauber
+INHALT	Lernwiese/Models/ThinkingContent.swift	148	Anker
+INHALT	Lernwiese/Models/ThinkingContent.swift	148	der Anker
+INHALT	Lernwiese/Models/ThinkingContent.swift	151	Kaktus
+INHALT	Lernwiese/Models/ThinkingContent.swift	151	der Kaktus
+INHALT	Lernwiese/Models/ThinkingContent.swift	152	Flugzeug
+INHALT	Lernwiese/Models/ThinkingContent.swift	152	das Flugzeug
+INHALT	Lernwiese/Models/ThinkingContent.swift	161	die Trauben
+INHALT	Lernwiese/Models/ThinkingContent.swift	166	Mais
+INHALT	Lernwiese/Models/ThinkingContent.swift	166	der Mais
+INHALT	Lernwiese/Models/ThinkingContent.swift	169	Fahrzeuge
+INHALT	Lernwiese/Models/ThinkingContent.swift	170	Auto
+INHALT	Lernwiese/Models/ThinkingContent.swift	170	das Auto
+INHALT	Lernwiese/Models/ThinkingContent.swift	170	Bus
+INHALT	Lernwiese/Models/ThinkingContent.swift	170	der Bus
+INHALT	Lernwiese/Models/ThinkingContent.swift	171	Zug
+INHALT	Lernwiese/Models/ThinkingContent.swift	171	der Zug
+INHALT	Lernwiese/Models/ThinkingContent.swift	172	Traktor
+INHALT	Lernwiese/Models/ThinkingContent.swift	172	der Traktor
+INHALT	Lernwiese/Models/ThinkingContent.swift	174	Kleidung
+INHALT	Lernwiese/Models/ThinkingContent.swift	175	T-Shirt
+INHALT	Lernwiese/Models/ThinkingContent.swift	175	das T-Shirt
+INHALT	Lernwiese/Models/ThinkingContent.swift	175	Hose
+INHALT	Lernwiese/Models/ThinkingContent.swift	175	die Hose
+INHALT	Lernwiese/Models/ThinkingContent.swift	176	Socken
+INHALT	Lernwiese/Models/ThinkingContent.swift	176	die Socken
+INHALT	Lernwiese/Models/ThinkingContent.swift	176	Mütze
+INHALT	Lernwiese/Models/ThinkingContent.swift	176	die Mütze
+INHALT	Lernwiese/Models/ThinkingContent.swift	177	Kleid
+INHALT	Lernwiese/Models/ThinkingContent.swift	177	das Kleid
+INHALT	Lernwiese/Models/ThinkingContent.swift	179	Musikinstrumente
+INHALT	Lernwiese/Models/ThinkingContent.swift	180	Trommel
+INHALT	Lernwiese/Models/ThinkingContent.swift	180	die Trommel
+INHALT	Lernwiese/Models/ThinkingContent.swift	181	Trompete
+INHALT	Lernwiese/Models/ThinkingContent.swift	181	die Trompete
+INHALT	Lernwiese/Models/ThinkingContent.swift	181	Geige
+INHALT	Lernwiese/Models/ThinkingContent.swift	181	die Geige
+INHALT	Lernwiese/Models/ThinkingContent.swift	182	Klavier
+INHALT	Lernwiese/Models/ThinkingContent.swift	182	das Klavier
+INHALT	Lernwiese/Models/ThinkingContent.swift	182	Akkordeon
+INHALT	Lernwiese/Models/ThinkingContent.swift	182	das Akkordeon
+INHALT	Lernwiese/Models/ThinkingContent.swift	184	Tiere im Meer
+INHALT	Lernwiese/Models/ThinkingContent.swift	187	der Fisch
+INHALT	Lernwiese/Models/ThinkingContent.swift	189	Spielsachen
+INHALT	Lernwiese/Models/ThinkingContent.swift	190	Teddy
+INHALT	Lernwiese/Models/ThinkingContent.swift	190	der Teddy
+INHALT	Lernwiese/Models/ThinkingContent.swift	190	Jo-Jo
+INHALT	Lernwiese/Models/ThinkingContent.swift	190	das Jo-Jo
+INHALT	Lernwiese/Models/ThinkingContent.swift	192	Luftballon
+INHALT	Lernwiese/Models/ThinkingContent.swift	192	der Luftballon
+INHALT	Lernwiese/Models/ThinkingContent.swift	192	Puzzle
+INHALT	Lernwiese/Models/ThinkingContent.swift	192	das Puzzle
+INHALT	Lernwiese/Models/Voice.swift	18	Premium
+INHALT	Lernwiese/Models/Voice.swift	19	Erweitert
+INHALT	Lernwiese/Models/Voice.swift	20	Standard
+INHALT	Lernwiese/Models/Voice.swift	28	 (Österreich)
+INHALT	Lernwiese/Models/Voice.swift	29	 (Schweiz)
+INHALT	Lernwiese/Models/Voice.swift	82	Hallo! Schön, dass du da bist. Wollen wir zusammen spielen?
+INHALT	Lernwiese/Services/MusicPlayer.swift	25	Lernwiese.Synth
+INHALT	Lernwiese/Services/Speaker.swift	130	Richtig!
+INHALT	Lernwiese/Services/Speaker.swift	130	Super!
+INHALT	Lernwiese/Services/Speaker.swift	130	Toll gemacht!
+INHALT	Lernwiese/Services/Speaker.swift	130	Prima!
+INHALT	Lernwiese/Services/Speaker.swift	130	Sehr schön!
+INHALT	Lernwiese/Services/Speaker.swift	130	Genau!
+INHALT	Lernwiese/Services/Speaker.swift	130	Gut gemacht!
+INHALT	Lernwiese/Services/Speaker.swift	132	Fast. Probier es noch einmal.
+INHALT	Lernwiese/Services/Speaker.swift	133	Hmm, schau noch einmal genau hin.
+INHALT	Lernwiese/Services/Speaker.swift	134	Versuch es noch einmal.
+INHALT	Lernwiese/Services/Speaker.swift	135	Das ist es nicht. Du schaffst das.
+UI	Lernwiese/Views/Components.swift	93	\(count) von \(maximum) Sternen
+INHALT	Lernwiese/Views/Components.swift	247	Nochmal vorlesen
+INHALT	Lernwiese/Views/Components.swift	251	Zurück zur Wiese
+UI	Lernwiese/Views/Components.swift	262	\(done) von \(total) geschafft
+INHALT	Lernwiese/Views/Components.swift	265	speaker.wave.2.fill
+UI	Lernwiese/Views/Components.swift	286	Super gemacht!
+UI	Lernwiese/Views/Components.swift	293	Nochmal
+UI	Lernwiese/Views/Components.swift	294	Zur Wiese
+INHALT	Lernwiese/Views/EchoGameView.swift	26	rote Tulpe
+INHALT	Lernwiese/Views/EchoGameView.swift	28	Kleeblatt
+INHALT	Lernwiese/Views/EchoGameView.swift	29	rosa Blüte
+INHALT	Lernwiese/Views/EchoGameView.swift	55	Töne nochmal anhören
+INHALT	Lernwiese/Views/EchoGameView.swift	56	Hör gut zu! 👂
+INHALT	Lernwiese/Views/EchoGameView.swift	56	Jetzt du! 🎵
+UI	Lernwiese/Views/EchoGameView.swift	100	\(entered.count) von \(sequence.count) Tönen
+INHALT	Lernwiese/Views/EchoGameView.swift	175	Fast! Hör noch einmal zu.
+INHALT	Lernwiese/Views/EchoGameView.swift	188	Wunderschön gespielt! Du hast einen Stern bekommen.
+INHALT	Lernwiese/Views/EchoGameView.swift	188	Wunderschön gespielt!
+UI	Lernwiese/Views/HomeView.swift	91	Lernwiese
+UI	Lernwiese/Views/HomeView.swift	107	\(progress.total) Sterne gesammelt
+UI	Lernwiese/Views/HomeView.swift	116	Eltern
+UI	Lernwiese/Views/HomeView.swift	124	Eltern-Bereich
+UI	Lernwiese/Views/HomeView.swift	179	\(game.title), \(stars) von \(ProgressStore.maxStars) Sternen
+UI	Lernwiese/Views/Mascot.swift	78	z z
+UI	Lernwiese/Views/MemoryGameView.swift	42	Finde Tier und Futter!
+INHALT	Lernwiese/Views/MemoryGameView.swift	65	Finde jedes Tier und sein Futter.
+INHALT	Lernwiese/Views/MemoryGameView.swift	132	\(card.picture.name). Das passt nicht zusammen.
+INHALT	Lernwiese/Views/MemoryGameView.swift	148	Super gemacht! Du hast einen Stern bekommen.
+INHALT	Lernwiese/Views/MemoryGameView.swift	148	Super gemacht! Du bist ein echter Profi.
+INHALT	Lernwiese/Views/MemoryGameView.swift	169	Verdeckte Karte
+UI	Lernwiese/Views/ParentViews.swift	42	Zurück
+UI	Lernwiese/Views/ParentViews.swift	49	Nur für Eltern
+UI	Lernwiese/Views/ParentViews.swift	52	Bitte löse die Aufgabe, um zu den Einstellungen zu gelangen.
+UI	Lernwiese/Views/ParentViews.swift	57	Wie viel ist \(gate.spokenQuestion)?
+INHALT	Lernwiese/Views/ParentViews.swift	63	Noch keine Eingabe
+INHALT	Lernwiese/Views/ParentViews.swift	63	Eingabe \(input)
+UI	Lernwiese/Views/ParentViews.swift	65	Das war leider falsch. Hier ist eine neue Aufgabe.
+INHALT	Lernwiese/Views/ParentViews.swift	93	Löschen
+INHALT	Lernwiese/Views/ParentViews.swift	93	Bestätigen
+UI	Lernwiese/Views/ParentViews.swift	103	OK
+UI	Lernwiese/Views/ParentViews.swift	146	Ruhige Musik
+INHALT	Lernwiese/Views/ParentViews.swift	150	speaker.wave.3.fill
+UI	Lernwiese/Views/ParentViews.swift	153	Lautstärke der Musik
+UI	Lernwiese/Views/ParentViews.swift	154	Sanfte Klänge bei Antworten
+UI	Lernwiese/Views/ParentViews.swift	156	Musik und Klänge
+UI	Lernwiese/Views/ParentViews.swift	158	Alle Melodien wurden für Lernwiese geschrieben und werden direkt auf dem Gerät erzeugt: langsam, leise und ohne Fanfaren. Beim Vorlesen wird die Musik automatisch leiser.
+UI	Lernwiese/Views/ParentViews.swift	162	Aufgaben vorlesen
+UI	Lernwiese/Views/ParentViews.swift	163	Stimme
+UI	Lernwiese/Views/ParentViews.swift	164	Automatisch – die natürlichste
+UI	Lernwiese/Views/ParentViews.swift	170	Langsamer sprechen
+UI	Lernwiese/Views/ParentViews.swift	175	Stimme probehören
+UI	Lernwiese/Views/ParentViews.swift	178	Vorlesen
+UI	Lernwiese/Views/ParentViews.swift	183	Rückmeldung
+UI	Lernwiese/Views/ParentViews.swift	184	Vibration bei Antworten
+UI	Lernwiese/Views/ParentViews.swift	205	Spiele und Fortschritt
+UI	Lernwiese/Views/ParentViews.swift	207	Ausgeschaltete Spiele erscheinen nicht auf der Wiese. Für jedes beendete Spiel gibt es einen Stern, bis zu drei pro Spiel. Mit jedem Stern werden die Aufgaben etwas schwieriger.
+UI	Lernwiese/Views/ParentViews.swift	211	Gesammelte Sterne
+UI	Lernwiese/Views/ParentViews.swift	212	Fortschritt zurücksetzen
+UI	Lernwiese/Views/ParentViews.swift	217	Über Lernwiese
+UI	Lernwiese/Views/ParentViews.swift	218	Lernwiese ist ein kostenloses Lernspiel für Kinder von 4 bis 8 Jahren: Zahlen, Tiere, Natur und Knobeln in \(GameID.allCases.count) kleinen Spielen mit dem Igel Pieks. Es gibt keinen Zeitdruck und keine Strafen.
+UI	Lernwiese/Views/ParentViews.swift	219	Keine Werbung, keine In-App-Käufe, keine Anmeldung, keine Cookies, keine Tracker und keine Datenerfassung. Die App funktioniert vollständig offline; Spielzeit und Sterne bleiben nur auf diesem Gerät.
+UI	Lernwiese/Views/ParentViews.swift	222	Links
+UI	Lernwiese/Views/ParentViews.swift	224	Datenschutzerklärung
+UI	Lernwiese/Views/ParentViews.swift	227	Hilfe, Kontakt und Impressum
+UI	Lernwiese/Views/ParentViews.swift	232	Version
+UI	Lernwiese/Views/ParentViews.swift	239	Fertig
+INHALT	Lernwiese/Views/ParentViews.swift	242	Alle Sterne löschen?
+UI	Lernwiese/Views/ParentViews.swift	243	Sterne löschen
+UI	Lernwiese/Views/ParentViews.swift	244	Abbrechen
+UI	Lernwiese/Views/ParentViews.swift	246	Alle Spiele beginnen dann wieder auf der leichtesten Stufe.
+UI	Lernwiese/Views/ParentViews.swift	257	Heute gespielt
+UI	Lernwiese/Views/ParentViews.swift	259	Heute erlaubt
+UI	Lernwiese/Views/ParentViews.swift	264	Alter des Kindes
+UI	Lernwiese/Views/ParentViews.swift	266	\(age) Jahre
+UI	Lernwiese/Views/ParentViews.swift	269	Tägliche Spielzeit
+UI	Lernwiese/Views/ParentViews.swift	270	Empfohlen: \(ScreenTime.recommendedMinutes(age: settings.childAge)) Minuten
+UI	Lernwiese/Views/ParentViews.swift	272	\(minutes) Minuten
+UI	Lernwiese/Views/ParentViews.swift	274	Kein Limit
+UI	Lernwiese/Views/ParentViews.swift	280	Heute \(ScreenTime.extraMinutes) Minuten mehr erlauben
+UI	Lernwiese/Views/ParentViews.swift	285	Spielzeit von heute zurücksetzen
+UI	Lernwiese/Views/ParentViews.swift	289	Bildschirmzeit
+INHALT	Lernwiese/Views/ParentViews.swift	300	1 Minute
+INHALT	Lernwiese/Views/ParentViews.swift	300	\(minutes) Minuten
+INHALT	Lernwiese/Views/ParentViews.swift	304	Die Sprachausgabe ist in iOS eingebaut und läuft vollständig auf dem Gerät.
+INHALT	Lernwiese/Views/ParentViews.swift	306	Tipp für eine besonders sanfte, natürliche Stimme: Lade kostenlos eine Premium-Stimme unter Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Deutsch, z. B. „Anna (Premium)“. Lernwiese nutzt sie danach automatisch. 
+INHALT	Lernwiese/Views/ParentViews.swift	311	CFBundleShortVersionString
+INHALT	Lernwiese/Views/ParentViews.swift	312	CFBundleVersion
+INHALT	Lernwiese/Views/ParentViews.swift	325	EE
+UI	Lernwiese/Views/ParentViews.swift	363	Spielzeit der letzten sieben Tage: 
+INHALT	Lernwiese/Views/ParentViews.swift	364	\(Self.weekday.string(from: $0.day)) \($0.minutes) Minuten
+INHALT	Lernwiese/Views/QuizGameView.swift	99	Weiter
+INHALT	Lernwiese/Views/QuizGameView.swift	257	leider nicht richtig
+UI	Lernwiese/Views/QuizGameView.swift	382	Liest den Namen vor
+UI	Lernwiese/Views/QuizGameView.swift	418	Tippe zum Mitzählen
+INHALT	Lernwiese/Views/QuizGameView.swift	445	\(picture.name), gezählt: \($0 + 1)
+UI	Lernwiese/Views/QuizGameView.swift	488	\(first) \(isPlus ? 
+INHALT	Lernwiese/Views/QuizGameView.swift	525	Fragezeichen
+INHALT	Lernwiese/Views/QuizGameView.swift	526	, dann 
+INHALT	Lernwiese/Views/QuizGameView.swift	573	, Fragezeichen
+INHALT	Lernwiese/Views/QuizGameView.swift	615	Ein Schatten
+INHALT	Lernwiese/Views/RestViews.swift	9	Noch eine Minute, dann machen wir eine Pause.
+INHALT	Lernwiese/Views/RestViews.swift	10	Noch \(minutesLeft) Minuten, dann machen wir eine Pause.
+INHALT	Lernwiese/Views/RestViews.swift	58	eine Minute
+INHALT	Lernwiese/Views/RestViews.swift	59	Noch \(spoken), dann machen wir eine Pause.
+UI	Lernwiese/Views/RestViews.swift	94	Zeit für eine Pause!
+UI	Lernwiese/Views/RestViews.swift	99	Du hast heute schon toll gelernt. Deine Augen und dein Kopf brauchen jetzt eine Pause.
+UI	Lernwiese/Views/RestViews.swift	109	Eltern: mehr Zeit erlauben
+UI	Lernwiese/Views/RestViews.swift	142	Meine Idee für dich:
+UI	Lernwiese/Views/RestViews.swift	152	Andere Idee
+INHALT	Lernwiese/Views/RestViews.swift	181	Zeit für eine Pause! Du hast heute schon toll gelernt. Meine Idee für dich: 
+INHALT	Lernwiese/Views/ShapeGameView.swift	55	Wohin passt \($0.thing.subject)?
+INHALT	Lernwiese/Views/ShapeGameView.swift	55	Alles einsortiert!
+UI	Lernwiese/Views/ShapeGameView.swift	122	Zieh es in die passende Form oder tippe unten auf eine Form.
+INHALT	Lernwiese/Views/ShapeGameView.swift	190	Und wohin passt \(next.thing.subject)?
+INHALT	Lernwiese/Views/ShapeGameView.swift	198	Das ist ein \(shape.name). \(Phrases.randomTryAgain())
+INHALT	Lernwiese/Views/ShapeGameView.swift	205	Wohin passt \(item.thing.subject)?
+INHALT	Lernwiese/Views/ShapeGameView.swift	212	Super gemacht! Alles passt.

@@ -33,6 +33,8 @@ Entwurf. **Nicht nach `main` mergen und nichts im App Store einreichen ohne Kari
 | 14.11.2026 | PR #1 „Lernwiese 2“ gemergt: 5 Knobel-Spiele (jetzt 15), eigene Musik, Bildschirmzeit, Igel Pieks |
 | 15.11.2026 | **Build 31 (15 Spiele) zu TestFlight hochgeladen**, Store-Texte und 20 Screenshots für Version 1.0 aktualisiert – **nicht** eingereicht (`submit_for_review: false`) |
 | 22.11.2026 | PR #2: Aufbewahrung der Actions-Dateien gekürzt |
+| 06.12.2026 | PR #4 gemergt: Fehler F1–F4, F6, F8–F10 behoben (CI grün; F3/F4 noch auf echtem Gerät prüfen) |
+| 06.12.2026 | PR #3 gemergt: diese Übergabe, `VERBESSERUNGSPLAN.md`, `skills/` |
 
 ### Zweig `lernwiese-2-musik-zeitlimit`
 
@@ -49,15 +51,13 @@ und kann gelöscht werden (wartet auf Karims OK).
 
 ### Arbeitszweig dieser Übergabe
 
-- `claude/uebergabe-verbesserungsplan` – Entwurfs-PR #3: `UEBERGABE.md`, `VERBESSERUNGSPLAN.md`, `skills/`,
-  CI ignoriert `skills/**`. Kein App-Code geändert.
-- `claude/fehlerbehebung-1` – Entwurfs-PR #4: behebt F1–F4, F6, F8–F10 (Prüfung über „Build & Test“ am PR;
-  F3/F4 nur auf echtem Gerät per TestFlight überprüfbar).
+PR #3 und PR #4 sind mit Karims OK (06.12.2026) in `main` gemergt. Die Zweige
+`claude/uebergabe-verbesserungsplan` und `claude/fehlerbehebung-1` werden nicht mehr gebraucht.
 
 ## 3. Bekannte Fehler und offene Punkte
 
 Aus einer Code-Durchsicht am 05.12.2026 (gelesen, nicht kompiliert; F1–F3 selbst nachgeprüft).
-**F1–F4, F6 und F8–F10 sind in PR #4 behoben (noch nicht gemergt).** Offen: F5 (Entscheidung), F7.
+**F1–F4, F6 und F8–F10 sind behoben (PR #4, in `main`).** Offen: F5 (Entscheidung), F7.
 
 | # | Fehler | Stelle | Schwere |
 | --- | --- | --- | --- |
@@ -138,6 +138,7 @@ nie umbenennen – Sterne und ausgeblendete Spiele hängen daran. Store-Text „
 | bis 11/2026 | App-Store-Kategorie Bildung, zweite Kategorie Spiele › Familie; Kids-Kategorie |
 | bis 11/2026 | Eigene Musik statt fremder Audiodateien; Bildschirmzeit nach AWMF-Leitlinie |
 | 05.12.2026 | Auftrag: Bestandsaufnahme, Übergabe, Verbesserungsplan, Skills laden; Grafiken mit Higgsfield erst nach Kostennennung |
+| 06.12.2026 | PR #3 und #4 nach `main` mergen |
 | 05.12.2026 | Sitzungen in der Claude-Seitenleiste übersichtlich halten: Titel beginnt mit der Gruppe („App ·“, „BIB-Software ·“, „Website ·“, „Büro ·“, „IT ·“, „Claude ·“), dazu das gleichnamige Schlagwort (bei Apps: „Apps“). Neue Lernwiese-Sitzungen: „App · Lernwiese – …“ |
 
 *Offene Grundsatzfragen an Karim (gestellt am 05.12.2026, Antworten hier eintragen):* siehe Abschnitt 8.
@@ -145,7 +146,7 @@ nie umbenennen – Sterne und ausgeblendete Spiele hängen daran. Store-Text „
 ## 7. Nächste Schritte
 
 1. Karim: Status von Version 1.0 in App Store Connect nachsehen und mitteilen.
-2. PR #4 (Fehler F1–F4, F6, F8–F10) prüfen lassen und nach Karims OK mergen; F5 nach Karims Entscheidung.
+2. Neuen TestFlight-Build erst nach Karims OK; dabei Klang-Echo (F3) und Kopfhörerwechsel (F4) auf dem Gerät prüfen. F5 nach Karims Entscheidung.
 3. Versionsnummer im Release-Ablauf einstellbar machen (für 1.1).
 4. Danach Plan in `VERBESSERUNGSPLAN.md` nach Karims Prioritäten abarbeiten.
 

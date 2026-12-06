@@ -192,7 +192,11 @@ final class PlayTimeStore: ObservableObject {
             objectWillChange.send()
         }
         secondsByDay = kept
-        extraMinutesByDay = extraMinutesByDay.filter { $0.key >= oldest }
+        // Assign only when something old is removed: every assignment of a @Published value re-renders the views.
+        let keptExtra = extraMinutesByDay.filter { $0.key >= oldest }
+        if keptExtra.count != extraMinutesByDay.count {
+            extraMinutesByDay = keptExtra
+        }
         defaults.set(secondsByDay, forKey: Key.seconds)
         defaults.set(extraMinutesByDay, forKey: Key.extra)
     }

@@ -231,6 +231,7 @@ struct GameTopBar: View {
     let showsSpeaker: Bool
     let onClose: () -> Void
     let onRepeat: () -> Void
+    var repeatLabel = "Nochmal vorlesen"
 
     var body: some View {
         HStack {
@@ -248,7 +249,7 @@ struct GameTopBar: View {
             .accessibilityLabel("\(done) von \(total) geschafft")
             Spacer()
             if showsSpeaker {
-                RoundIconButton(systemName: "speaker.wave.2.fill", label: "Nochmal vorlesen", tint: Tint.blue.color, action: onRepeat)
+                RoundIconButton(systemName: "speaker.wave.2.fill", label: repeatLabel, tint: Tint.blue.color, action: onRepeat)
             } else {
                 Color.clear.frame(width: 58, height: 58)
             }

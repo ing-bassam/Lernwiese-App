@@ -19,6 +19,8 @@ struct EchoGameView: View {
     @State private var burst = 0
     @State private var finished = false
     @State private var playToken = 0
+    /// The next delayed step (replay, next round). Cancelled when the game closes or restarts.
+    @State private var pending: Task<Void, Never>?
 
     static let flowers: [(emoji: String, name: String, tint: Tint)] = [
         ("🌷", "rote Tulpe", .red),
@@ -50,7 +52,7 @@ struct EchoGameView: View {
                 MeadowBackground(showsSun: false)
                 VStack(spacing: compact ? 12 : 18) {
                     GameTopBar(done: index, total: sequences.count, showsSpeaker: true,
-                               onClose: onClose, onRepeat: replay)
+                               onClose: onClose, onRepeat: replay, repeatLabel: "Töne nochmal anhören")
                     MascotSays(text: listening ? "Hör gut zu! 👂" : "Jetzt du! 🎵",
                                mood: listening ? .happy : .waving, size: compact ? 90 : 120)
                     progressDots
@@ -77,6 +79,11 @@ struct EchoGameView: View {
                 try? await Task.sleep(nanoseconds: 3_500_000_000)
             }
             await play()
+        }
+        .onDisappear {
+            // Closing the game or tapping "Nochmal" must silence everything that is still scheduled.
+            pending?.cancel()
+            playToken += 1
         }
     }
 
@@ -166,10 +173,7 @@ struct EchoGameView: View {
             Haptics.gentle()
             listening = true
             Speaker.shared.say("Fast! Hör noch einmal zu.")
-            Task {
-                try? await Task.sleep(nanoseconds: 1_600_000_000)
-                await play()
-            }
+            schedule(after: 1_600_000_000) { await play() }
         }
     }
 
@@ -185,8 +189,7 @@ struct EchoGameView: View {
             return
         }
         Speaker.shared.say(Phrases.randomPraise())
-        Task {
-            try? await Task.sleep(nanoseconds: 1_400_000_000)
+        schedule(after: 1_400_000_000) {
             index += 1
             await play()
         }
@@ -194,6 +197,16 @@ struct EchoGameView: View {
 
     private func replay() {
         guard !finished else { return }
-        Task { await play() }
+        schedule(after: 0) { await play() }
+    }
+
+    /// Runs one delayed step; a newer step replaces an older one, and nothing runs after the game is closed.
+    private func schedule(after nanoseconds: UInt64, _ action: @escaping @MainActor () async -> Void) {
+        pending?.cancel()
+        pending = Task { @MainActor in
+            if nanoseconds > 0 { try? await Task.sleep(nanoseconds: nanoseconds) }
+            guard !Task.isCancelled else { return }
+            await action()
+        }
     }
 }

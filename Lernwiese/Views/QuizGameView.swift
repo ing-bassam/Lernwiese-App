@@ -149,6 +149,7 @@ struct QuizGameView: View {
     }
 
     private func finish() {
+        guard !finished else { return }
         let earned = progress.recordCompletion(of: game)
         withAnimation(.easeOut(duration: 0.25)) { finished = true }
         burst += 1

@@ -23,6 +23,8 @@ struct TimeNoticeModifier: ViewModifier {
     @ObservedObject var settings: AppSettings
     @State private var shownFor: String?
     @State private var visibleMinutes: Int?
+    /// Shared by all banners: the meadow stays alive under a running game, and the notice must be spoken only once.
+    private static var spokenFor: String?
 
     func body(content: _ViewModifier_Content<Self>) -> some View {
         ZStack(alignment: .top) {
@@ -51,8 +53,11 @@ struct TimeNoticeModifier: ViewModifier {
         guard shownFor != key else { return }
         shownFor = key
         withAnimation(.spring(response: 0.5, dampingFraction: 0.8)) { visibleMinutes = minutes }
-        let spoken = minutes == 1 ? "eine Minute" : "\(minutes) Minuten"
-        Speaker.shared.say("Noch \(spoken), dann machen wir eine Pause.", interrupt: false)
+        if Self.spokenFor != key {
+            Self.spokenFor = key
+            let spoken = minutes == 1 ? "eine Minute" : "\(minutes) Minuten"
+            Speaker.shared.say("Noch \(spoken), dann machen wir eine Pause.", interrupt: false)
+        }
         DispatchQueue.main.asyncAfter(deadline: .now() + 9) { hide() }
     }
 
@@ -106,6 +111,7 @@ struct RestView: View {
                                 .foregroundColor(.white.opacity(0.75))
                                 .padding(.horizontal, 16)
                                 .padding(.vertical, 10)
+                                .frame(minHeight: 44)
                                 .background(Capsule().stroke(Color.white.opacity(0.4), lineWidth: 1.5))
                         }
                         .padding(.top, 8)

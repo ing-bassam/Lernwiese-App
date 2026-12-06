@@ -14,6 +14,7 @@ struct MemoryGameView: View {
     @State private var deck: MemoryDeck
     @State private var burst = 0
     @State private var finished = false
+    @State private var closed = false
     @State private var mismatchToken = 0
 
     init(game: GameID, level: Int, seed: UInt64, speaksIntro: Bool,
@@ -63,6 +64,7 @@ struct MemoryGameView: View {
         .onAppear {
             Speaker.shared.say(speaksIntro ? game.intro : "Finde jedes Tier und sein Futter.")
         }
+        .onDisappear { closed = true }
     }
 
     private var cardGrid: some View {
@@ -139,6 +141,7 @@ struct MemoryGameView: View {
     }
 
     private func finish() {
+        guard !finished, !closed else { return }
         let earned = progress.recordCompletion(of: game)
         withAnimation(.easeOut(duration: 0.25)) { finished = true }
         MusicPlayer.shared.playFinish()

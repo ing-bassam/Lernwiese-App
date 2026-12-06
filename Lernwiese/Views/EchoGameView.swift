@@ -54,7 +54,7 @@ struct EchoGameView: View {
                     GameTopBar(done: index, total: sequences.count, showsSpeaker: true,
                                onClose: onClose, onRepeat: replay, repeatLabel: "Töne nochmal anhören")
                     MascotSays(text: listening ? "Hör gut zu! 👂" : "Jetzt du! 🎵",
-                               mood: listening ? .happy : .waving, size: compact ? 90 : 120)
+                               mood: listening ? .happy : .waving, size: compact ? 90 : 120, hop: burst)
                     progressDots
                     flowerGrid(compact: compact, size: geo.size)
                         .frame(maxHeight: .infinity)

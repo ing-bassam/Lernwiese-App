@@ -60,7 +60,7 @@ struct ShapeGameView: View {
                         .minimumScaleFactor(0.6)
                         .accessibilityAddTraits(.isHeader)
                     HStack(alignment: .bottom, spacing: 12) {
-                        Mascot(mood: .thinking, size: compact ? 90 : 130)
+                        Mascot(mood: .thinking, size: compact ? 90 : 130, hop: burst)
                         if let current {
                             itemTile(current, side: compact ? 130 : 180)
                                 .id(index)

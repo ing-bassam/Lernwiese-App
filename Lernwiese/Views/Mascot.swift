@@ -8,10 +8,13 @@ struct Mascot: View {
 
     var mood: Mood = .happy
     var size: CGFloat = 120
+    /// Increase to let Pieks hop for joy (e.g. after a right answer).
+    var hop: Int = 0
 
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var blink = false
     @State private var bob = false
+    @State private var hopping = false
 
     private let spikes = Color(red: 0.47, green: 0.33, blue: 0.24)
     private let spikesDark = Color(red: 0.36, green: 0.24, blue: 0.17)
@@ -85,9 +88,32 @@ struct Mascot: View {
             }
         }
         .frame(width: size * 1.15, height: size)
-        .offset(y: reduceMotion ? 0 : (bob ? -size * 0.02 : size * 0.02))
+        // Calm breathing instead of hopping around; a short hop only as a reward.
+        .scaleEffect(x: 1, y: reduceMotion ? 1 : (bob ? 1.025 : 0.985), anchor: .bottom)
+        .offset(y: hopping ? -size * 0.18 : 0)
+        .rotationEffect(.degrees(hopping ? -6 : 0), anchor: .bottom)
         .accessibilityHidden(true)
         .onAppear(perform: animate)
+        .onChange(of: hop) { _ in celebrate() }
+        .task {
+            // Blinking stops by itself when Pieks leaves the screen (the task is cancelled).
+            guard !DemoContent.isActive else { return }
+            while !Task.isCancelled {
+                try? await Task.sleep(nanoseconds: UInt64.random(in: 2_500_000_000...5_000_000_000))
+                guard !Task.isCancelled else { return }
+                blink = true
+                try? await Task.sleep(nanoseconds: 150_000_000)
+                blink = false
+            }
+        }
+    }
+
+    private func celebrate() {
+        guard !reduceMotion, !DemoContent.isActive else { return }
+        withAnimation(.spring(response: 0.28, dampingFraction: 0.55)) { hopping = true }
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.28) {
+            withAnimation(.spring(response: 0.4, dampingFraction: 0.6)) { hopping = false }
+        }
     }
 
     private var foot: some View {
@@ -124,19 +150,8 @@ struct Mascot: View {
 
     private func animate() {
         guard !reduceMotion, !DemoContent.isActive else { return }
-        withAnimation(.easeInOut(duration: mood == .sleepy ? 2.2 : 1.1).repeatForever(autoreverses: true)) {
+        withAnimation(.easeInOut(duration: mood == .sleepy ? 2.6 : 1.8).repeatForever(autoreverses: true)) {
             bob = true
-        }
-        scheduleBlink()
-    }
-
-    private func scheduleBlink() {
-        DispatchQueue.main.asyncAfter(deadline: .now() + Double.random(in: 2.5...5)) {
-            blink = true
-            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
-                blink = false
-                scheduleBlink()
-            }
         }
     }
 }
@@ -177,10 +192,11 @@ struct MascotSays: View {
     let text: String
     var mood: Mascot.Mood = .happy
     var size: CGFloat = 96
+    var hop: Int = 0
 
     var body: some View {
         HStack(alignment: .center, spacing: 6) {
-            Mascot(mood: mood, size: size)
+            Mascot(mood: mood, size: size, hop: hop)
             Text(text)
                 .font(.rounded(max(16, size * 0.19), .heavy))
                 .foregroundColor(Palette.ink)

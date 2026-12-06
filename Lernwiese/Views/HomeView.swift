@@ -209,6 +209,7 @@ struct GameContainer: View {
         .onAppear {
             // The tone game is about listening, so the background music stays quiet there.
             MusicPlayer.shared.setMood(game.kind == .echo ? .silent : .play)
+            Haptics.prepare()
         }
     }
 

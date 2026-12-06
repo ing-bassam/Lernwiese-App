@@ -96,9 +96,22 @@ struct StarsView: View {
 
 struct BouncyButtonStyle: ButtonStyle {
     func makeBody(configuration: Configuration) -> some View {
-        configuration.label
-            .scaleEffect(configuration.isPressed ? 0.94 : 1)
-            .animation(.spring(response: 0.25, dampingFraction: 0.6), value: configuration.isPressed)
+        BouncyLabel(label: configuration.label, isPressed: configuration.isPressed)
+    }
+}
+
+/// Presses in with a soft spring; with "Reduce Motion" it only dims a little.
+private struct BouncyLabel<Label: View>: View {
+    let label: Label
+    let isPressed: Bool
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    var body: some View {
+        label
+            .scaleEffect(isPressed && !reduceMotion ? 0.94 : 1)
+            .opacity(isPressed && reduceMotion ? 0.75 : 1)
+            .animation(reduceMotion ? .easeOut(duration: 0.15) : .spring(response: 0.25, dampingFraction: 0.6),
+                       value: isPressed)
     }
 }
 
@@ -263,6 +276,7 @@ struct FinishView: View {
     let onAgain: () -> Void
     let onHome: () -> Void
     @State private var appeared = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         ZStack {
@@ -273,7 +287,8 @@ struct FinishView: View {
                     .font(.rounded(36, .heavy))
                     .foregroundColor(Palette.ink)
                 StarsView(count: stars, size: 46)
-                    .scaleEffect(appeared ? 1 : 0.4)
+                    .scaleEffect(appeared || reduceMotion ? 1 : 0.4)
+                    .opacity(appeared ? 1 : 0)
                 ViewThatFitsOrStack {
                     BigButton(title: "Nochmal", systemImage: "arrow.counterclockwise", tint: Tint.blue.color, action: onAgain)
                     BigButton(title: "Zur Wiese", systemImage: "house.fill", tint: Palette.correct, action: onHome)
@@ -285,7 +300,9 @@ struct FinishView: View {
             .frame(maxWidth: 560)
         }
         .onAppear {
-            withAnimation(.spring(response: 0.5, dampingFraction: 0.5)) { appeared = true }
+            withAnimation(reduceMotion ? .easeIn(duration: 0.3) : .spring(response: 0.5, dampingFraction: 0.5)) {
+                appeared = true
+            }
         }
     }
 }

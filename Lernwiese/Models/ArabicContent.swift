@@ -281,3 +281,116 @@ extension ContentPack {
                            produce: produce, growth: growth)
     }()
 }
+
+/// Arabic puzzle content ("Knobeln"). Same pictures and groups as German, so every check runs unchanged.
+extension ThinkingPack {
+    static let arabic: ThinkingPack = {
+        let shapeItems: [ShapeItem] = [
+            ShapeItem(thing: Thing("⚽️", "كرة", "الكرة"), shape: .circle),
+            ShapeItem(thing: Thing("🍪", "بسكويتة", "البسكويتة"), shape: .circle),
+            ShapeItem(thing: Thing("🍊", "برتقالة", "البرتقالة"), shape: .circle),
+            ShapeItem(thing: Thing("🕒", "ساعة", "الساعة"), shape: .circle),
+            ShapeItem(thing: Thing("🍩", "دونات", "الدونات"), shape: .circle),
+            ShapeItem(thing: Thing("🎁", "هدية", "الهدية"), shape: .square),
+            ShapeItem(thing: Thing("🎲", "حجر نرد", "حجر النرد"), shape: .square),
+            ShapeItem(thing: Thing("🧇", "وافل", "قطعة الوافل"), shape: .square),
+            ShapeItem(thing: Thing("🧊", "مكعب ثلج", "مكعب الثلج"), shape: .square),
+            ShapeItem(thing: Thing("🍕", "قطعة بيتزا", "قطعة البيتزا"), shape: .triangle),
+            ShapeItem(thing: Thing("⛺️", "خيمة", "الخيمة"), shape: .triangle),
+            ShapeItem(thing: Thing("🍙", "قطعة أرز", "قطعة الأرز"), shape: .triangle),
+            ShapeItem(thing: Thing("🎄", "شجرة صنوبر", "شجرة الصنوبر"), shape: .triangle),
+            ShapeItem(thing: Thing("⭐️", "نجمة", "النجمة"), shape: .star),
+            ShapeItem(thing: Thing("🌟", "نجمة لامعة", "النجمة اللامعة"), shape: .star),
+            ShapeItem(thing: Thing("❤️", "قلب أحمر", "القلب الأحمر"), shape: .heart),
+            ShapeItem(thing: Thing("💚", "قلب أخضر", "القلب الأخضر"), shape: .heart),
+            ShapeItem(thing: Thing("💜", "قلب بنفسجي", "القلب البنفسجي"), shape: .heart),
+        ]
+
+        let patternPieces: [Picture] = [
+            Picture(emoji: "🍎", name: "تفاحة"),
+            Picture(emoji: "🍌", name: "موزة"),
+            Picture(emoji: "🍇", name: "عنب"),
+            Picture(emoji: "⭐️", name: "نجمة"),
+            Picture(emoji: "🌙", name: "قمر"),
+            Picture(emoji: "☀️", name: "شمس"),
+            Picture(emoji: "❤️", name: "قلب"),
+            Picture(emoji: "🔵", name: "دائرة زرقاء"),
+            Picture(emoji: "🟩", name: "مربع أخضر"),
+            Picture(emoji: "🐞", name: "دعسوقة"),
+            Picture(emoji: "🐟", name: "سمكة"),
+            Picture(emoji: "🌸", name: "زهرة"),
+            Picture(emoji: "🍄", name: "فطر"),
+        ]
+
+        let shadowAnimals: [Thing] = [
+            Thing("🦒", "زرافة", "الزرافة"),
+            Thing("🐘", "فيل", "الفيل"),
+            Thing("🐇", "أرنب", "الأرنب"),
+            Thing("🦀", "سلطعون", "السلطعون"),
+            Thing("🐌", "حلزون", "الحلزون"),
+            Thing("🦋", "فراشة", "الفراشة"),
+            Thing("🐢", "سلحفاة", "السلحفاة"),
+            Thing("🦆", "بطة", "البطة"),
+            Thing("🐿️", "سنجاب", "السنجاب"),
+            Thing("🦕", "ديناصور", "الديناصور"),
+            Thing("🐓", "ديك", "الديك"),
+            Thing("🦘", "كنغر", "الكنغر"),
+        ]
+
+        let shadowObjects: [Thing] = [
+            Thing("🚲", "دراجة", "الدراجة"),
+            Thing("✂️", "مقص", "المقص"),
+            Thing("🔑", "مفتاح", "المفتاح"),
+            Thing("☂️", "مظلة", "المظلة"),
+            Thing("🎸", "غيتار", "الغيتار"),
+            Thing("🚁", "هليكوبتر", "الهليكوبتر"),
+            Thing("⚓️", "مرساة", "المرساة"),
+            Thing("🍐", "إجاصة", "الإجاصة"),
+            Thing("🥕", "جزرة", "الجزرة"),
+            Thing("🌵", "صبّار", "الصبّار"),
+            Thing("✈️", "طائرة", "الطائرة"),
+            Thing("🍄", "فطر", "الفطر"),
+        ]
+
+        let groups: [ThingGroup] = [
+            ThingGroup(id: "fruit", label: "فواكه", members: [
+                Thing("🍎", "تفاحة", "التفاحة"), Thing("🍌", "موزة", "الموزة"),
+                Thing("🍐", "إجاصة", "الإجاصة"), Thing("🍇", "عنب", "العنب"),
+                Thing("🍓", "فراولة", "الفراولة"), Thing("🍒", "كرز", "الكرز"),
+            ]),
+            ThingGroup(id: "vegetables", label: "خضار", members: [
+                Thing("🥕", "جزرة", "الجزرة"), Thing("🥦", "بروكلي", "البروكلي"),
+                Thing("🌽", "ذرة", "الذرة"), Thing("🥒", "خيارة", "الخيارة"),
+                Thing("🥔", "بطاطا", "البطاطا"), Thing("🫑", "فليفلة", "الفليفلة"),
+            ]),
+            ThingGroup(id: "vehicles", label: "وسائل نقل", members: [
+                Thing("🚗", "سيارة", "السيارة"), Thing("🚌", "باص", "الباص"),
+                Thing("🚲", "دراجة", "الدراجة"), Thing("🚂", "قطار", "القطار"),
+                Thing("🚜", "تراكتور", "التراكتور"), Thing("✈️", "طائرة", "الطائرة"),
+            ]),
+            ThingGroup(id: "clothes", label: "ملابس", members: [
+                Thing("👕", "قميص", "القميص"), Thing("👖", "بنطال", "البنطال"),
+                Thing("🧦", "جوارب", "الجوارب"), Thing("🧢", "طاقية", "الطاقية"),
+                Thing("👗", "فستان", "الفستان"), Thing("🧤", "قفازات", "القفازات"),
+            ]),
+            ThingGroup(id: "music", label: "آلات موسيقية", members: [
+                Thing("🎸", "غيتار", "الغيتار"), Thing("🥁", "طبل", "الطبل"),
+                Thing("🎺", "بوق", "البوق"), Thing("🎻", "كمان", "الكمان"),
+                Thing("🎹", "بيانو", "البيانو"), Thing("🪗", "أكورديون", "الأكورديون"),
+            ]),
+            ThingGroup(id: "sea", label: "حيوانات بحرية", members: [
+                Thing("🐳", "حوت", "الحوت"), Thing("🐬", "دلفين", "الدلفين"),
+                Thing("🐙", "أخطبوط", "الأخطبوط"), Thing("🦀", "سلطعون", "السلطعون"),
+                Thing("🐠", "سمكة", "السمكة"), Thing("🦈", "قرش", "القرش"),
+            ]),
+            ThingGroup(id: "toys", label: "ألعاب", members: [
+                Thing("🧸", "دبدوب", "الدبدوب"), Thing("🪀", "يويو", "اليويو"),
+                Thing("🪁", "طائرة ورقية", "الطائرة الورقية"), Thing("⚽️", "كرة", "الكرة"),
+                Thing("🎈", "بالون", "البالون"), Thing("🧩", "أحجية", "الأحجية"),
+            ]),
+        ]
+
+        return ThinkingPack(shapeItems: shapeItems, patternPieces: patternPieces, shadowAnimals: shadowAnimals,
+                            shadowObjects: shadowObjects, groups: groups)
+    }()
+}

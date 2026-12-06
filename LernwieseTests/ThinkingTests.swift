@@ -2,7 +2,19 @@ import XCTest
 @testable import Lernwiese
 
 /// The "Knobeln" world: every task must have exactly one sensible answer.
-final class ThinkingTests: XCTestCase {
+class ThinkingTests: XCTestCase {
+    var language: AppLanguage { .german }
+
+    override func setUp() {
+        super.setUp()
+        AppLanguage.override = language
+    }
+
+    override func tearDown() {
+        AppLanguage.override = nil
+        super.tearDown()
+    }
+
     private func rounds(_ game: GameID, level: Int, seed: UInt64) -> [Round] {
         var rng = SeededGenerator(seed: seed)
         return RoundFactory.rounds(for: game, level: level, using: &rng)

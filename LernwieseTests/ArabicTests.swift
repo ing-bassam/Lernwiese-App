@@ -40,6 +40,25 @@ final class ArabicContentTests: ContentTests {
     }
 }
 
+/// Every puzzle check of `ThinkingTests` again, with the Arabic content.
+final class ArabicThinkingTests: ThinkingTests {
+    override var language: AppLanguage { .arabic }
+
+    func testShapeSentences() {
+        let say = ArabicPhrases()
+        let ball = Thing("⚽️", "كرة", "الكرة")
+        XCTAssertEqual(say.shapeFact(ball, .circle), "شكل الكرة مثل الدائرة.")
+        XCTAssertEqual(say.shapeQuestion(ball, next: false), "أين مكان الكرة؟")
+        XCTAssertEqual(ShapeKind.triangle.name, "مثلث")
+    }
+
+    func testSameGroupsAsGerman() {
+        XCTAssertEqual(ThinkingPack.arabic.groups.map(\.id), ThinkingPack.german.groups.map(\.id))
+        XCTAssertEqual(ThinkingPack.arabic.groups.map { $0.members.map(\.emoji) },
+                       ThinkingPack.german.groups.map { $0.members.map(\.emoji) })
+    }
+}
+
 /// Every round check of `RoundFactoryTests` again, with the Arabic content.
 final class ArabicRoundFactoryTests: RoundFactoryTests {
     override var language: AppLanguage { .arabic }
@@ -53,7 +72,7 @@ final class ArabicRoundFactoryTests: RoundFactoryTests {
     /// The games of the worlds Zahlen, Tiere and Natur are fully Arabic: no Latin letters in what is shown or read.
     func testTranslatedGamesHaveNoGermanLeft() {
         let translated: [GameID] = [.counting, .compare, .arithmetic, .habitat, .babies, .seasons, .weather,
-                                    .fruitVeg, .growth]
+                                    .fruitVeg, .growth, .patterns, .shadows, .oddOne]
         let latin = CharacterSet(charactersIn: "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZäöüÄÖÜß")
         for game in translated {
             for level in 0...2 {

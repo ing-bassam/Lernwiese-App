@@ -23,12 +23,12 @@ extension RoundFactory {
             let unitNames = unit.map { pieces[$0].name }
             rounds.append(Round(
                 id: index,
-                prompt: "Was kommt als Nächstes?",
-                spoken: "Schau dir das Muster an. Was kommt als Nächstes?",
+                prompt: say.patternPrompt,
+                spoken: say.patternSpoken,
                 stage: .pattern(shown),
                 choices: arranged.choices,
                 answer: arranged.answer,
-                fact: "Das Muster geht immer so: \(unitNames.joined(separator: ", "))."))
+                fact: say.patternFact(unitNames)))
         }
         return rounds
     }
@@ -56,12 +56,12 @@ extension RoundFactory {
             let arranged = arrange(.picture(correct.picture), wrong.map { .picture($0.picture) }, using: &rng)
             rounds.append(Round(
                 id: index,
-                prompt: "Wem gehört der Schatten?",
-                spoken: "Wem gehört dieser Schatten?",
+                prompt: say.shadowPrompt,
+                spoken: say.shadowSpoken,
                 stage: .shadow(correct.picture),
                 choices: arranged.choices,
                 answer: arranged.answer,
-                fact: "Das ist \(correct.subject)."))
+                fact: say.shadowFact(correct)))
         }
         return rounds
     }
@@ -89,12 +89,12 @@ extension RoundFactory {
             let arranged = arrange(.picture(odd.picture), members.map { .picture($0.picture) }, using: &rng)
             rounds.append(Round(
                 id: index,
-                prompt: "Was passt nicht dazu?",
-                spoken: "Ein Bild passt nicht dazu. Welches ist es?",
+                prompt: say.oddPrompt,
+                spoken: say.oddSpoken,
                 stage: .none,
                 choices: arranged.choices,
                 answer: arranged.answer,
-                fact: "\(odd.subject.capitalizedFirst) passt nicht dazu. Die anderen sind alle \(group.label)."))
+                fact: say.oddFact(odd, group: group)))
         }
         return rounds
     }

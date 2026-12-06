@@ -38,6 +38,24 @@ protocol GamePhrases {
     var vegetableTitle: String { get }
     func sequenceQuestion(missingIsLast: Bool) -> String
 
+    // Knobeln
+    var patternPrompt: String { get }
+    var patternSpoken: String { get }
+    func patternFact(_ names: [String]) -> String
+    var shadowPrompt: String { get }
+    var shadowSpoken: String { get }
+    func shadowFact(_ thing: Thing) -> String
+    var oddPrompt: String { get }
+    var oddSpoken: String { get }
+    func oddFact(_ odd: Thing, group: ThingGroup) -> String
+
+    // Formen-Garten
+    func shapeName(_ shape: ShapeKind) -> String
+    func shapeQuestion(_ thing: Thing, next: Bool) -> String
+    func shapeFact(_ thing: Thing, _ shape: ShapeKind) -> String
+    func shapeWrong(_ shape: ShapeKind) -> String
+    var allSorted: String { get }
+
     /// ["Kalb", "Lamm", "Ferkel"] -> "Kalb, Lamm oder Ferkel"
     func spokenList(_ words: [String]) -> String
 }
@@ -101,6 +119,44 @@ struct GermanPhrases: GamePhrases {
     let fruitTitle = "Obst"
     let vegetableTitle = "Gemüse"
     func sequenceQuestion(missingIsLast: Bool) -> String { missingIsLast ? "Was kommt danach?" : "Was fehlt?" }
+
+    let patternPrompt = "Was kommt als Nächstes?"
+    let patternSpoken = "Schau dir das Muster an. Was kommt als Nächstes?"
+    func patternFact(_ names: [String]) -> String { "Das Muster geht immer so: \(names.joined(separator: ", "))." }
+    let shadowPrompt = "Wem gehört der Schatten?"
+    let shadowSpoken = "Wem gehört dieser Schatten?"
+    func shadowFact(_ thing: Thing) -> String { "Das ist \(thing.subject)." }
+    let oddPrompt = "Was passt nicht dazu?"
+    let oddSpoken = "Ein Bild passt nicht dazu. Welches ist es?"
+    func oddFact(_ odd: Thing, group: ThingGroup) -> String {
+        "\(odd.subject.capitalizedFirst) passt nicht dazu. Die anderen sind alle \(group.label)."
+    }
+
+    func shapeName(_ shape: ShapeKind) -> String {
+        switch shape {
+        case .circle: return "Kreis"
+        case .square: return "Quadrat"
+        case .triangle: return "Dreieck"
+        case .star: return "Stern"
+        case .heart: return "Herz"
+        }
+    }
+    func shapeQuestion(_ thing: Thing, next: Bool) -> String {
+        next ? "Und wohin passt \(thing.subject)?" : "Wohin passt \(thing.subject)?"
+    }
+    func shapeFact(_ thing: Thing, _ shape: ShapeKind) -> String {
+        let likeness: String
+        switch shape {
+        case .circle: likeness = "ist rund wie ein Kreis"
+        case .square: likeness = "hat vier gleiche Seiten wie ein Quadrat"
+        case .triangle: likeness = "hat drei Ecken wie ein Dreieck"
+        case .star: likeness = "hat fünf Zacken"
+        case .heart: likeness = "hat die Form von einem Herz"
+        }
+        return "\(thing.subject.capitalizedFirst) \(likeness)."
+    }
+    func shapeWrong(_ shape: ShapeKind) -> String { "Das ist ein \(shapeName(shape))." }
+    let allSorted = "Alles einsortiert!"
 
     func spokenList(_ words: [String]) -> String {
         guard words.count > 1 else { return words.first ?? "" }
@@ -173,6 +229,38 @@ struct ArabicPhrases: GamePhrases {
     let fruitTitle = "فاكهة"
     let vegetableTitle = "خضار"
     func sequenceQuestion(missingIsLast: Bool) -> String { missingIsLast ? "ماذا يأتي بعد ذلك؟" : "ماذا ينقص؟" }
+
+    let patternPrompt = "ماذا يأتي بعد ذلك؟"
+    let patternSpoken = "انظر إلى النمط. ماذا يأتي بعد ذلك؟"
+    func patternFact(_ names: [String]) -> String { "النمط يتكرر هكذا: \(names.joined(separator: "، "))." }
+    let shadowPrompt = "لمن هذا الظل؟"
+    let shadowSpoken = "لمن هذا الظل؟"
+    func shadowFact(_ thing: Thing) -> String { "إنه ظل \(thing.subject)." }
+    let oddPrompt = "ما الذي لا يناسب؟"
+    let oddSpoken = "صورة واحدة لا تناسب الباقي. أيّها؟"
+    func oddFact(_ odd: Thing, group: ThingGroup) -> String {
+        "الباقي كلّه \(group.label)، أمّا \(odd.subject) فلا."
+    }
+
+    func shapeName(_ shape: ShapeKind) -> String {
+        switch shape {
+        case .circle: return "دائرة"
+        case .square: return "مربع"
+        case .triangle: return "مثلث"
+        case .star: return "نجمة"
+        case .heart: return "قلب"
+        }
+    }
+    /// "الدائرة" – with the article, for "مثل الدائرة".
+    private func shapeWithArticle(_ shape: ShapeKind) -> String { "ال" + shapeName(shape) }
+    func shapeQuestion(_ thing: Thing, next: Bool) -> String {
+        next ? "وأين مكان \(thing.subject)؟" : "أين مكان \(thing.subject)؟"
+    }
+    func shapeFact(_ thing: Thing, _ shape: ShapeKind) -> String {
+        "شكل \(thing.subject) مثل \(shapeWithArticle(shape))."
+    }
+    func shapeWrong(_ shape: ShapeKind) -> String { "هذا الشكل \(shapeName(shape))." }
+    let allSorted = "رتّبنا كل شيء!"
 
     func spokenList(_ words: [String]) -> String {
         guard words.count > 1 else { return words.first ?? "" }

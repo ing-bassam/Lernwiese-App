@@ -275,3 +275,125 @@ extension ContentPack {
                            produce: produce, growth: growth)
     }()
 }
+
+/// German puzzle content ("Knobeln").
+extension ThinkingPack {
+    static let german: ThinkingPack = {
+        // MARK: - Formen-Garten
+
+        let shapeItems: [ShapeItem] = [
+            ShapeItem(thing: Thing("⚽️", "Ball", "der Ball"), shape: .circle),
+            ShapeItem(thing: Thing("🍪", "Keks", "der Keks"), shape: .circle),
+            ShapeItem(thing: Thing("🍊", "Orange", "die Orange"), shape: .circle),
+            ShapeItem(thing: Thing("🕒", "Uhr", "die Uhr"), shape: .circle),
+            ShapeItem(thing: Thing("🍩", "Donut", "der Donut"), shape: .circle),
+            ShapeItem(thing: Thing("🎁", "Geschenk", "das Geschenk"), shape: .square),
+            ShapeItem(thing: Thing("🎲", "Würfel", "der Würfel"), shape: .square),
+            ShapeItem(thing: Thing("🧇", "Waffel", "die Waffel"), shape: .square),
+            ShapeItem(thing: Thing("🧊", "Eiswürfel", "der Eiswürfel"), shape: .square),
+            ShapeItem(thing: Thing("🍕", "Pizzastück", "das Pizzastück"), shape: .triangle),
+            ShapeItem(thing: Thing("⛺️", "Zelt", "das Zelt"), shape: .triangle),
+            ShapeItem(thing: Thing("🍙", "Reisdreieck", "das Reisdreieck"), shape: .triangle),
+            ShapeItem(thing: Thing("🎄", "Tannenbaum", "der Tannenbaum"), shape: .triangle),
+            ShapeItem(thing: Thing("⭐️", "Stern", "der Stern"), shape: .star),
+            ShapeItem(thing: Thing("🌟", "Glitzerstern", "der Glitzerstern"), shape: .star),
+            ShapeItem(thing: Thing("❤️", "rotes Herz", "das rote Herz"), shape: .heart),
+            ShapeItem(thing: Thing("💚", "grünes Herz", "das grüne Herz"), shape: .heart),
+            ShapeItem(thing: Thing("💜", "lila Herz", "das lila Herz"), shape: .heart),
+        ]
+
+        // MARK: - Muster legen
+
+        /// Pictures that are easy to tell apart by colour and form.
+        let patternPieces: [Picture] = [
+            Picture(emoji: "🍎", name: "Apfel"),
+            Picture(emoji: "🍌", name: "Banane"),
+            Picture(emoji: "🍇", name: "Trauben"),
+            Picture(emoji: "⭐️", name: "Stern"),
+            Picture(emoji: "🌙", name: "Mond"),
+            Picture(emoji: "☀️", name: "Sonne"),
+            Picture(emoji: "❤️", name: "Herz"),
+            Picture(emoji: "🔵", name: "blauer Kreis"),
+            Picture(emoji: "🟩", name: "grünes Quadrat"),
+            Picture(emoji: "🐞", name: "Marienkäfer"),
+            Picture(emoji: "🐟", name: "Fisch"),
+            Picture(emoji: "🌸", name: "Blüte"),
+            Picture(emoji: "🍄", name: "Pilz"),
+        ]
+
+
+        // MARK: - Schatten-Rätsel
+
+        let shadowAnimals: [Thing] = [
+            Thing("🦒", "Giraffe", "die Giraffe"),
+            Thing("🐘", "Elefant", "der Elefant"),
+            Thing("🐇", "Hase", "der Hase"),
+            Thing("🦀", "Krabbe", "die Krabbe"),
+            Thing("🐌", "Schnecke", "die Schnecke"),
+            Thing("🦋", "Schmetterling", "der Schmetterling"),
+            Thing("🐢", "Schildkröte", "die Schildkröte"),
+            Thing("🦆", "Ente", "die Ente"),
+            Thing("🐿️", "Eichhörnchen", "das Eichhörnchen"),
+            Thing("🦕", "Dinosaurier", "der Dinosaurier"),
+            Thing("🐓", "Hahn", "der Hahn"),
+            Thing("🦘", "Känguru", "das Känguru"),
+        ]
+
+        let shadowObjects: [Thing] = [
+            Thing("🚲", "Fahrrad", "das Fahrrad"),
+            Thing("✂️", "Schere", "die Schere"),
+            Thing("🔑", "Schlüssel", "der Schlüssel"),
+            Thing("☂️", "Regenschirm", "der Regenschirm"),
+            Thing("🎸", "Gitarre", "die Gitarre"),
+            Thing("🚁", "Hubschrauber", "der Hubschrauber"),
+            Thing("⚓️", "Anker", "der Anker"),
+            Thing("🍐", "Birne", "die Birne"),
+            Thing("🥕", "Möhre", "die Möhre"),
+            Thing("🌵", "Kaktus", "der Kaktus"),
+            Thing("✈️", "Flugzeug", "das Flugzeug"),
+            Thing("🍄", "Pilz", "der Pilz"),
+        ]
+
+        // MARK: - Was passt nicht?
+
+        let groups: [ThingGroup] = [
+            ThingGroup(id: "fruit", label: "Obst", members: [
+                Thing("🍎", "Apfel", "der Apfel"), Thing("🍌", "Banane", "die Banane"),
+                Thing("🍐", "Birne", "die Birne"), Thing("🍇", "Trauben", "die Trauben"),
+                Thing("🍓", "Erdbeere", "die Erdbeere"), Thing("🍒", "Kirschen", "die Kirschen"),
+            ]),
+            ThingGroup(id: "vegetables", label: "Gemüse", members: [
+                Thing("🥕", "Möhre", "die Möhre"), Thing("🥦", "Brokkoli", "der Brokkoli"),
+                Thing("🌽", "Mais", "der Mais"), Thing("🥒", "Gurke", "die Gurke"),
+                Thing("🥔", "Kartoffel", "die Kartoffel"), Thing("🫑", "Paprika", "die Paprika"),
+            ]),
+            ThingGroup(id: "vehicles", label: "Fahrzeuge", members: [
+                Thing("🚗", "Auto", "das Auto"), Thing("🚌", "Bus", "der Bus"),
+                Thing("🚲", "Fahrrad", "das Fahrrad"), Thing("🚂", "Zug", "der Zug"),
+                Thing("🚜", "Traktor", "der Traktor"), Thing("✈️", "Flugzeug", "das Flugzeug"),
+            ]),
+            ThingGroup(id: "clothes", label: "Kleidung", members: [
+                Thing("👕", "T-Shirt", "das T-Shirt"), Thing("👖", "Hose", "die Hose"),
+                Thing("🧦", "Socken", "die Socken"), Thing("🧢", "Mütze", "die Mütze"),
+                Thing("👗", "Kleid", "das Kleid"), Thing("🧤", "Handschuhe", "die Handschuhe"),
+            ]),
+            ThingGroup(id: "music", label: "Musikinstrumente", members: [
+                Thing("🎸", "Gitarre", "die Gitarre"), Thing("🥁", "Trommel", "die Trommel"),
+                Thing("🎺", "Trompete", "die Trompete"), Thing("🎻", "Geige", "die Geige"),
+                Thing("🎹", "Klavier", "das Klavier"), Thing("🪗", "Akkordeon", "das Akkordeon"),
+            ]),
+            ThingGroup(id: "sea", label: "Tiere im Meer", members: [
+                Thing("🐳", "Wal", "der Wal"), Thing("🐬", "Delfin", "der Delfin"),
+                Thing("🐙", "Krake", "der Krake"), Thing("🦀", "Krabbe", "die Krabbe"),
+                Thing("🐠", "Fisch", "der Fisch"), Thing("🦈", "Hai", "der Hai"),
+            ]),
+            ThingGroup(id: "toys", label: "Spielsachen", members: [
+                Thing("🧸", "Teddy", "der Teddy"), Thing("🪀", "Jo-Jo", "das Jo-Jo"),
+                Thing("🪁", "Drachen", "der Drachen"), Thing("⚽️", "Ball", "der Ball"),
+                Thing("🎈", "Luftballon", "der Luftballon"), Thing("🧩", "Puzzle", "das Puzzle"),
+            ]),
+        ]
+        return ThinkingPack(shapeItems: shapeItems, patternPieces: patternPieces, shadowAnimals: shadowAnimals,
+                            shadowObjects: shadowObjects, groups: groups)
+    }()
+}

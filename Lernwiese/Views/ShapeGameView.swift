@@ -52,7 +52,7 @@ struct ShapeGameView: View {
                 VStack(spacing: compact ? 10 : 16) {
                     GameTopBar(done: index, total: round.items.count, showsSpeaker: settings.speechEnabled,
                                onClose: onClose, onRepeat: speakItem)
-                    Text(current.map { "Wohin passt \($0.thing.subject)?" } ?? "Alles einsortiert!")
+                    Text(current.map { RoundFactory.say.shapeQuestion($0.thing, next: false) } ?? RoundFactory.say.allSorted)
                         .font(.rounded(compact ? 28 : 36, .heavy))
                         .foregroundColor(Palette.ink)
                         .multilineTextAlignment(.center)
@@ -181,13 +181,13 @@ struct ShapeGameView: View {
             burst += 1
             Haptics.success()
             MusicPlayer.shared.playCorrect()
-            let fact = "\(item.thing.subject.capitalizedFirst) \(shape.likeness)."
+            let fact = RoundFactory.say.shapeFact(item.thing, shape)
             if index >= round.items.count {
                 finish(after: fact)
             } else {
                 Speaker.shared.say("\(Phrases.randomPraise()) \(fact)")
                 if let next = current {
-                    Speaker.shared.say("Und wohin passt \(next.thing.subject)?", interrupt: false)
+                    Speaker.shared.say(RoundFactory.say.shapeQuestion(next.thing, next: true), interrupt: false)
                 }
             }
         } else {
@@ -195,14 +195,14 @@ struct ShapeGameView: View {
             withAnimation(reduceMotion ? nil : .linear(duration: 0.45)) { wrongShake[shape, default: 0] += 1 }
             Haptics.gentle()
             MusicPlayer.shared.playTryAgain()
-            Speaker.shared.say("Das ist ein \(shape.name). \(Phrases.randomTryAgain())")
+            Speaker.shared.say("\(RoundFactory.say.shapeWrong(shape)) \(Phrases.randomTryAgain())")
         }
     }
 
     private func speakItem() {
         let intro = speaksIntro && index == 0 ? game.intro + " " : ""
         guard let item = current else { return }
-        Speaker.shared.say(intro + "Wohin passt \(item.thing.subject)?")
+        Speaker.shared.say(intro + RoundFactory.say.shapeQuestion(item.thing, next: false))
     }
 
     private func finish(after fact: String) {

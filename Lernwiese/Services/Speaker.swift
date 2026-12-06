@@ -7,10 +7,15 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
 
     private let synthesizer = AVSpeechSynthesizer()
     private var automaticVoice: AVSpeechSynthesisVoice?
+    /// Reading the system voice list is slow; it is read once at launch and again when the app comes back.
+    private var voiceCache: [VoiceCandidate] = []
 
     override init() {
         super.init()
         synthesizer.delegate = self
+        // Reading aloud is essential for children who cannot read yet: the system gives speech its own audio
+        // session, so it is independent of the game sounds, which follow the silent switch.
+        synthesizer.usesApplicationAudioSession = false
         refreshVoices()
     }
 
@@ -34,22 +39,24 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
         }
     }
 
-    /// Spoken instructions are part of the game, so they also play with the silent switch on; music from other
-    /// apps is ducked. Lernwiese's own music can be switched off in the parents' area.
+    /// Apple's standard for games: music and sounds follow the silent switch and mix with other apps' audio
+    /// (category `.ambient`). Reading aloud uses its own system session (see `init`).
     func prepareAudioSession() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.duckOthers])
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [])
     }
 
     /// Looks for the best voice again – parents may have downloaded a premium voice in the meantime.
     func refreshVoices() {
-        let best = VoiceChooser.best(from: germanVoices())
+        let language = AppLanguage.current
+        voiceCache = VoiceChooser.ranked(AVSpeechSynthesisVoice.speechVoices().map(Self.candidate), language: language)
+        let best = voiceCache.first
         automaticVoice = best.flatMap { AVSpeechSynthesisVoice(identifier: $0.identifier) }
-            ?? AVSpeechSynthesisVoice(language: "de-DE")
+            ?? AVSpeechSynthesisVoice(language: language.preferredVoiceLanguage)
     }
 
-    /// Installed German voices that sound natural, best first.
-    func germanVoices() -> [VoiceCandidate] {
-        VoiceChooser.ranked(AVSpeechSynthesisVoice.speechVoices().map(Self.candidate))
+    /// Installed voices for the app language that sound natural, best first.
+    func installedVoices() -> [VoiceCandidate] {
+        voiceCache
     }
 
     var automaticVoiceName: String? {

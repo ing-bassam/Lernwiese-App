@@ -1,7 +1,21 @@
 import XCTest
 @testable import Lernwiese
 
-final class RoundFactoryTests: XCTestCase {
+/// Runs in German; `ArabicRoundFactoryTests` runs the same checks with the Arabic content.
+class RoundFactoryTests: XCTestCase {
+    /// The language under test; subclasses override it.
+    var language: AppLanguage { .german }
+
+    override func setUp() {
+        super.setUp()
+        AppLanguage.override = language
+    }
+
+    override func tearDown() {
+        AppLanguage.override = nil
+        super.tearDown()
+    }
+
     private let questionGames = GameID.allCases.filter { $0.kind == .quiz }
 
     private func rounds(_ game: GameID, level: Int, seed: UInt64) -> [Round] {
@@ -83,10 +97,12 @@ final class RoundFactoryTests: XCTestCase {
                     }
                     XCTAssertEqual(counts.count, 2)
                     XCTAssertNotEqual(counts[0], counts[1])
-                    let expected = round.prompt.contains("weniger") ? counts.min() : counts.max()
+                    let asksFewer = round.prompt == RoundFactory.say.comparePrompt(fewer: true)
+                    let expected = asksFewer ? counts.min() : counts.max()
                     XCTAssertEqual(counts[round.answer], expected)
                     if level == 0 {
-                        XCTAssertTrue(round.prompt.contains("mehr"), "the youngest only get 'more' questions")
+                        XCTAssertEqual(round.prompt, RoundFactory.say.comparePrompt(fewer: false),
+                                       "the youngest only get 'more' questions")
                     }
                 }
             }
@@ -125,10 +141,15 @@ final class RoundFactoryTests: XCTestCase {
     func testHabitatNeverOffersTwoHomesThatCouldBothBeRight() {
         for seed in 1...300 {
             for round in rounds(.habitat, level: 2, seed: UInt64(seed)) {
-                let names = round.choices.map(\.spokenName)
                 guard case .picture(let correct) = round.choices[round.answer] else { return XCTFail() }
-                if correct.name == "Dschungel" { XCTAssertFalse(names.contains("Savanne")) }
-                if correct.name == "Savanne" { XCTAssertFalse(names.contains("Dschungel")) }
+                let shown = round.choices.compactMap { choice -> Habitat? in
+                    guard case .picture(let picture) = choice else { return nil }
+                    return Content.habitats.first { $0.picture == picture }
+                }
+                XCTAssertEqual(shown.count, round.choices.count)
+                if let home = Content.habitats.first(where: { $0.picture == correct }) {
+                    XCTAssertFalse(shown.contains { Content.areRelated($0, home) }, "\(home.id) offered with a related home")
+                }
                 guard case .item(let animal) = round.stage else { return XCTFail() }
                 let expected = Content.animals.first { $0.picture == animal }?.habitat.picture
                 XCTAssertEqual(correct, expected)
@@ -137,7 +158,8 @@ final class RoundFactoryTests: XCTestCase {
     }
 
     func testWeatherWrongAnswersComeFromOppositeWeather() {
-        let houseName = "Ins Haus"
+        let houseNames = Set(Content.weathers.flatMap(\.items).filter { !$0.canBeWrongAnswer }.map(\.picture.name))
+        XCTAssertFalse(houseNames.isEmpty)
         for seed in 1...300 {
             for round in rounds(.weather, level: 2, seed: UInt64(seed)) {
                 guard case .item(let weatherPicture) = round.stage,
@@ -145,7 +167,7 @@ final class RoundFactoryTests: XCTestCase {
                     return XCTFail("missing weather")
                 }
                 for (index, choice) in round.choices.enumerated() where index != round.answer {
-                    XCTAssertNotEqual(choice.spokenName, houseName)
+                    XCTAssertFalse(houseNames.contains(choice.spokenName))
                     guard case .picture(let picture) = choice else { return XCTFail() }
                     let source = Content.weathers.first { $0.items.contains { $0.picture == picture } }
                     XCTAssertEqual(source?.isSunny, !weather.isSunny)

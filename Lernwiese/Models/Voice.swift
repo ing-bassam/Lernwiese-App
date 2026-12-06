@@ -36,15 +36,14 @@ struct VoiceCandidate: Equatable, Identifiable {
 /// Picks the most natural German voice: premium before enhanced before standard; then German from Germany,
 /// then a female voice (perceived as softer by most children), then a few voices known to sound friendly.
 enum VoiceChooser {
-    static let friendlyNames = ["Anna", "Petra", "Helena", "Marlene", "Katja"]
-
-    static func isUsable(_ voice: VoiceCandidate) -> Bool {
-        voice.language.hasPrefix("de") && !voice.isExcluded
+    static func isUsable(_ voice: VoiceCandidate, language: AppLanguage = .german) -> Bool {
+        voice.language.hasPrefix(language.voicePrefix) && !voice.isExcluded
     }
 
-    static func score(_ voice: VoiceCandidate) -> Int {
+    static func score(_ voice: VoiceCandidate, language: AppLanguage = .german) -> Int {
+        let friendlyNames = language.friendlyVoiceNames
         var score = voice.quality * 1000
-        if voice.language == "de-DE" { score += 100 }
+        if voice.language == language.preferredVoiceLanguage { score += 100 }
         if voice.isFemale { score += 50 }
         if let index = friendlyNames.firstIndex(where: { voice.name.hasPrefix($0) }) {
             score += friendlyNames.count - index
@@ -52,22 +51,22 @@ enum VoiceChooser {
         return score
     }
 
-    /// Usable voices, best first.
-    static func ranked(_ voices: [VoiceCandidate]) -> [VoiceCandidate] {
-        voices.filter(isUsable).sorted { first, second in
-            let a = score(first)
-            let b = score(second)
+    /// Usable voices for the language, best first.
+    static func ranked(_ voices: [VoiceCandidate], language: AppLanguage = .german) -> [VoiceCandidate] {
+        voices.filter { isUsable($0, language: language) }.sorted { first, second in
+            let a = score(first, language: language)
+            let b = score(second, language: language)
             return a != b ? a > b : first.name < second.name
         }
     }
 
-    static func best(from voices: [VoiceCandidate]) -> VoiceCandidate? {
-        ranked(voices).first
+    static func best(from voices: [VoiceCandidate], language: AppLanguage = .german) -> VoiceCandidate? {
+        ranked(voices, language: language).first
     }
 
     /// True when only standard voices are installed – then parents get a tip to download a better one.
-    static func onlyStandardVoices(in voices: [VoiceCandidate]) -> Bool {
-        (best(from: voices)?.quality ?? 1) < 2
+    static func onlyStandardVoices(in voices: [VoiceCandidate], language: AppLanguage = .german) -> Bool {
+        (best(from: voices, language: language)?.quality ?? 1) < 2
     }
 }
 

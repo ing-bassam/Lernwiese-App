@@ -130,8 +130,10 @@ struct RestView: View {
         }
         .onAppear {
             MusicPlayer.shared.setMood(.rest)
+            playTime.setPaused(true, reason: "rest")
             speak()
         }
+        .onDisappear { playTime.setPaused(false, reason: "rest") }
     }
 
     private func ideaCard(compact: Bool) -> some View {

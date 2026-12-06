@@ -38,10 +38,15 @@ Entwurf. **Nicht nach `main` mergen und nichts im App Store einreichen ohne Kari
 
 ### Zweig `lernwiese-2-musik-zeitlimit`
 
-Vollständig in `main` enthalten (PR #1, gemergt am 14.11.2026). Er hat **keine** eigenen Änderungen mehr
-und kann gelöscht werden (wartet auf Karims OK).
+Vollständig in `main` enthalten (PR #1, gemergt am 14.11.2026). Er hat **keine** eigenen Änderungen mehr.
+Karim hat das Löschen (mit Sicherungs-Tag) über die Übersichts-Sitzung freigegeben; die Rechteprüfung der
+Cloud-Umgebung hat das Löschen ohne direkte Bestätigung von Karim in dieser Sitzung blockiert. Ebenso noch
+vorhanden: `claude/uebergabe-verbesserungsplan`, `claude/fehlerbehebung-1` (beide vollständig in `main`).
+Löschen erst, wenn Karim es direkt hier bestätigt; vorher Tag `sicherung/<zweig>` setzen.
 
 ### Unklar – muss Karim in App Store Connect nachsehen
+
+**Stand 06.12.2026: Karim weiß es gerade nicht. Offen lassen, nicht darauf warten.**
 
 - Ist Version 1.0 inzwischen **veröffentlicht**, noch **in Prüfung** oder **abgelehnt**? (Von hier aus nicht
   sichtbar: der öffentliche App-Store-Katalog ist aus der Cloud-Umgebung gesperrt.)
@@ -51,13 +56,40 @@ und kann gelöscht werden (wartet auf Karims OK).
 
 ### Arbeitszweig dieser Übergabe
 
-PR #3 und PR #4 sind mit Karims OK (06.12.2026) in `main` gemergt. Die Zweige
-`claude/uebergabe-verbesserungsplan` und `claude/fehlerbehebung-1` werden nicht mehr gebraucht.
+PR #3 und PR #4 sind mit Karims OK (06.12.2026) in `main` gemergt.
+
+**Aktueller Arbeitszweig: `claude/lernwiese-1-1`** (Entwurfs-PR, sammelt alles für Version 1.1):
+- erledigt: Stummschalter (F5), Spielzeit-Pause im Eltern-Bereich/Pausen-Bildschirm (F7, mit Test),
+  Versionsnummer im Release-Ablauf aus `project.yml`
+- erledigt (Design, Teil 1): Pieks atmet ruhig und hüpft bei richtigen Antworten (`Mascot(hop:)`), Blinzeln
+  ohne Zeitgeber-Leck, Vibration vorbereitet (`Haptics.prepare()`), „Bewegung reduzieren“ auch bei Knöpfen und
+  Schluss-Bildschirm
+- erledigt (Sprachen, Teil 1): `Models/AppLanguage.swift` – Stimme und Wochentage folgen der App-Sprache
+- erledigt (Geschwindigkeit): Spielzeit-Zähler benachrichtigt die Ansichten nur noch einmal pro Minute statt
+  jede Sekunde (mit Test); Stimmenliste wird zwischengespeichert
+- als Nächstes: Design Teil 2 (Übergang Kachel → Spiel, Dynamic Type in Kinder-Ansichten, Abendmodus prüfen),
+  dann Sprachen Teil 2 (siehe unten), dann Buchstaben-Welt
+
+### Mehrsprachigkeit – Plan (Arabisch zuerst)
+
+| Schritt | Was | Stand |
+| --- | --- | --- |
+| 1 | Zentrale App-Sprache, Stimme und Datumsformat sprachabhängig | erledigt (`AppLanguage`) |
+| 2a | Bestandsliste aller Texte: `python3 scripts/collect_texts.py` erzeugt `i18n/texte_de.tsv` (Art UI/INHALT, Datei, Zeile, Deutsch) – Stand 06.12.: 684 Texte, davon 68 Oberfläche, 616 Spielinhalt | erledigt |
+| 2b | Oberflächentexte in einen String-Katalog `Localizable.xcstrings`, Deutsch als Quelle. **Erst zusammen mit Schritt 3 ausliefern:** sobald der Katalog eine arabische Übersetzung enthält, meldet iOS die App als arabisch (`AppLanguage.current`), die Spielinhalte wären dann aber noch deutsch | offen |
+| 3a | Inhalts-Schicht: `ContentPack` (Listen je Sprache: `GermanContent.swift`, `ArabicContent.swift`) und `GamePhrases` (Satzbau je Sprache: `GermanPhrases`, `ArabicPhrases` in `GamePhrases.swift`). `RoundFactory` entscheidet nur noch *was* gefragt wird. Deutsch 1:1 übernommen | erledigt |
+| 3b | Arabische Inhalte für Zahlen, Tiere, Natur (9 Spiele): einfaches Hocharabisch mit levantinischen Wörtern (z. B. „بوظة“), Zahlwörter 3–10 mit richtigem Geschlecht, Dual („تفاحتان“), keine Schweine (Ente/Bär stattdessen), Kamel und Löwe bei den Tierbabys. Alle Inhalts- und Runden-Tests laufen zusätzlich auf Arabisch (`LernwieseTests/ArabicTests.swift`, Umschalter `AppLanguage.override`) | erledigt, **Muttersprachler-Prüfung offen** |
+| 3c | Arabisch für Knobeln: `ThinkingPack` (Formen, Muster, Schatten, „Was passt nicht?“) und Satzbau in `GamePhrases`, auch für den Formen-Garten (`ShapeGameView`). Paare-Spiel-Inhalte (`foodPairs`) sind schon in 3b enthalten. Tests laufen auf Arabisch mit (`ArabicThinkingTests`) | erledigt, Muttersprachler-Prüfung offen |
+| 3d | Noch deutsch: Lob-/Trost-Sätze (`Phrases` in `Speaker.swift`), Spielnamen und Einleitungen (`GameCatalog.swift`), Klang-Echo-Blumen und -Sätze, Paare-Spiel-Sätze, Pausen-Ideen (`ScreenTime.swift`), Schluss-Sätze („Super gemacht! …“) in den Spiel-Ansichten | offen |
+| 4 | Rechts-nach-links: SwiftUI spiegelt `HStack` automatisch; prüfen müssen wir `.offset`/`.position`-Layouts (Wiese, Sterne), Pfeile bei „Was kommt danach?“ und „Muster legen“ (Leserichtung!) | offen |
+| 5 | Arabisch: levantinisch, kindgerecht, einfache Wörter. **Achtung:** iOS hat keine levantinische Stimme, nur Hocharabisch (`ar-001`) – Texte zum Vorlesen daher eher einfaches Hocharabisch mit levantinischen Wörtern, wo es natürlich klingt. Übersetzung von einer Muttersprachlerin/einem Muttersprachler prüfen lassen | offen |
+| 6 | App-Store-Texte und Screenshots auf Arabisch (`fastlane/metadata/ar-SA`) | offen |
+| 7 | Englisch | danach |
 
 ## 3. Bekannte Fehler und offene Punkte
 
 Aus einer Code-Durchsicht am 05.12.2026 (gelesen, nicht kompiliert; F1–F3 selbst nachgeprüft).
-**F1–F4, F6 und F8–F10 sind behoben (PR #4, in `main`).** Offen: F5 (Entscheidung), F7.
+**F1–F4, F6 und F8–F10 sind behoben (PR #4, in `main`). F5 und F7 behoben auf `claude/lernwiese-1-1`.**
 
 | # | Fehler | Stelle | Schwere |
 | --- | --- | --- | --- |
@@ -65,9 +97,9 @@ Aus einer Code-Durchsicht am 05.12.2026 (gelesen, nicht kompiliert; F1–F3 selb
 | F2 | 5-Minuten-Hinweis wird während eines Spiels **doppelt** gesprochen (`.timeNotice()` an Startseite und Spiel) | `Views/HomeView.swift:64` und `:208` | mittel |
 | F3 | Klang-Echo spielt nach dem Schließen/„Nochmal“ weiter (nicht abgebrochene `Task {}`); ähnlich beim Paare-Spiel (Stern wird 1,6 s später auch nach Schließen vergeben) | `Views/EchoGameView.swift:169/188/196`, `Views/MemoryGameView.swift:122` | mittel |
 | F4 | Musik bleibt nach Kopfhörer-/Bluetooth-Wechsel stumm (kein Umgang mit Audio-Konfigurationswechsel; Unterbrechungen nur teilweise behandelt) | `Services/MusicPlayer.swift` | mittel (vermutet) |
-| F5 | Audio-Sitzung `.playback` + `.duckOthers`: Musik spielt trotz Stummschalter, andere Apps bleiben leiser, auch bei ausgeschalteter Musik | `Services/Speaker.swift:39` | Entscheidung nötig |
+| F5 | Audio-Sitzung `.playback` + `.duckOthers`: Musik spielt trotz Stummschalter, andere Apps bleiben leiser. **Gelöst:** `.ambient` (Musik/Klänge folgen dem Stummschalter), Vorlesen mit eigener System-Sitzung (`usesApplicationAudioSession = false`). **Auf dem Gerät prüfen:** Vorlesen bei eingeschaltetem Stummschalter hörbar? Klang-Echo ist bei Stummschalter stumm (nur Blumen leuchten) | `Services/Speaker.swift` | behoben, Geräteprüfung offen |
 | F6 | Vorlesen spricht gleichzeitig mit VoiceOver | `Services/Speaker.swift` | mittel (Barrierefreiheit) |
-| F7 | Spielzeit zählt auch, während Eltern-Bereich oder Pausen-Bildschirm offen ist | `Models/ScreenTime.swift` | gering |
+| F7 | Spielzeit zählte auch im Eltern-Bereich und auf dem Pausen-Bildschirm. **Gelöst** (`setPaused`, `tick`) | `Models/ScreenTime.swift` | behoben |
 | F8 | Knopf „Nochmal vorlesen“ im Klang-Echo spielt die Töne (Beschriftung falsch) | `Views/EchoGameView.swift:52` | gering |
 | F9 | „Eltern: mehr Zeit erlauben“ nur ~38 pt hoch (Apple-Minimum 44 pt) | `Views/RestViews.swift` | gering |
 | F10 | Möglicher doppelter Stern bei schnellem Doppeltipp auf „Fertig“ (unsicher) | `Views/QuizGameView.swift:151` | gering |
@@ -139,23 +171,28 @@ nie umbenennen – Sterne und ausgeblendete Spiele hängen daran. Store-Text „
 | bis 11/2026 | Eigene Musik statt fremder Audiodateien; Bildschirmzeit nach AWMF-Leitlinie |
 | 05.12.2026 | Auftrag: Bestandsaufnahme, Übergabe, Verbesserungsplan, Skills laden; Grafiken mit Higgsfield erst nach Kostennennung |
 | 06.12.2026 | PR #3 und #4 nach `main` mergen |
+| 06.12.2026 | Selbstständig nach den Empfehlungen weiterarbeiten; nach jedem Schritt committen/pushen; nichts an App Store/TestFlight ohne ausdrückliches OK |
+| 06.12.2026 | App-Store-Stand unbekannt: als offen vermerken, nicht darauf warten |
+| 06.12.2026 | Alte Zweige löschen, wenn alles in `main` ist (sonst vorher Tag) |
+| 06.12.2026 | Reihenfolge: zuerst Design-Feinschliff (Apple-Niveau, Animationen, Haptik), dann neue Spiele (Buchstaben-Welt) |
+| 06.12.2026 | Nächste Sprache **Arabisch** (levantinisch, kindgerecht, rechts nach links), danach Englisch; Mehrsprachigkeit jetzt vorbereiten |
+| 06.12.2026 | Stummschalter: Apple-Standard – Musik schweigt; Vorlesen und Spieltöne nach Apple-Empfehlung |
+| 06.12.2026 | Higgsfield: nur die kostenlosen Bilder aus dem Probezeitraum (bis 08.12.2026, 15:30 UTC); keine bezahlten Credits ohne Karims OK |
 | 05.12.2026 | Sitzungen in der Claude-Seitenleiste übersichtlich halten: Titel beginnt mit der Gruppe („App ·“, „BIB-Software ·“, „Website ·“, „Büro ·“, „IT ·“, „Claude ·“), dazu das gleichnamige Schlagwort (bei Apps: „Apps“). Neue Lernwiese-Sitzungen: „App · Lernwiese – …“ |
 
 *Offene Grundsatzfragen an Karim (gestellt am 05.12.2026, Antworten hier eintragen):* siehe Abschnitt 8.
 
 ## 7. Nächste Schritte
 
-1. Karim: Status von Version 1.0 in App Store Connect nachsehen und mitteilen.
-2. Neuen TestFlight-Build erst nach Karims OK; dabei Klang-Echo (F3) und Kopfhörerwechsel (F4) auf dem Gerät prüfen. F5 nach Karims Entscheidung.
-3. Versionsnummer im Release-Ablauf einstellbar machen (für 1.1).
-4. Danach Plan in `VERBESSERUNGSPLAN.md` nach Karims Prioritäten abarbeiten.
+1. Design-Feinschliff auf `claude/lernwiese-1-1` (Phase 1 im Verbesserungsplan).
+2. Mehrsprachigkeit vorbereiten: Texte in String-Katalog/Inhalts-Schicht, Sprache der Stimme wählbar, Rechts-nach-links prüfen.
+3. Arabisch (levantinisch) als erste Zusatzsprache, danach Englisch.
+4. Neue Welt „Buchstaben“.
+5. Vor dem nächsten Upload: Versionsnummer in `project.yml` festlegen (1.0 bleibt, solange unklar ist, ob 1.0 live ist; sonst 1.1). TestFlight nur mit Karims ausdrücklichem OK; dann F3, F4, F5 auf dem Gerät prüfen.
 
 ## 8. Offene Fragen an Karim
 
-1. Status in App Store Connect (live / in Prüfung / abgelehnt? Build 21 oder 31?)
-2. Darf der alte Zweig `lernwiese-2-musik-zeitlimit` gelöscht werden?
-3. Prioritäten: Fehler + Feinschliff zuerst, oder zuerst neue Spiele?
-4. Weitere Sprachen: welche zuerst (Englisch, Arabisch, Türkisch, Ukrainisch …)?
-5. Musik bei Stummschalter: weiterspielen oder stumm (F5)?
-6. Higgsfield-Grafiken: ja/nein, welches Budget?
-7. Neue Welt „Buchstaben“ (Anlaute, Silben, Reime) gewünscht?
+1. Status in App Store Connect (live / in Prüfung / abgelehnt? Build 21 oder 31?) – Karim weiß es derzeit nicht.
+2. Zweige löschen: bitte direkt in dieser Sitzung bestätigen (siehe Abschnitt 2).
+
+Alle anderen Fragen vom 05.12. sind beantwortet (Abschnitt 6).

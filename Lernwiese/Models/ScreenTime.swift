@@ -66,7 +66,9 @@ enum ScreenTime {
 final class PlayTimeStore: ObservableObject {
     static let shared = PlayTimeStore()
 
-    @Published private(set) var secondsByDay: [String: Int]
+    /// Not `@Published`: views only show minutes, so they are told about changes once a minute (see `add`),
+    /// instead of re-rendering the meadow and the parents' area every second.
+    private(set) var secondsByDay: [String: Int]
     @Published private(set) var extraMinutesByDay: [String: Int]
 
     private let defaults: UserDefaults
@@ -74,6 +76,8 @@ final class PlayTimeStore: ObservableObject {
     private let now: () -> Date
     private var timer: Timer?
     private var unsavedSeconds = 0
+    /// Screens on which no play time is counted (parents' area, break screen).
+    private var pauseReasons: Set<String> = []
 
     private enum Key {
         static let seconds = "playSeconds"
@@ -113,6 +117,10 @@ final class PlayTimeStore: ObservableObject {
     func add(seconds: Int) {
         guard seconds > 0 else { return }
         let key = dayKey(now())
+        let before = secondsByDay[key] ?? 0
+        if (before + seconds) / 60 != before / 60 {
+            objectWillChange.send()
+        }
         secondsByDay[key, default: 0] += seconds
         unsavedSeconds += seconds
         if unsavedSeconds >= 15 {
@@ -129,6 +137,7 @@ final class PlayTimeStore: ObservableObject {
     /// Screenshot mode: a believable week, oldest day first. Nothing is saved.
     func fillForDemo(minutesPerDay: [Int]) {
         let today = calendar.startOfDay(for: now())
+        objectWillChange.send()
         for (offset, minutes) in minutesPerDay.reversed().enumerated() {
             if let day = calendar.date(byAdding: .day, value: -offset, to: today) {
                 secondsByDay[dayKey(day)] = minutes * 60
@@ -138,6 +147,7 @@ final class PlayTimeStore: ObservableObject {
 
     func resetToday() {
         let key = dayKey(now())
+        objectWillChange.send()
         secondsByDay[key] = nil
         extraMinutesByDay[key] = nil
         save()
@@ -147,10 +157,25 @@ final class PlayTimeStore: ObservableObject {
     func startCounting() {
         guard timer == nil else { return }
         let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
-            self?.add(seconds: 1)
+            self?.tick()
         }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
+    }
+
+    /// One second of play, unless a paused screen is open.
+    func tick() {
+        guard pauseReasons.isEmpty else { return }
+        add(seconds: 1)
+    }
+
+    /// The parents' area and the break screen are not play time for the child.
+    func setPaused(_ paused: Bool, reason: String) {
+        if paused {
+            pauseReasons.insert(reason)
+        } else {
+            pauseReasons.remove(reason)
+        }
     }
 
     func stopCounting() {
@@ -162,8 +187,16 @@ final class PlayTimeStore: ObservableObject {
     func save() {
         unsavedSeconds = 0
         let oldest = dayKey(calendar.date(byAdding: .day, value: -30, to: now()) ?? now())
-        secondsByDay = secondsByDay.filter { $0.key >= oldest }
-        extraMinutesByDay = extraMinutesByDay.filter { $0.key >= oldest }
+        let kept = secondsByDay.filter { $0.key >= oldest }
+        if kept.count != secondsByDay.count {
+            objectWillChange.send()
+        }
+        secondsByDay = kept
+        // Assign only when something old is removed: every assignment of a @Published value re-renders the views.
+        let keptExtra = extraMinutesByDay.filter { $0.key >= oldest }
+        if keptExtra.count != extraMinutesByDay.count {
+            extraMinutesByDay = keptExtra
+        }
         defaults.set(secondsByDay, forKey: Key.seconds)
         defaults.set(extraMinutesByDay, forKey: Key.extra)
     }

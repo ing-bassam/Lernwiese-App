@@ -11,11 +11,15 @@ struct ParentFlowView: View {
     @State private var unlocked = DemoContent.launchScreen == "parents"
 
     var body: some View {
-        if unlocked {
-            ParentAreaView()
-        } else {
-            ParentGateView(onSuccess: { unlocked = true }, onCancel: { dismiss() })
+        Group {
+            if unlocked {
+                ParentAreaView()
+            } else {
+                ParentGateView(onSuccess: { unlocked = true }, onCancel: { dismiss() })
+            }
         }
+        .onAppear { PlayTimeStore.shared.setPaused(true, reason: "parents") }
+        .onDisappear { PlayTimeStore.shared.setPaused(false, reason: "parents") }
     }
 }
 
@@ -131,7 +135,7 @@ struct ParentAreaView: View {
     @ObservedObject private var playTime = PlayTimeStore.shared
     @Environment(\.dismiss) private var dismiss
     @State private var confirmingReset = false
-    @State private var voices = Speaker.shared.germanVoices()
+    @State private var voices = Speaker.shared.installedVoices()
 
     var body: some View {
         NavigationStack {
@@ -298,7 +302,7 @@ struct ParentAreaView: View {
 
     private var voiceFooter: String {
         let onDevice = "Die Sprachausgabe ist in iOS eingebaut und läuft vollständig auf dem Gerät."
-        guard VoiceChooser.onlyStandardVoices(in: voices) else { return onDevice }
+        guard VoiceChooser.onlyStandardVoices(in: voices, language: AppLanguage.current) else { return onDevice }
         return "Tipp für eine besonders sanfte, natürliche Stimme: Lade kostenlos eine Premium-Stimme unter Einstellungen › Bedienungshilfen › Gesprochene Inhalte › Stimmen › Deutsch, z. B. „Anna (Premium)“. Lernwiese nutzt sie danach automatisch. " + onDevice
     }
 
@@ -317,7 +321,7 @@ struct PlayTimeChart: View {
 
     private static let weekday: DateFormatter = {
         let formatter = DateFormatter()
-        formatter.locale = Locale(identifier: "de_DE")
+        formatter.locale = AppLanguage.current.locale
         formatter.setLocalizedDateFormatFromTemplate("EE")
         return formatter
     }()

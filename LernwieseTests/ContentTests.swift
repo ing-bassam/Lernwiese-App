@@ -2,7 +2,20 @@ import XCTest
 @testable import Lernwiese
 
 /// Guards against ambiguous or broken learning content.
-final class ContentTests: XCTestCase {
+/// Runs in German; `ArabicContentTests` runs the same checks with the Arabic content.
+class ContentTests: XCTestCase {
+    var language: AppLanguage { .german }
+
+    override func setUp() {
+        super.setUp()
+        AppLanguage.override = language
+    }
+
+    override func tearDown() {
+        AppLanguage.override = nil
+        super.tearDown()
+    }
+
     func testEveryWorldHasGames() {
         for world in World.allCases {
             XCTAssertFalse(world.games.isEmpty)
@@ -57,8 +70,9 @@ final class ContentTests: XCTestCase {
     func testProduceIsSortedCorrectly() {
         let fruit = Content.produce.filter(\.isFruit)
         let vegetables = Content.produce.filter { !$0.isFruit }
-        XCTAssertTrue(fruit.allSatisfy { $0.fact.contains("Obst") })
-        XCTAssertTrue(vegetables.allSatisfy { $0.fact.contains("Gemüse") })
+        let say = language.phrases
+        XCTAssertTrue(fruit.allSatisfy { $0.fact.contains(say.fruitTitle) })
+        XCTAssertTrue(vegetables.allSatisfy { $0.fact.contains(say.vegetableTitle) })
         XCTAssertGreaterThanOrEqual(fruit.filter(\.isCommon).count, 4)
         XCTAssertGreaterThanOrEqual(vegetables.filter(\.isCommon).count, 4)
         let emoji = Content.produce.map(\.picture.emoji)

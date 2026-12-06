@@ -8,6 +8,16 @@ final class VoiceTests: XCTestCase {
                        quality: quality, isFemale: female, isExcluded: excluded)
     }
 
+    func testVoicesFollowTheAppLanguage() {
+        let voices = [voice("Anna"), voice("Laila", "ar-001"), voice("Kate", "en-GB")]
+        XCTAssertEqual(VoiceChooser.best(from: voices, language: .german)?.name, "Anna")
+        XCTAssertEqual(VoiceChooser.best(from: voices, language: .arabic)?.name, "Laila")
+        XCTAssertEqual(VoiceChooser.best(from: voices, language: .english)?.name, "Kate")
+        XCTAssertTrue(AppLanguage.arabic.isRightToLeft)
+        XCTAssertFalse(AppLanguage.german.isRightToLeft)
+        XCTAssertEqual(AppLanguage.current, .german, "only German ships today")
+    }
+
     func testPremiumBeatsEnhancedBeatsStandard() {
         let voices = [voice("Anna"), voice("Markus", quality: 2, female: false), voice("Petra", quality: 3)]
         XCTAssertEqual(VoiceChooser.best(from: voices)?.name, "Petra")

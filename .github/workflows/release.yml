@@ -191,6 +191,13 @@ jobs:
           ruby-version: "3.3"
       - name: fastlane installieren
         run: gem install fastlane --no-document
+      - name: Versionsnummer aus project.yml
+        id: appversion
+        run: |
+          VERSION=$(sed -n 's/^ *MARKETING_VERSION: *"\{0,1\}\([0-9.]*\)"\{0,1\}.*/\1/p' project.yml | head -1)
+          if [ -z "$VERSION" ]; then echo "::error::MARKETING_VERSION in project.yml nicht gefunden"; exit 1; fi
+          echo "Version: $VERSION"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
       - name: Hochladen
         env:
           ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
@@ -203,7 +210,7 @@ jobs:
           fastlane deliver \
             --api_key_path "$RUNNER_TEMP/api_key.json" \
             --app_identifier "$BUNDLE_ID" \
-            --app_version "1.0" \
+            --app_version "${{ steps.appversion.outputs.version }}" \
             --build_number "$BUILD_NUMBER" \
             --submit_for_review "$SUBMIT"
           rm -f "$RUNNER_TEMP/api_key.json"

@@ -45,14 +45,15 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
 
     /// Looks for the best voice again – parents may have downloaded a premium voice in the meantime.
     func refreshVoices() {
-        let best = VoiceChooser.best(from: germanVoices())
+        let language = AppLanguage.current
+        let best = VoiceChooser.best(from: installedVoices(), language: language)
         automaticVoice = best.flatMap { AVSpeechSynthesisVoice(identifier: $0.identifier) }
-            ?? AVSpeechSynthesisVoice(language: "de-DE")
+            ?? AVSpeechSynthesisVoice(language: language.preferredVoiceLanguage)
     }
 
-    /// Installed German voices that sound natural, best first.
-    func germanVoices() -> [VoiceCandidate] {
-        VoiceChooser.ranked(AVSpeechSynthesisVoice.speechVoices().map(Self.candidate))
+    /// Installed voices for the app language that sound natural, best first.
+    func installedVoices() -> [VoiceCandidate] {
+        VoiceChooser.ranked(AVSpeechSynthesisVoice.speechVoices().map(Self.candidate), language: AppLanguage.current)
     }
 
     var automaticVoiceName: String? {

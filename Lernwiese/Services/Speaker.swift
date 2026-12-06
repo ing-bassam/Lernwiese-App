@@ -7,6 +7,8 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
 
     private let synthesizer = AVSpeechSynthesizer()
     private var automaticVoice: AVSpeechSynthesisVoice?
+    /// Reading the system voice list is slow; it is read once at launch and again when the app comes back.
+    private var voiceCache: [VoiceCandidate] = []
 
     override init() {
         super.init()
@@ -46,14 +48,15 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
     /// Looks for the best voice again – parents may have downloaded a premium voice in the meantime.
     func refreshVoices() {
         let language = AppLanguage.current
-        let best = VoiceChooser.best(from: installedVoices(), language: language)
+        voiceCache = VoiceChooser.ranked(AVSpeechSynthesisVoice.speechVoices().map(Self.candidate), language: language)
+        let best = voiceCache.first
         automaticVoice = best.flatMap { AVSpeechSynthesisVoice(identifier: $0.identifier) }
             ?? AVSpeechSynthesisVoice(language: language.preferredVoiceLanguage)
     }
 
     /// Installed voices for the app language that sound natural, best first.
     func installedVoices() -> [VoiceCandidate] {
-        VoiceChooser.ranked(AVSpeechSynthesisVoice.speechVoices().map(Self.candidate), language: AppLanguage.current)
+        voiceCache
     }
 
     var automaticVoiceName: String? {

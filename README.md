@@ -89,3 +89,5 @@ Einmalig nötig im GitHub-Repository:
 Die drei Secrets setzt `scripts/setup_apple_key.command` per Doppelklick.
 
 Datenschutzerklärung, Hilfe und Impressum liegen in `docs/` (GitHub Pages).
+
+**Weiterarbeiten:** Stand, offene Punkte und Entscheidungen stehen in `UEBERGABE.md`, Vorschläge in `VERBESSERUNGSPLAN.md`.

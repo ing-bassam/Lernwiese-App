@@ -10,9 +10,13 @@ enum AppLanguage: String, CaseIterable {
 
     /// The first localisation the app actually ships that matches the device language; German otherwise.
     static var current: AppLanguage {
+        if let override { return override }
         let code = Bundle.main.preferredLocalizations.first ?? "de"
         return AppLanguage(rawValue: String(code.prefix(2))) ?? .german
     }
+
+    /// Forces a language – for tests and for checking a translation before it ships. Never set in normal use.
+    static var override: AppLanguage?
 
     /// Locale for dates and numbers shown in the app (weekday names in the parents' area).
     var locale: Locale {

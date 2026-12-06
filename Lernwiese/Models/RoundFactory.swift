@@ -43,12 +43,12 @@ enum RoundFactory {
             let options = numberOptions(around: number, count: choiceCount(level: level), in: 1...10, using: &rng)
             rounds.append(Round(
                 id: index,
-                prompt: "Wie viele?",
-                spoken: "Wie viele \(thing.plural) siehst du?",
+                prompt: say.countPrompt,
+                spoken: say.countSpoken(thing),
                 stage: .count(thing.picture, plural: thing.plural, number: number),
                 choices: options.map { Choice.number($0) },
                 answer: options.firstIndex(of: number) ?? 0,
-                fact: number == 1 ? "Das ist \(thing.one)." : "Das sind \(number) \(thing.plural)."))
+                fact: say.countFact(thing, number: number)))
         }
         return rounds
     }
@@ -74,18 +74,11 @@ enum RoundFactory {
             }
             let winner = asksFewer ? min(first, second) : max(first, second)
             let loser = asksFewer ? max(first, second) : min(first, second)
-            let fact: String
-            if asksFewer {
-                let here = winner == 1 ? "Hier ist nur \(thing.one)" : "Hier sind nur \(winner) \(thing.plural)"
-                fact = "\(here), dort sind es \(loser)."
-            } else {
-                let there = loser == 1 ? thing.one : "\(loser)"
-                fact = "\(thing.here(winner)), dort nur \(there)."
-            }
+            let fact = say.compareFact(thing, winner: winner, loser: loser, fewer: asksFewer)
             rounds.append(Round(
                 id: index,
-                prompt: asksFewer ? "Wo sind weniger?" : "Wo sind mehr?",
-                spoken: asksFewer ? "Wo sind weniger \(thing.plural)?" : "Wo sind mehr \(thing.plural)?",
+                prompt: say.comparePrompt(fewer: asksFewer),
+                spoken: say.compareSpoken(thing, fewer: asksFewer),
                 stage: .none,
                 choices: [first, second].map { Choice.group(thing.picture, plural: thing.plural, count: $0) },
                 answer: first == winner ? 0 : 1,
@@ -115,19 +108,11 @@ enum RoundFactory {
                 result = first - second
             }
             let options = numberOptions(around: result, count: choiceCount(level: level), in: 0...10, using: &rng)
-            let spoken: String
-            let fact: String
-            if isPlus {
-                spoken = "\(thing.here(first)). Dazu \(second == 1 ? "kommt" : "kommen") \(thing.amount(second)). Wie viele sind es jetzt?"
-                fact = "\(first) plus \(second) gleich \(result)."
-            } else {
-                let leaves = second == 1 ? thing.leavesOne : thing.leavesMany
-                spoken = "\(thing.here(first)). \(thing.amount(second).capitalizedFirst) \(leaves). Wie viele bleiben übrig?"
-                fact = "\(first) minus \(second) gleich \(result)."
-            }
+            let spoken = say.arithmeticSpoken(thing, first: first, second: second, plus: isPlus)
+            let fact = say.arithmeticFact(first: first, second: second, result: result, plus: isPlus)
             rounds.append(Round(
                 id: index,
-                prompt: isPlus ? "Wie viele sind es zusammen?" : "Wie viele bleiben übrig?",
+                prompt: say.arithmeticPrompt(plus: isPlus),
                 spoken: spoken,
                 stage: .equation(thing.picture, first: first, second: second, isPlus: isPlus),
                 choices: options.map { Choice.number($0) },
@@ -150,12 +135,12 @@ enum RoundFactory {
             let arranged = arrange(.picture(animal.habitat.picture), others.map { .picture($0.picture) }, using: &rng)
             rounds.append(Round(
                 id: index,
-                prompt: "Wo wohnt das Tier?",
-                spoken: "Wo wohnt \(animal.subject)?",
+                prompt: say.habitatPrompt,
+                spoken: say.habitatSpoken(animal),
                 stage: .item(animal.picture),
                 choices: arranged.choices,
                 answer: arranged.answer,
-                fact: "\(animal.subject.capitalizedFirst) wohnt \(animal.habitat.phrase)."))
+                fact: say.habitatFact(animal)))
         }
         return rounds
     }
@@ -172,12 +157,12 @@ enum RoundFactory {
             let names = arranged.choices.map(\.spokenName)
             rounds.append(Round(
                 id: index,
-                prompt: "Wie heißt das Baby?",
-                spoken: "Wie heißt das Baby \(baby.ofParent)? \(spokenList(names))?",
+                prompt: say.babyPrompt,
+                spoken: say.babySpoken(baby, names: names),
                 stage: .item(baby.parent),
                 choices: arranged.choices,
                 answer: arranged.answer,
-                fact: "Das Baby \(baby.ofParent) heißt \(baby.baby)."))
+                fact: say.babyFact(baby)))
         }
         return rounds
     }
@@ -196,8 +181,8 @@ enum RoundFactory {
             let shown = (Array(others) + Content.seasons.filter { $0.id == item.season }).sorted { $0.id < $1.id }
             rounds.append(Round(
                 id: index,
-                prompt: "Welche Jahreszeit?",
-                spoken: "\(item.subject.capitalizedFirst). Zu welcher Jahreszeit passt das?",
+                prompt: say.seasonPrompt,
+                spoken: say.seasonSpoken(item),
                 stage: .item(item.picture),
                 choices: shown.map { .bin(title: $0.name, examples: [$0.icon], tint: $0.tint) },
                 answer: shown.firstIndex { $0.id == item.season } ?? 0,
@@ -228,8 +213,8 @@ enum RoundFactory {
             let arranged = arrange(.picture(pair.item.picture), wrong.map { .picture($0.picture) }, using: &rng)
             rounds.append(Round(
                 id: index,
-                prompt: "Was passt zum Wetter?",
-                spoken: "\(pair.weather.sentence) Was passt dazu?",
+                prompt: say.weatherPrompt,
+                spoken: say.weatherSpoken(pair.weather),
                 stage: .item(pair.weather.picture),
                 choices: arranged.choices,
                 answer: arranged.answer,
@@ -248,12 +233,12 @@ enum RoundFactory {
         for (index, item) in items.enumerated() {
             rounds.append(Round(
                 id: index,
-                prompt: "Obst oder Gemüse?",
-                spoken: "\(item.subject.capitalizedFirst). Ist das Obst oder Gemüse?",
+                prompt: say.producePrompt,
+                spoken: say.produceSpoken(item),
                 stage: .item(item.picture),
                 choices: [
-                    .bin(title: "Obst", examples: examples(fruit: true, except: item), tint: .red),
-                    .bin(title: "Gemüse", examples: examples(fruit: false, except: item), tint: .green),
+                    .bin(title: say.fruitTitle, examples: examples(fruit: true, except: item), tint: .red),
+                    .bin(title: say.vegetableTitle, examples: examples(fruit: false, except: item), tint: .green),
                 ],
                 answer: item.isFruit ? 0 : 1,
                 fact: item.fact))
@@ -282,7 +267,7 @@ enum RoundFactory {
             }
             let wrong = sequence.wrong.shuffled(using: &rng).prefix(choiceCount(level: level) - 1)
             let arranged = arrange(.picture(sequence.steps[missing]), wrong.map { .picture($0) }, using: &rng)
-            let question = missing == last ? "Was kommt danach?" : "Was fehlt?"
+            let question = say.sequenceQuestion(missingIsLast: missing == last)
             rounds.append(Round(
                 id: index,
                 prompt: question,
@@ -329,9 +314,11 @@ enum RoundFactory {
         return Array(numbers.prefix(count))
     }
 
-    /// ["Kalb", "Lamm", "Ferkel"] -> "Kalb, Lamm oder Ferkel"
+    /// ["Kalb", "Lamm", "Ferkel"] -> "Kalb, Lamm oder Ferkel" (in the app language)
     static func spokenList(_ words: [String]) -> String {
-        guard words.count > 1 else { return words.first ?? "" }
-        return words.dropLast().joined(separator: ", ") + " oder " + (words.last ?? "")
+        say.spokenList(words)
     }
+
+    /// Sentences in the current app language.
+    static var say: GamePhrases { AppLanguage.current.phrases }
 }

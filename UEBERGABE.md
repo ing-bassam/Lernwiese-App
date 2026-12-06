@@ -65,6 +65,8 @@ PR #3 und PR #4 sind mit Karims OK (06.12.2026) in `main` gemergt.
   ohne Zeitgeber-Leck, Vibration vorbereitet (`Haptics.prepare()`), „Bewegung reduzieren“ auch bei Knöpfen und
   Schluss-Bildschirm
 - erledigt (Sprachen, Teil 1): `Models/AppLanguage.swift` – Stimme und Wochentage folgen der App-Sprache
+- erledigt (Geschwindigkeit): Spielzeit-Zähler benachrichtigt die Ansichten nur noch einmal pro Minute statt
+  jede Sekunde (mit Test); Stimmenliste wird zwischengespeichert
 - als Nächstes: Design Teil 2 (Übergang Kachel → Spiel, Dynamic Type in Kinder-Ansichten, Abendmodus prüfen),
   dann Sprachen Teil 2 (siehe unten), dann Buchstaben-Welt
 

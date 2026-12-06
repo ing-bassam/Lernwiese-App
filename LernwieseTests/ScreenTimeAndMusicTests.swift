@@ -1,3 +1,4 @@
+import Combine
 import XCTest
 @testable import Lernwiese
 
@@ -56,6 +57,21 @@ final class ScreenTimeTests: XCTestCase {
         reloaded.add(seconds: 1)
         reloaded.save()
         XCTAssertEqual(reloaded.secondsByDay.count, 1, "old days are removed")
+    }
+
+    func testViewsAreToldOncePerMinuteNotEverySecond() {
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        let store = PlayTimeStore(defaults: freshDefaults(), now: { date })
+        var changes = 0
+        let subscription = store.objectWillChange.sink { _ in changes += 1 }
+        for _ in 0..<59 { store.tick() }
+        XCTAssertEqual(changes, 0, "no re-render during the first minute")
+        store.tick()
+        XCTAssertEqual(changes, 1, "one re-render when the minute is full")
+        for _ in 0..<60 { store.tick() }
+        XCTAssertEqual(changes, 2)
+        XCTAssertEqual(store.todaySeconds, 120)
+        subscription.cancel()
     }
 
     func testParentsAreaAndBreakDoNotCount() {

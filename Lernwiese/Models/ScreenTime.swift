@@ -66,7 +66,9 @@ enum ScreenTime {
 final class PlayTimeStore: ObservableObject {
     static let shared = PlayTimeStore()
 
-    @Published private(set) var secondsByDay: [String: Int]
+    /// Not `@Published`: views only show minutes, so they are told about changes once a minute (see `add`),
+    /// instead of re-rendering the meadow and the parents' area every second.
+    private(set) var secondsByDay: [String: Int]
     @Published private(set) var extraMinutesByDay: [String: Int]
 
     private let defaults: UserDefaults
@@ -115,6 +117,10 @@ final class PlayTimeStore: ObservableObject {
     func add(seconds: Int) {
         guard seconds > 0 else { return }
         let key = dayKey(now())
+        let before = secondsByDay[key] ?? 0
+        if (before + seconds) / 60 != before / 60 {
+            objectWillChange.send()
+        }
         secondsByDay[key, default: 0] += seconds
         unsavedSeconds += seconds
         if unsavedSeconds >= 15 {
@@ -131,6 +137,7 @@ final class PlayTimeStore: ObservableObject {
     /// Screenshot mode: a believable week, oldest day first. Nothing is saved.
     func fillForDemo(minutesPerDay: [Int]) {
         let today = calendar.startOfDay(for: now())
+        objectWillChange.send()
         for (offset, minutes) in minutesPerDay.reversed().enumerated() {
             if let day = calendar.date(byAdding: .day, value: -offset, to: today) {
                 secondsByDay[dayKey(day)] = minutes * 60
@@ -140,6 +147,7 @@ final class PlayTimeStore: ObservableObject {
 
     func resetToday() {
         let key = dayKey(now())
+        objectWillChange.send()
         secondsByDay[key] = nil
         extraMinutesByDay[key] = nil
         save()
@@ -179,7 +187,11 @@ final class PlayTimeStore: ObservableObject {
     func save() {
         unsavedSeconds = 0
         let oldest = dayKey(calendar.date(byAdding: .day, value: -30, to: now()) ?? now())
-        secondsByDay = secondsByDay.filter { $0.key >= oldest }
+        let kept = secondsByDay.filter { $0.key >= oldest }
+        if kept.count != secondsByDay.count {
+            objectWillChange.send()
+        }
+        secondsByDay = kept
         extraMinutesByDay = extraMinutesByDay.filter { $0.key >= oldest }
         defaults.set(secondsByDay, forKey: Key.seconds)
         defaults.set(extraMinutesByDay, forKey: Key.extra)

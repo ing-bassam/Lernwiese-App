@@ -74,6 +74,8 @@ final class PlayTimeStore: ObservableObject {
     private let now: () -> Date
     private var timer: Timer?
     private var unsavedSeconds = 0
+    /// Screens on which no play time is counted (parents' area, break screen).
+    private var pauseReasons: Set<String> = []
 
     private enum Key {
         static let seconds = "playSeconds"
@@ -147,10 +149,25 @@ final class PlayTimeStore: ObservableObject {
     func startCounting() {
         guard timer == nil else { return }
         let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
-            self?.add(seconds: 1)
+            self?.tick()
         }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer
+    }
+
+    /// One second of play, unless a paused screen is open.
+    func tick() {
+        guard pauseReasons.isEmpty else { return }
+        add(seconds: 1)
+    }
+
+    /// The parents' area and the break screen are not play time for the child.
+    func setPaused(_ paused: Bool, reason: String) {
+        if paused {
+            pauseReasons.insert(reason)
+        } else {
+            pauseReasons.remove(reason)
+        }
     }
 
     func stopCounting() {

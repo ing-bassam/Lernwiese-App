@@ -11,11 +11,15 @@ struct ParentFlowView: View {
     @State private var unlocked = DemoContent.launchScreen == "parents"
 
     var body: some View {
-        if unlocked {
-            ParentAreaView()
-        } else {
-            ParentGateView(onSuccess: { unlocked = true }, onCancel: { dismiss() })
+        Group {
+            if unlocked {
+                ParentAreaView()
+            } else {
+                ParentGateView(onSuccess: { unlocked = true }, onCancel: { dismiss() })
+            }
         }
+        .onAppear { PlayTimeStore.shared.setPaused(true, reason: "parents") }
+        .onDisappear { PlayTimeStore.shared.setPaused(false, reason: "parents") }
     }
 }
 

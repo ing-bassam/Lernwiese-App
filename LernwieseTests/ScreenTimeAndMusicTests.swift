@@ -58,6 +58,23 @@ final class ScreenTimeTests: XCTestCase {
         XCTAssertEqual(reloaded.secondsByDay.count, 1, "old days are removed")
     }
 
+    func testParentsAreaAndBreakDoNotCount() {
+        let date = Date(timeIntervalSince1970: 1_800_000_000)
+        let store = PlayTimeStore(defaults: freshDefaults(), now: { date })
+        store.tick()
+        XCTAssertEqual(store.todaySeconds, 1)
+        store.setPaused(true, reason: "parents")
+        store.setPaused(true, reason: "rest")
+        store.tick()
+        XCTAssertEqual(store.todaySeconds, 1, "no counting while a paused screen is open")
+        store.setPaused(false, reason: "parents")
+        store.tick()
+        XCTAssertEqual(store.todaySeconds, 1, "still paused by the break screen")
+        store.setPaused(false, reason: "rest")
+        store.tick()
+        XCTAssertEqual(store.todaySeconds, 2)
+    }
+
     func testSettingsDefaults() {
         let settings = AppSettings(defaults: freshDefaults())
         XCTAssertTrue(settings.musicEnabled)

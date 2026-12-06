@@ -11,6 +11,9 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
     override init() {
         super.init()
         synthesizer.delegate = self
+        // Reading aloud is essential for children who cannot read yet: the system gives speech its own audio
+        // session, so it is independent of the game sounds, which follow the silent switch.
+        synthesizer.usesApplicationAudioSession = false
         refreshVoices()
     }
 
@@ -34,10 +37,10 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
         }
     }
 
-    /// Spoken instructions are part of the game, so they also play with the silent switch on; music from other
-    /// apps is ducked. Lernwiese's own music can be switched off in the parents' area.
+    /// Apple's standard for games: music and sounds follow the silent switch and mix with other apps' audio
+    /// (category `.ambient`). Reading aloud uses its own system session (see `init`).
     func prepareAudioSession() {
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .default, options: [.duckOthers])
+        try? AVAudioSession.sharedInstance().setCategory(.ambient, mode: .default, options: [])
     }
 
     /// Looks for the best voice again – parents may have downloaded a premium voice in the meantime.

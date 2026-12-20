@@ -196,3 +196,12 @@ in Wiesenbild.swift. Beim Austausch des Symbols nicht das alte Symbol neu erzeug
 
 67 Tests mit Xcode 15.2 und iOS 17.2 auf dem simulierten iPhone SE bestanden.
 Die automatische Veröffentlichung nach Freigabe ist in App Store Connect aktiviert.
+
+## 20.12.2026 · Richtlinie 2.3.7
+
+Apple hat nach der Antwort zu 1.3 den Preisverweis im Untertitel beanstandet.
+Der deutsche Untertitel wurde in App Store Connect und im Repository durch
+„Zählen, Tiere und Knobeln“ ersetzt. Die Preisstufe bleibt null.
+Build 41 (5310b36) wurde erfolgreich zu TestFlight übertragen. Der erste Lauf wurde
+vor dem Versand der alten Metadaten abgebrochen. Die erneute Einreichung verwendet
+denselben Build und lokal geprüfte Aufnahmen.

@@ -123,7 +123,7 @@ struct QuizGameView: View {
         if choice == round.answer {
             withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { solved = true }
             burst += 1
-            Haptics.success()
+            Task { @MainActor in Haptics.success() }
             MusicPlayer.shared.playCorrect()
             Speaker.shared.say("\(Phrases.randomPraise()) \(round.fact)")
         } else {
@@ -131,7 +131,7 @@ struct QuizGameView: View {
             withAnimation(reduceMotion ? nil : .linear(duration: 0.45)) {
                 shakes[choice, default: 0] += 1
             }
-            Haptics.gentle()
+            Task { @MainActor in Haptics.gentle() }
             MusicPlayer.shared.playTryAgain()
             Speaker.shared.say(Phrases.randomTryAgain())
         }
@@ -153,7 +153,7 @@ struct QuizGameView: View {
         let earned = progress.recordCompletion(of: game)
         withAnimation(.easeOut(duration: 0.25)) { finished = true }
         burst += 1
-        Haptics.success()
+        Task { @MainActor in Haptics.success() }
         MusicPlayer.shared.playFinish()
         Speaker.shared.say(earned ? "Super gemacht! Du hast einen Stern bekommen." : "Super gemacht! Du bist ein echter Profi.")
     }
@@ -451,7 +451,7 @@ struct CountingStage: View {
             return
         }
         counted.append(index)
-        Haptics.tap()
+        Task { @MainActor in Haptics.tap() }
         Speaker.shared.say("\(counted.count)")
     }
 }

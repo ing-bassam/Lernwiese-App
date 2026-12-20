@@ -19,6 +19,24 @@ final class ScreenTimeTests: XCTestCase {
         XCTAssertNil(ScreenTime.limit(choice: ScreenTime.off, age: 5))
     }
 
+    func testElternUndPauseKostenKeineSpielzeit() {
+        let speicher = freshDefaults()
+        let uhr = PlayTimeStore(defaults: speicher)
+        let regeln = AppSettings(defaults: speicher)
+        regeln.timeLimitMinutes = 10
+        uhr.elternbereichOffen = true
+        uhr.tick(einstellungen: regeln)
+        XCTAssertEqual(uhr.todaySeconds, 0)
+        uhr.elternbereichOffen = false
+        uhr.add(seconds: 599)
+        uhr.tick(einstellungen: regeln)
+        uhr.tick(einstellungen: regeln)
+        XCTAssertEqual(uhr.todaySeconds, 600)
+        uhr.allowExtraTime()
+        uhr.tick(einstellungen: regeln)
+        XCTAssertEqual(uhr.todaySeconds, 601)
+    }
+
     func testStatusWarnsThenStops() {
         XCTAssertEqual(ScreenTime.status(playedSeconds: 0, limitMinutes: 30, extraMinutes: 0), .free)
         XCTAssertEqual(ScreenTime.status(playedSeconds: 24 * 60, limitMinutes: 30, extraMinutes: 0), .free)

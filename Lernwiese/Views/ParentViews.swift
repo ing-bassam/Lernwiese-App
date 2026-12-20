@@ -137,6 +137,7 @@ struct ParentAreaView: View {
         NavigationStack {
             Form {
                 screenTimeSection
+                Lernblick()
 
                 Section {
                     Toggle("Ruhige Musik", isOn: $settings.musicEnabled)
@@ -287,7 +288,7 @@ struct ParentAreaView: View {
             Text("""
             Kinderärztinnen und Kinderärzte empfehlen für 3- bis 6-Jährige höchstens 30 Minuten und für 6- bis 9-Jährige höchstens 30 bis 45 Minuten Bildschirmzeit, und das nicht jeden Tag – am besten gemeinsam mit Ihnen (Leitlinie AWMF 027-075, 2023). Die WHO rät für 2- bis 4-Jährige zu höchstens einer Stunde, weniger ist besser.
 
-            5 Minuten vor Ende sagt Pieks freundlich Bescheid. Danach erscheint ein Pausen-Bildschirm mit einer Idee für Bewegung oder Spiel ohne Bildschirm. Mehr Zeit gibt es nur über die Rechenaufgabe für Erwachsene. Gezählt wird nur, solange Lernwiese geöffnet ist.
+            5 Minuten vor Ende sagt Pieks freundlich Bescheid. Danach erscheint ein Pausen-Bildschirm mit einer Idee für Bewegung oder Spiel ohne Bildschirm. Mehr Zeit gibt es nur über die Rechenaufgabe für Erwachsene. Im Elternbereich und während der Pause steht die Spieluhr still.
             """)
         }
     }

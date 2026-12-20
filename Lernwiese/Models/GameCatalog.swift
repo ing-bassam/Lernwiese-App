@@ -32,6 +32,7 @@ enum World: String, CaseIterable, Identifiable {
 }
 
 enum GameID: String, CaseIterable, Identifiable {
+    case kaefer
     case counting
     case compare
     case arithmetic
@@ -66,6 +67,7 @@ enum GameID: String, CaseIterable, Identifiable {
         case .patterns: return "Muster legen"
         case .shadows: return "Schatten-Rätsel"
         case .oddOne: return "Was passt nicht?"
+        case .kaefer: return "Käfer verteilen"
         case .echo: return "Klang-Echo"
         }
     }
@@ -86,13 +88,14 @@ enum GameID: String, CaseIterable, Identifiable {
         case .patterns: return "🔁"
         case .shadows: return "🌗"
         case .oddOne: return "🤔"
+        case .kaefer: return "🍀"
         case .echo: return "🎶"
         }
     }
 
     var world: World {
         switch self {
-        case .counting, .compare, .arithmetic: return .numbers
+        case .kaefer, .counting, .compare, .arithmetic: return .numbers
         case .habitat, .foodPairs, .babies: return .animals
         case .seasons, .weather, .fruitVeg, .growth: return .nature
         case .shapes, .patterns, .shadows, .oddOne, .echo: return .thinking
@@ -115,6 +118,7 @@ enum GameID: String, CaseIterable, Identifiable {
         case .patterns: return .blue
         case .shadows: return .teal
         case .oddOne: return .orange
+        case .kaefer: return .green
         case .echo: return .pink
         }
     }
@@ -136,6 +140,7 @@ enum GameID: String, CaseIterable, Identifiable {
         case .patterns: return "Muster legen. Was kommt als Nächstes?"
         case .shadows: return "Schatten-Rätsel. Wem gehört der Schatten?"
         case .oddOne: return "Was passt nicht? Ein Bild gehört nicht dazu."
+        case .kaefer: return "Verteile die Käfer auf zwei Blätter."
         case .echo: return "Klang-Echo. Hör gut zu und spiel die Töne nach."
         }
     }
@@ -150,18 +155,20 @@ enum GameID: String, CaseIterable, Identifiable {
         case .shapes: return "Formen und Feinmotorik"
         case .shadows: return "Genaues Hinsehen"
         case .oddOne: return "Oberbegriffe und Denken"
+        case .kaefer: return "Mengen aufteilen und ergänzen"
         case .echo: return "Hören, Merken und Rhythmus"
         }
     }
 
     enum Kind {
-        case quiz, memory, shapes, echo
+        case quiz, memory, shapes, echo, kaefer
     }
 
     var kind: Kind {
         switch self {
         case .foodPairs: return .memory
         case .shapes: return .shapes
+        case .kaefer: return .kaefer
         case .echo: return .echo
         default: return .quiz
         }

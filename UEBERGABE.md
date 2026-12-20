@@ -159,3 +159,29 @@ nie umbenennen – Sterne und ausgeblendete Spiele hängen daran. Store-Text „
 5. Musik bei Stummschalter: weiterspielen oder stumm (F5)?
 6. Higgsfield-Grafiken: ja/nein, welches Budget?
 7. Neue Welt „Buchstaben“ (Anlaute, Silben, Reime) gewünscht?
+
+## 20.12.2026 · Neustart im Zweig codex/lernwiese-neustart
+
+App Store Connect zeigt Version 1.0 (21) als abgelehnt. Apple bittet um Antworten
+zu Richtlinie 1.3 (Analyse, Werbung, Weitergabe und weitere Datenverwendung).
+Build 21 hatte noch keine Zeitbegrenzung. Bei einem neuen Build zusätzlich die lokal
+gespeicherten Zeitwerte und Einstellungen erklären. Vor der erneuten Einreichung
+die Rückfrage im Prüfverlauf beantworten und die ausgewählte Buildnummer prüfen.
+
+Der eigene Zweig ab main ergänzt das 16. Spiel „Käfer verteilen“, die Themenwahl
+und eine Korrektur für F7. Der offene Entwurf #5 ist nicht integriert.
+Beim Zusammenführen besonders die geänderten Spielansichten und Sprachfassungen prüfen.
+Lokal mit Xcode 15.2 testen. Für die Einreichung den vorhandenen Ablauf mit Xcode 26 verwenden.
+
+Die Elternübersicht „Entdeckte Spiele“ leitet die Anzahl je Thema aus den Sternen ab.
+Es gibt keine neuen Datenfelder. Jede Zeile enthält eine gemeinsame Spielidee für zu Hause.
+
+### Vergleich im deutschen App Store am 20.12.2026
+
+- [Thinkrolls 2](https://apps.apple.com/de/app/thinkrolls-2/id968707176) – 6,99 €, 4,5 bei 1.799 Bewertungen. Ein Prinzip zunächst einfach erleben, dann mit größeren Herausforderungen wiederholen.
+- [Petterssons Erfindungen](https://apps.apple.com/de/app/petterssons-erfindungen/id524685220) – 5,99 €, 4,3 bei 151 Bewertungen. Gesprochene Hinweise und Aufgaben mit unterschiedlicher Komplexität.
+- [Fiete Math](https://apps.apple.com/de/app/fiete-math-kinder-mathe-spiel/id1052109508) – Vollversion als In-App-Kauf. Mengen durch Verschieben begreifen.
+
+Die Käferaufgabe nutzt eine eigene Darstellung. Die Summe bleibt erhalten, die
+Teilmenge verändert sich mit jedem Schritt. Die Sprachausgabe benennt die neue
+Anzahl und bei der Lösung beide Teilmengen. Es gibt keinen Zeitdruck und keinen Abzug.

@@ -153,7 +153,7 @@ struct EchoGameView: View {
     private func light(_ flower: Int) {
         lit = flower
         MusicPlayer.shared.playFlower(flower)
-        Haptics.tap()
+        Task { @MainActor in Haptics.tap() }
         DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) {
             if lit == flower { lit = nil }
         }
@@ -170,7 +170,7 @@ struct EchoGameView: View {
                 roundDone()
             }
         } else {
-            Haptics.gentle()
+            Task { @MainActor in Haptics.gentle() }
             listening = true
             Speaker.shared.say("Fast! Hör noch einmal zu.")
             schedule(after: 1_600_000_000) { await play() }
@@ -179,7 +179,7 @@ struct EchoGameView: View {
 
     private func roundDone() {
         burst += 1
-        Haptics.success()
+        Task { @MainActor in Haptics.success() }
         listening = true
         if index == sequences.count - 1 {
             let earned = progress.recordCompletion(of: game)

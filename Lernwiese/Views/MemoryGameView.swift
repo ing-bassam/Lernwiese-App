@@ -113,10 +113,10 @@ struct MemoryGameView: View {
         case .ignored:
             Speaker.shared.say(card.picture.name)
         case .first:
-            Haptics.tap()
+            Task { @MainActor in Haptics.tap() }
             Speaker.shared.say(card.picture.name)
         case .match(let pairID):
-            Haptics.success()
+            Task { @MainActor in Haptics.success() }
             MusicPlayer.shared.playCorrect()
             burst += 1
             Speaker.shared.say("\(card.picture.name). \(Phrases.randomPraise()) \(deck.facts[pairID])")
@@ -127,7 +127,7 @@ struct MemoryGameView: View {
                 }
             }
         case .mismatch:
-            Haptics.gentle()
+            Task { @MainActor in Haptics.gentle() }
             MusicPlayer.shared.playTryAgain()
             Speaker.shared.say("\(card.picture.name). Das passt nicht zusammen.")
             mismatchToken += 1

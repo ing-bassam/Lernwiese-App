@@ -17,7 +17,7 @@ extension Tint {
         switch self {
         case .green: return Color(red: 0.33, green: 0.70, blue: 0.30)
         case .yellow: return Color(red: 0.97, green: 0.76, blue: 0.16)
-        case .orange: return Color(red: 0.97, green: 0.56, blue: 0.20)
+        case .orange: return Color(red: 0.24, green: 0.49, blue: 0.66)
         case .blue: return Color(red: 0.27, green: 0.56, blue: 0.94)
         case .red: return Color(red: 0.92, green: 0.31, blue: 0.33)
         case .purple: return Color(red: 0.60, green: 0.43, blue: 0.89)

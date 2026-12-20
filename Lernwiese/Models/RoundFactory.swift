@@ -26,7 +26,7 @@ enum RoundFactory {
         case .patterns: return patterns(level: level, using: &rng)
         case .shadows: return shadows(level: level, using: &rng)
         case .oddOne: return oddOne(level: level, using: &rng)
-        case .foodPairs, .shapes, .echo: return []
+        case .foodPairs, .shapes, .echo, .kaefer: return []
         }
     }
 

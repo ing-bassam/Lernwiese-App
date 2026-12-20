@@ -31,6 +31,7 @@ struct HomeView: View {
     let resting: Bool
     @EnvironmentObject private var progress: ProgressStore
     @EnvironmentObject private var settings: AppSettings
+    @State private var auswahl: World?
     @State private var activeGame: GameID?
     @State private var showingParents = false
 
@@ -38,10 +39,15 @@ struct HomeView: View {
         ZStack {
             MeadowBackground()
             ScrollView {
-                VStack(alignment: .leading, spacing: 26) {
+                VStack(alignment: .leading, spacing: 17) {
                     header
-                    ForEach(World.allCases.filter { !visibleGames($0).isEmpty }) { world in
-                        worldSection(world)
+                    let welten = World.allCases.filter { !visibleGames($0).isEmpty }
+                    if let welt = auswahl.flatMap({ welten.contains($0) ? $0 : nil }) ?? welten.first {
+                        WiesenAuswahl(welten: welten, aktiv: welt) { auswahl = $0 }
+                        worldSection(welt)
+                    } else {
+                        Text("Im Elternbereich könnt ihr Spiele einschalten.")
+                            .font(.rounded(22)).foregroundColor(Palette.ink).padding()
                     }
                 }
                 .padding(.horizontal, 16)
@@ -62,6 +68,9 @@ struct HomeView: View {
                 .environmentObject(settings)
         }
         .timeNotice()
+        .onChange(of: showingParents) { offen in
+            PlayTimeStore.shared.elternbereichOffen = offen
+        }
         .onChange(of: resting) { isResting in
             guard isResting else { return }
             activeGame = nil
@@ -131,12 +140,12 @@ struct HomeView: View {
 
     private func worldSection(_ world: World) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("\(world.emoji) \(world.title)")
+            Text(world.title)
                 .font(.rounded(28, .heavy))
                 .foregroundColor(Palette.ink)
                 .accessibilityLabel(world.title)
                 .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 150, maximum: 280), spacing: 14)], spacing: 14) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 138, maximum: 280), spacing: 14)], spacing: 14) {
                 ForEach(visibleGames(world)) { game in
                     GameTile(game: game, stars: progress.stars(for: game)) {
                         activeGame = game
@@ -155,9 +164,14 @@ struct GameTile: View {
     var body: some View {
         Button(action: action) {
             VStack(spacing: 8) {
-                Text(game.emoji)
-                    .font(.system(size: 50))
-                    .frame(width: 86, height: 86)
+                Group {
+                    if game == .kaefer {
+                        Glueckskaefer().frame(width: 62, height: 62)
+                    } else {
+                        Text(game.emoji).font(.system(size: 50))
+                    }
+                }
+                    .frame(width: 72, height: 72)
                     .background(Circle().fill(game.tint.color.opacity(0.18)))
                 Text(game.title)
                     .font(.rounded(18, .heavy))
@@ -168,11 +182,11 @@ struct GameTile: View {
                     .frame(minHeight: 46)
                 StarsView(count: stars, size: 17)
             }
-            .padding(.vertical, 16)
+            .padding(.vertical, 10)
             .padding(.horizontal, 10)
             .frame(maxWidth: .infinity)
             .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Color.white))
-            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(game.tint.color, lineWidth: 4))
+            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(.white.opacity(0.8), lineWidth: 2))
             .shadow(color: .black.opacity(0.1), radius: 6, y: 3)
         }
         .buttonStyle(BouncyButtonStyle())
@@ -190,6 +204,10 @@ struct GameContainer: View {
     var body: some View {
         Group {
             switch game.kind {
+            case .kaefer:
+                KaeferSpiel(spiel: Kaeferwiese(stufe: level, saat: seed),
+                            abschluss: { progress.recordCompletion(of: game) },
+                            nochmal: again, schliessen: close, kennung: game)
             case .memory:
                 MemoryGameView(game: game, level: level, seed: seed, speaksIntro: session == 0,
                                onAgain: again, onClose: close)

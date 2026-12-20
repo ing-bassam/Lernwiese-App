@@ -179,7 +179,7 @@ struct ShapeGameView: View {
                 index += 1
             }
             burst += 1
-            Haptics.success()
+            Task { @MainActor in Haptics.success() }
             MusicPlayer.shared.playCorrect()
             let fact = "\(item.thing.subject.capitalizedFirst) \(shape.likeness)."
             if index >= round.items.count {
@@ -193,7 +193,7 @@ struct ShapeGameView: View {
         } else {
             withAnimation(.spring(response: 0.4, dampingFraction: 0.7)) { drag = .zero }
             withAnimation(reduceMotion ? nil : .linear(duration: 0.45)) { wrongShake[shape, default: 0] += 1 }
-            Haptics.gentle()
+            Task { @MainActor in Haptics.gentle() }
             MusicPlayer.shared.playTryAgain()
             Speaker.shared.say("Das ist ein \(shape.name). \(Phrases.randomTryAgain())")
         }

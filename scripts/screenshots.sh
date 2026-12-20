@@ -55,7 +55,7 @@ shoot() {
 }
 
 shoot 01_wiese -screen home
-shoot 02_zaehlen -screen counting
+shoot 02_lichtpfad -screen lichtpfad
 shoot 03_tiere -screen habitat -solved YES
 shoot 04_paare -screen foodPairs
 shoot 05_kaefer -screen kaefer

@@ -5,6 +5,7 @@ enum World: String, CaseIterable, Identifiable {
     case animals
     case nature
     case thinking
+    case abenteuer
 
     var id: String { rawValue }
 
@@ -13,6 +14,7 @@ enum World: String, CaseIterable, Identifiable {
         case .numbers: return "Zahlen"
         case .animals: return "Tiere"
         case .nature: return "Natur"
+        case .abenteuer: return "Ab 6"
         case .thinking: return "Knobeln"
         }
     }
@@ -22,6 +24,7 @@ enum World: String, CaseIterable, Identifiable {
         case .numbers: return "🔢"
         case .animals: return "🐾"
         case .nature: return "🌻"
+        case .abenteuer: return "🌙"
         case .thinking: return "🧩"
         }
     }
@@ -48,6 +51,7 @@ enum GameID: String, CaseIterable, Identifiable {
     case shadows
     case oddOne
     case echo
+    case lichtpfad
 
     var id: String { rawValue }
 
@@ -67,6 +71,7 @@ enum GameID: String, CaseIterable, Identifiable {
         case .patterns: return "Muster legen"
         case .shadows: return "Schatten-Rätsel"
         case .oddOne: return "Was passt nicht?"
+        case .lichtpfad: return "Glühwürmchenpfad"
         case .kaefer: return "Käfer verteilen"
         case .echo: return "Klang-Echo"
         }
@@ -88,6 +93,7 @@ enum GameID: String, CaseIterable, Identifiable {
         case .patterns: return "🔁"
         case .shadows: return "🌗"
         case .oddOne: return "🤔"
+        case .lichtpfad: return "🌙"
         case .kaefer: return "🍀"
         case .echo: return "🎶"
         }
@@ -95,6 +101,7 @@ enum GameID: String, CaseIterable, Identifiable {
 
     var world: World {
         switch self {
+        case .lichtpfad: return .abenteuer
         case .kaefer, .counting, .compare, .arithmetic: return .numbers
         case .habitat, .foodPairs, .babies: return .animals
         case .seasons, .weather, .fruitVeg, .growth: return .nature
@@ -118,6 +125,7 @@ enum GameID: String, CaseIterable, Identifiable {
         case .patterns: return .blue
         case .shadows: return .teal
         case .oddOne: return .orange
+        case .lichtpfad: return .blue
         case .kaefer: return .green
         case .echo: return .pink
         }
@@ -140,6 +148,7 @@ enum GameID: String, CaseIterable, Identifiable {
         case .patterns: return "Muster legen. Was kommt als Nächstes?"
         case .shadows: return "Schatten-Rätsel. Wem gehört der Schatten?"
         case .oddOne: return "Was passt nicht? Ein Bild gehört nicht dazu."
+        case .lichtpfad: return "Hilf Fini, die Glühwürmchen nach Hause zu bringen. Tippe zum Springen. Vor jedem Baumstamm wartet Fini auf dich."
         case .kaefer: return "Verteile die Käfer auf zwei Blätter."
         case .echo: return "Klang-Echo. Hör gut zu und spiel die Töne nach."
         }
@@ -155,19 +164,21 @@ enum GameID: String, CaseIterable, Identifiable {
         case .shapes: return "Formen und Feinmotorik"
         case .shadows: return "Genaues Hinsehen"
         case .oddOne: return "Oberbegriffe und Denken"
+        case .lichtpfad: return "Sprünge steuern und Zahlenfolgen entdecken"
         case .kaefer: return "Mengen aufteilen und ergänzen"
         case .echo: return "Hören, Merken und Rhythmus"
         }
     }
 
     enum Kind {
-        case quiz, memory, shapes, echo, kaefer
+        case quiz, memory, shapes, echo, kaefer, lichtpfad
     }
 
     var kind: Kind {
         switch self {
         case .foodPairs: return .memory
         case .shapes: return .shapes
+        case .lichtpfad: return .lichtpfad
         case .kaefer: return .kaefer
         case .echo: return .echo
         default: return .quiz

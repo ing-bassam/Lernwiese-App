@@ -86,18 +86,22 @@ final class Speaker: NSObject, AVSpeechSynthesizerDelegate {
         let voice = selectedVoice(settings.voiceIdentifier)
         let rate = AVSpeechUtteranceDefaultSpeechRate * (settings.slowSpeech ? SpeechStyle.slowRate : SpeechStyle.normalRate)
         // One utterance per sentence gives short, natural pauses instead of reading everything in one breath.
-        for sentence in SpeechStyle.sentences(text) {
+        let saetze = SpeechStyle.sentences(SpeechStyle.vorlesetext(text))
+        for (index, sentence) in saetze.enumerated() {
             let utterance = AVSpeechUtterance(string: sentence)
             utterance.voice = voice
+            utterance.volume = 0.88
+            utterance.preUtteranceDelay = index == 0 && sentence.count > 4 ? 0.12 : 0
             utterance.rate = rate
             utterance.pitchMultiplier = SpeechStyle.pitch
-            utterance.postUtteranceDelay = SpeechStyle.pauseBetweenSentences
+            utterance.postUtteranceDelay = index + 1 < saetze.count ? SpeechStyle.pauseBetweenSentences : 0
             synthesizer.speak(utterance)
         }
     }
 
     private func selectedVoice(_ identifier: String) -> AVSpeechSynthesisVoice? {
-        if !identifier.isEmpty, let voice = AVSpeechSynthesisVoice(identifier: identifier) {
+        if !identifier.isEmpty, let voice = AVSpeechSynthesisVoice(identifier: identifier),
+           VoiceChooser.isUsable(Self.candidate(voice)) {
             return voice
         }
         return automaticVoice

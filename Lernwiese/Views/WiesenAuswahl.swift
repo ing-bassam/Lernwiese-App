@@ -10,6 +10,7 @@ struct WiesenAuswahl: View {
         case .numbers: return "123.rectangle.fill"
         case .animals: return "pawprint.fill"
         case .nature: return "leaf.fill"
+        case .abenteuer: return "moon.stars.fill"
         case .thinking: return "puzzlepiece.fill"
         }
     }

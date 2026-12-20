@@ -41,11 +41,14 @@ struct HomeView: View {
             ScrollView {
                 VStack(alignment: .leading, spacing: 14) {
                     header
-                    let welten = World.allCases.filter { !visibleGames($0).isEmpty }
+                    let welten = World.allCases.filter { $0 != .abenteuer && !visibleGames($0).isEmpty }
+                    if settings.isVisible(.lichtpfad) {
+                        LichtpfadStart(sterne: progress.stars(for: .lichtpfad)) { activeGame = .lichtpfad }
+                    }
                     if let welt = auswahl.flatMap({ welten.contains($0) ? $0 : nil }) ?? welten.first {
                         WiesenAuswahl(welten: welten, aktiv: welt) { auswahl = $0 }
                         worldSection(welt)
-                    } else {
+                    } else if !settings.isVisible(.lichtpfad) {
                         Text("Im Elternbereich könnt ihr Spiele einschalten.")
                             .font(.rounded(22)).foregroundColor(Palette.ink).padding()
                     }
@@ -198,6 +201,8 @@ struct GameContainer: View {
     var body: some View {
         Group {
             switch game.kind {
+            case .lichtpfad:
+                LichtpfadSpiel(lauf: Lichtpfad(stufe: level, saat: seed), nochmal: again, schliessen: close)
             case .kaefer:
                 KaeferSpiel(spiel: Kaeferwiese(stufe: level, saat: seed),
                             abschluss: { progress.recordCompletion(of: game) },

@@ -212,7 +212,7 @@ struct ParentAreaView: View {
                 }
 
                 Section("Über Lernwiese") {
-                    Text("Lernwiese ist ein kostenloses Lernspiel für Kinder von 4 bis 8 Jahren: Zahlen, Tiere, Natur und Knobeln in \(GameID.allCases.count) kleinen Spielen mit dem Igel Pieks. Es gibt keinen Zeitdruck und keine Strafen.")
+                    Text("Lernwiese ist ein kostenloses Lernspiel für Kinder von 4 bis 8 Jahren: Zahlen, Tiere, Natur, Knobeln und ein Abenteuer ab sechs Jahren in \(GameID.allCases.count) kleinen Spielen mit dem Igel Pieks. Es gibt keinen Zeitdruck und keine Strafen.")
                     Text("Keine Werbung, keine In-App-Käufe, keine Anmeldung, keine Cookies, keine Tracker und keine Datenerfassung. Die App funktioniert vollständig offline; Spielzeit und Sterne bleiben nur auf diesem Gerät.")
                 }
 

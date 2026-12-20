@@ -74,13 +74,23 @@ enum VoiceChooser {
 /// How the text is spoken: calm, at natural pitch, with short pauses between sentences.
 enum SpeechStyle {
     /// Factors of `AVSpeechUtteranceDefaultSpeechRate`.
-    static let normalRate: Float = 0.86
-    static let slowRate: Float = 0.74
+    static let normalRate: Float = 0.81
+    static let slowRate: Float = 0.70
     /// A raised pitch makes the system voices sound artificial, so they keep their natural pitch.
     static let pitch: Float = 1.0
-    static let pauseBetweenSentences: TimeInterval = 0.28
+    static let pauseBetweenSentences: TimeInterval = 0.40
 
-    static let sample = "Hallo! Schön, dass du da bist. Wollen wir zusammen spielen?"
+    static let sample = "Hallo, schön, dass du da bist. Komm, wir entdecken zusammen die Wiese."
+
+    // Sanfte Satzenden, Zahlenfolgen und Rechenzeichen für alle Spiele gleich lesen.
+    static func vorlesetext(_ text: String) -> String {
+        text.replacingOccurrences(of: "!", with: ".")
+            .replacingOccurrences(of: " + ", with: " plus ")
+            .replacingOccurrences(of: " − ", with: " minus ")
+            .replacingOccurrences(of: " = ", with: " ist gleich ")
+            .replacingOccurrences(of: "…", with: ", ")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
+    }
 
     /// "Super! Das sind 3 Enten." -> ["Super!", "Das sind 3 Enten."]
     static func sentences(_ text: String) -> [String] {

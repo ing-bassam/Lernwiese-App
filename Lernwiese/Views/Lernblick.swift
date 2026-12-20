@@ -9,6 +9,7 @@ struct Lernblick: View {
         case .numbers: return "Verteilt fünf Löffel auf zwei Teller. Wie viele liegen unter dem Tuch, wenn zwei sichtbar sind?"
         case .animals: return "Denkt euch ein Tier aus. Die anderen erraten es anhand von drei Hinweisen zu Futter, Aussehen und Zuhause."
         case .nature: return "Sammelt drei Blätter und sortiert sie erst nach Größe, dann nach Farbe."
+        case .abenteuer: return "Hüpft zusammen in Zweierschritten und zählt dabei laut mit."
         case .thinking: return "Klatscht und stampft im Wechsel. Wer kann die Folge fortsetzen?"
         }
     }

@@ -220,3 +220,11 @@ den regulären Veröffentlichungsablauf übernommen werden.
 Vertrieb in 174 Regionen. Festlandchina ist vorerst ausgenommen, weil Apple für diese
 Region einen Sicherheitsbericht und Angaben zu KI-generierten Inhalten verlangt.
 Prüfverlauf: https://appstoreconnect.apple.com/apps/6829281617/distribution/reviewsubmissions/details/1a6d98a5-f936-406e-b99f-50c1cc527101
+
+## 20.12.2026 · Version 1.1
+
+- Glühwürmchenpfad ab sechs Jahren mit Hase Fini, neun Sprüngen und drei Zahlenfolgen. Eigener Einstieg auf der Wiese, über die Elternschranke abschaltbar. Kein Zeitlimit im Lauf, die tägliche Spielzeit gilt weiter.
+- Hintergrund für dieses Spiel mit Higgsfield erstellt (1,5 Credits laut Kostenvoranschlag), Spielfigur und bewegliche Teile nativ gezeichnet.
+- Sanftere, langsamere deutsche Vorleseansagen mit Satzpausen und ausgesprochenen Rechenzeichen für alle Spiele. Stimme abhängig vom Gerät und der Elternauswahl. VoiceOver bleibt vorrangig.
+- Lokal mit Xcode 15.2 und iPhone SE getestet, 70 Tests bestanden, davon 96 simulierte Spielverläufe in einem Test. Kein Hörtest am echten Gerät.
+- Version 1.0 Build 41 in Prüfung belassen. Erst nach Freigabe den TestFlight-Build der Version 1.1 als Update für den Store auswählen.

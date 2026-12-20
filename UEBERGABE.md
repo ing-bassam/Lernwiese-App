@@ -205,3 +205,18 @@ Der deutsche Untertitel wurde in App Store Connect und im Repository durch
 Build 41 (5310b36) wurde erfolgreich zu TestFlight übertragen. Der erste Lauf wurde
 vor dem Versand der alten Metadaten abgebrochen. Die erneute Einreichung verwendet
 denselben Build und lokal geprüfte Aufnahmen.
+
+### Ergebnis der Einreichung am 20.12.2026
+
+Version 1.0 (41) steht in App Store Connect auf „Warten auf Prüfung“.
+Automatische Veröffentlichung nach der Genehmigung. Keine erneute Übermittlung starten.
+Der GitHub-Lauf für den Build war beim Simulatorstart hängen geblieben. Der gesonderte
+Metadatenlauf wurde nach wiederholten HTTP-500-Antworten von Apple gestoppt.
+Die Einreichung wurde direkt in App Store Connect abgeschlossen, einschließlich
+des fehlenden iPad-Zählbilds. Je acht Aufnahmen für iPhone und iPad sind hinterlegt.
+Der Zweig codex/lernwiese-store-41 ist nur für diese Einreichung und darf nicht in
+den regulären Veröffentlichungsablauf übernommen werden.
+
+Vertrieb in 174 Regionen. Festlandchina ist vorerst ausgenommen, weil Apple für diese
+Region einen Sicherheitsbericht und Angaben zu KI-generierten Inhalten verlangt.
+Prüfverlauf: https://appstoreconnect.apple.com/apps/6829281617/distribution/reviewsubmissions/details/1a6d98a5-f936-406e-b99f-50c1cc527101

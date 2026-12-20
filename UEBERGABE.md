@@ -228,3 +228,5 @@ Prüfverlauf: https://appstoreconnect.apple.com/apps/6829281617/distribution/rev
 - Sanftere, langsamere deutsche Vorleseansagen mit Satzpausen und ausgesprochenen Rechenzeichen für alle Spiele. Stimme abhängig vom Gerät und der Elternauswahl. VoiceOver bleibt vorrangig.
 - Lokal mit Xcode 15.2 und iPhone SE getestet, 70 Tests bestanden, davon 96 simulierte Spielverläufe in einem Test. Kein Hörtest am echten Gerät.
 - Version 1.0 Build 41 in Prüfung belassen. Erst nach Freigabe den TestFlight-Build der Version 1.1 als Update für den Store auswählen.
+
+Apple hat Version 1.1 Build 61 aus Commit a030b70 über den signierten GitHub-Lauf 50649151025 erhalten. In TestFlight am 20.12. um 17:20 Uhr „Verarbeitung läuft“. Noch keine App-Store-Einreichung von 1.1, da Version 1.0 auf Prüfung wartet.

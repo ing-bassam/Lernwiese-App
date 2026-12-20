@@ -58,7 +58,7 @@ shoot 01_wiese -screen home
 shoot 02_zaehlen -screen counting
 shoot 03_tiere -screen habitat -solved YES
 shoot 04_paare -screen foodPairs
-shoot 05_rechnen -screen arithmetic
+shoot 05_kaefer -screen kaefer
 shoot 06_formen -screen shapes -solved YES
 shoot 07_muster -screen patterns
 shoot 08_klang -screen echo

@@ -39,7 +39,7 @@ struct HomeView: View {
         ZStack {
             MeadowBackground()
             ScrollView {
-                VStack(alignment: .leading, spacing: 17) {
+                VStack(alignment: .leading, spacing: 14) {
                     header
                     let welten = World.allCases.filter { !visibleGames($0).isEmpty }
                     if let welt = auswahl.flatMap({ welten.contains($0) ? $0 : nil }) ?? welten.first {
@@ -95,10 +95,13 @@ struct HomeView: View {
 
     private var header: some View {
         HStack(alignment: .center, spacing: 12) {
-            Mascot(mood: .waving, size: 92)
+            Image("Pieks").resizable().scaledToFill()
+                .frame(width: 76, height: 76).clipShape(Circle())
+                .overlay(Circle().stroke(.white, lineWidth: 3))
+                .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 6) {
                 Text("Lernwiese")
-                    .font(.rounded(42, .heavy))
+                    .font(.rounded(38, .heavy))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
                     .foregroundColor(Palette.ink)
@@ -140,12 +143,7 @@ struct HomeView: View {
 
     private func worldSection(_ world: World) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(world.title)
-                .font(.rounded(28, .heavy))
-                .foregroundColor(Palette.ink)
-                .accessibilityLabel(world.title)
-                .accessibilityAddTraits(.isHeader)
-            LazyVGrid(columns: [GridItem(.adaptive(minimum: 138, maximum: 280), spacing: 14)], spacing: 14) {
+            LazyVGrid(columns: [GridItem(.adaptive(minimum: 135, maximum: 260), spacing: 14)], spacing: 16) {
                 ForEach(visibleGames(world)) { game in
                     GameTile(game: game, stars: progress.stars(for: game)) {
                         activeGame = game
@@ -163,31 +161,27 @@ struct GameTile: View {
 
     var body: some View {
         Button(action: action) {
-            VStack(spacing: 8) {
-                Group {
-                    if game == .kaefer {
-                        Glueckskaefer().frame(width: 62, height: 62)
-                    } else {
-                        Text(game.emoji).font(.system(size: 50))
+            VStack(spacing: 0) {
+                Color.clear.aspectRatio(1.62, contentMode: .fit)
+                    .overlay {
+                        Image("Spiel-" + game.rawValue)
+                            .resizable().scaledToFill()
                     }
-                }
-                    .frame(width: 72, height: 72)
-                    .background(Circle().fill(game.tint.color.opacity(0.18)))
+                    .clipped()
                 Text(game.title)
                     .font(.rounded(18, .heavy))
                     .foregroundColor(Palette.ink)
                     .multilineTextAlignment(.center)
                     .lineLimit(2)
-                    .minimumScaleFactor(0.7)
+                    .minimumScaleFactor(0.78)
                     .frame(minHeight: 46)
-                StarsView(count: stars, size: 17)
+                    .padding(.horizontal, 6)
+                StarsView(count: stars, size: 16).padding(.bottom, 10)
             }
-            .padding(.vertical, 10)
-            .padding(.horizontal, 10)
-            .frame(maxWidth: .infinity)
-            .background(RoundedRectangle(cornerRadius: 26, style: .continuous).fill(Color.white))
-            .overlay(RoundedRectangle(cornerRadius: 26, style: .continuous).stroke(.white.opacity(0.8), lineWidth: 2))
-            .shadow(color: .black.opacity(0.1), radius: 6, y: 3)
+            .background(Color.white)
+            .clipShape(RoundedRectangle(cornerRadius: 24, style: .continuous))
+            .overlay(RoundedRectangle(cornerRadius: 24, style: .continuous).strokeBorder(.white, lineWidth: 3))
+            .shadow(color: Palette.ink.opacity(0.16), radius: 5, y: 4)
         }
         .buttonStyle(BouncyButtonStyle())
         .accessibilityLabel("\(game.title), \(stars) von \(ProgressStore.maxStars) Sternen")

@@ -187,7 +187,7 @@ struct ParentAreaView: View {
                             Toggle(isOn: Binding(get: { settings.isVisible(game) },
                                                  set: { settings.setVisible($0, game) })) {
                                 HStack(spacing: 12) {
-                                    Text(game.emoji).font(.title2)
+                                    Image("Spiel-" + game.rawValue).resizable().scaledToFill().frame(width: 40, height: 36).clipShape(RoundedRectangle(cornerRadius: 9)).accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(game.title)
                                         Text(game.skill).font(.caption).foregroundColor(.secondary)

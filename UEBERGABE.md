@@ -185,3 +185,14 @@ Es gibt keine neuen Datenfelder. Jede Zeile enthält eine gemeinsame Spielidee f
 Die Käferaufgabe nutzt eine eigene Darstellung. Die Summe bleibt erhalten, die
 Teilmenge verändert sich mit jedem Schritt. Die Sprachausgabe benennt die neue
 Anzahl und bei der Lösung beide Teilmengen. Es gibt keinen Zeitdruck und keinen Abzug.
+
+## 20.12.2026 · Illustrationen und erneute Einreichung
+
+Apple hat die Antwort zu Richtlinie 1.3 für Build 21 am 20.12. im Prüfverlauf erhalten.
+Der neue Stand enthält ein eigenes App-Symbol, den Wiesenpfad, 16 Spielkacheln und
+64 Einzelmotive. Die Illustrationen wurden über Higgsfield erzeugt und liegen lokal
+im Asset-Katalog. Keine Netzwerkanbindung der App. Die Reihenfolge der Motive steht
+in Wiesenbild.swift. Beim Austausch des Symbols nicht das alte Symbol neu erzeugen.
+
+67 Tests mit Xcode 15.2 und iOS 17.2 auf dem simulierten iPhone SE bestanden.
+Die automatische Veröffentlichung nach Freigabe ist in App Store Connect aktiviert.

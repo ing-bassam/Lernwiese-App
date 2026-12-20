@@ -173,8 +173,7 @@ struct MemoryCardView: View {
     private var front: some View {
         let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
         return VStack(spacing: size.width * 0.04) {
-            Text(card.picture.emoji)
-                .font(.system(size: size.width * 0.5))
+            Wiesenbild(motiv: card.picture, seite: min(size.width * 0.72, size.height * 0.64))
             Text(card.picture.name)
                 .font(.rounded(max(13, size.width * 0.14), .heavy))
                 .foregroundColor(Palette.ink)

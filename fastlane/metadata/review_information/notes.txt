@@ -1,4 +1,4 @@
-Lernwiese is a free German learning app for children aged 4 to 8 (Kids Category).
+Lernwiese is a German learning app for children aged 4 to 8 (Kids Category).
 
 Answers to the Guideline 1.3 questions:
 - Third-party analytics: No. The app contains no analytics SDKs and no third-party code at all.
@@ -8,8 +8,10 @@ Answers to the Guideline 1.3 questions:
 
 All instructions are read aloud on the device with AVSpeechSynthesizer. The background music and sounds are synthesized on the device from notes in the code (no audio files, no streaming). No microphone or camera use.
 
-To test: tap any game tile on the home screen, e.g. "Zählen" (counting), "Formen-Garten" (drag things into the matching shape) or "Klang-Echo" (repeat the tones). Wrong answers are only greyed out; every finished game earns a star.
+To test: choose a category (Zahlen, Tiere, Natur or Knobeln) and tap a game tile, e.g. "Zählen" (counting), "Formen-Garten" (drag things into the matching shape) or "Klang-Echo" (repeat the tones). There is no penalty for mistakes. Finished games earn up to three stars per game. All artwork is bundled with the app, with no online generation or remote services.
 
 Screen time: by default the app allows 30 minutes per day (age 5, following the German paediatric guideline). Five minutes before the end a friendly notice appears; afterwards a break screen suggests an offline activity. More time can only be granted behind the parental gate.
 
 Parental gate: the only links out of the app (privacy policy and support page) and all settings are in the parents' area behind the lock button "Eltern" (top right of the home screen). It asks for a multiplication with a two-digit number, e.g. "14 × 7 = ?" - enter the result (98) on the number pad and tap OK. A wrong answer shows a new task.
+
+Guideline 2.3.7: We removed the pricing reference from the German subtitle and promotional text. The subtitle now reads “Zählen, Tiere und Knobeln”.

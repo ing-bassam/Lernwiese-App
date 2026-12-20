@@ -1,6 +1,6 @@
 # Lernwiese – Lernspiele für Kinder (iPhone & iPad)
 
-Fünfzehn kleine, eigene Lernspiele für Kinder von 4 bis 8 Jahren mit dem Igel Pieks: Zahlen, Tiere, Natur und
+Siebzehn kleine, eigene Lernspiele für Kinder von 4 bis 8 Jahren mit dem Igel Pieks: Zahlen, Tiere, Natur und
 Knobeln. Alle Aufgaben werden mit der deutschen Systemstimme vorgelesen. Kein Zeitdruck, keine Strafen,
 Fortschritt mit Sternen, ruhige selbst komponierte Musik und eine Bildschirmzeit-Begrenzung für Eltern.
 Kostenlos: keine Werbung, keine Käufe, keine Anmeldung, keine Datenerfassung, keine Netzwerkverbindung.
@@ -9,6 +9,8 @@ Kostenlos: keine Werbung, keine Käufe, keine Anmeldung, keine Datenerfassung, k
 
 | Welt | Spiel | Genre |
 | --- | --- | --- |
+| Ab 6 | Glühwürmchenpfad mit Fini | Laufen, Springen und Zahlenfolgen |
+| Zahlen | Käfer verteilen | Zahlen zerlegen |
 | Zahlen | Zählen (Antippen zählt laut mit) | Zählen |
 | Zahlen | Mehr oder weniger | Mengen vergleichen |
 | Zahlen | Plus und Minus mit Bildern bis 10 | Rechnen |

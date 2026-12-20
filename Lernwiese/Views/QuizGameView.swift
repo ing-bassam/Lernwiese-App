@@ -123,7 +123,7 @@ struct QuizGameView: View {
         if choice == round.answer {
             withAnimation(.spring(response: 0.35, dampingFraction: 0.6)) { solved = true }
             burst += 1
-            Haptics.success()
+            Task { @MainActor in Haptics.success() }
             MusicPlayer.shared.playCorrect()
             Speaker.shared.say("\(Phrases.randomPraise()) \(round.fact)")
         } else {
@@ -131,7 +131,7 @@ struct QuizGameView: View {
             withAnimation(reduceMotion ? nil : .linear(duration: 0.45)) {
                 shakes[choice, default: 0] += 1
             }
-            Haptics.gentle()
+            Task { @MainActor in Haptics.gentle() }
             MusicPlayer.shared.playTryAgain()
             Speaker.shared.say(Phrases.randomTryAgain())
         }
@@ -153,7 +153,7 @@ struct QuizGameView: View {
         let earned = progress.recordCompletion(of: game)
         withAnimation(.easeOut(duration: 0.25)) { finished = true }
         burst += 1
-        Haptics.success()
+        Task { @MainActor in Haptics.success() }
         MusicPlayer.shared.playFinish()
         Speaker.shared.say(earned ? "Super gemacht! Du hast einen Stern bekommen." : "Super gemacht! Du bist ein echter Profi.")
     }
@@ -261,8 +261,7 @@ struct ChoiceButton: View {
         switch choice {
         case .picture(let picture):
             VStack(spacing: side * 0.03) {
-                Text(picture.emoji)
-                    .font(.system(size: side * 0.46))
+                Wiesenbild(motiv: picture, seite: side * 0.57)
                 Text(picture.name)
                     .font(.rounded(max(15, side * 0.14), .heavy))
                     .foregroundColor(Palette.ink)
@@ -284,7 +283,7 @@ struct ChoiceButton: View {
                 .minimumScaleFactor(0.4)
                 .padding(.horizontal, 10)
         case .group(let picture, _, let count):
-            EmojiCluster(emoji: picture.emoji, count: count, columns: 5,
+            Mengengruppe(motiv: picture, count: count, columns: 5,
                          size: CGSize(width: size.width - 28, height: size.height - 28))
         case .bin(let title, let examples, _):
             VStack(spacing: side * 0.05) {
@@ -366,8 +365,7 @@ struct ItemStage: View {
             Speaker.shared.say(picture.name)
         } label: {
             VStack(spacing: 8) {
-                Text(picture.emoji)
-                    .font(.system(size: diameter * 0.58))
+                Wiesenbild(motiv: picture, seite: diameter * 0.78)
                     .frame(width: diameter, height: diameter)
                     .background(Circle().fill(Color.white).shadow(color: .black.opacity(0.1), radius: 6, y: 3))
                 Text(picture.name)
@@ -428,8 +426,7 @@ struct CountingStage: View {
         return Button {
             count(index)
         } label: {
-            Text(picture.emoji)
-                .font(.system(size: item * 0.78))
+            Wiesenbild(motiv: picture, seite: item * 0.97)
                 .frame(width: item, height: item)
                 .overlay(alignment: .bottomTrailing) {
                     if let position {
@@ -451,7 +448,7 @@ struct CountingStage: View {
             return
         }
         counted.append(index)
-        Haptics.tap()
+        Task { @MainActor in Haptics.tap() }
         Speaker.shared.say("\(counted.count)")
     }
 }
@@ -477,7 +474,7 @@ struct EquationStage: View {
                     cluster(second, width: (size.width - 60) / 2, height: pictureHeight)
                 }
             } else {
-                EmojiCluster(emoji: picture.emoji, count: first, columns: 5,
+                Mengengruppe(motiv: picture, count: first, columns: 5,
                              size: CGSize(width: size.width - 40, height: pictureHeight - 28), leaving: second)
                     .padding(14)
                     .background(RoundedRectangle(cornerRadius: 24, style: .continuous).fill(Color.white.opacity(0.75)))
@@ -491,7 +488,7 @@ struct EquationStage: View {
     }
 
     private func cluster(_ count: Int, width: CGFloat, height: CGFloat) -> some View {
-        EmojiCluster(emoji: picture.emoji, count: count, columns: count <= 6 ? 2 : 3,
+        Mengengruppe(motiv: picture, count: count, columns: count <= 6 ? 2 : 3,
                      size: CGSize(width: width - 24, height: height - 24))
             .padding(12)
             .frame(width: width)

@@ -1,6 +1,7 @@
-Lernwiese ist ein ruhiges Lernspiel für Kinder von 4 bis 8 Jahren – komplett kostenlos, für immer. Auf der bunten Wiese wohnt der kleine Igel Pieks. Mit ihm warten fünfzehn Spiele rund um Zahlen, Tiere, Natur und Knobeln. Alle Aufgaben werden vorgelesen, deshalb können auch Kinder mitspielen, die noch nicht lesen können.
+Lernwiese ist ein ruhiges Lernspiel für Kinder von 4 bis 8 Jahren. Auf der bunten Wiese wohnt der kleine Igel Pieks. Mit ihm warten siebzehn Spiele rund um Zahlen, Tiere, Natur und Knobeln. Ab sechs Jahren hüpfen Kinder mit dem Hasen Fini auf dem Glühwürmchenpfad durch den Abendwald und entdecken Zahlenfolgen. Alle Aufgaben werden vorgelesen, deshalb können auch Kinder mitspielen, die noch nicht lesen können.
 
 ZAHLEN
+• Käfer verteilen: Zwei Gruppen bilden und entdecken, wie sie zusammen eine Zahl ergeben.
 • Zählen: Marienkäfer, Äpfel und Schmetterlinge zählen. Jedes angetippte Tier wird laut mitgezählt.
 • Mehr oder weniger: Wo sind mehr Fische, wo sind weniger?
 • Plus und Minus: Rechnen mit Bildern bis 10.
@@ -32,7 +33,7 @@ GESUNDE BILDSCHIRMZEIT
 
 GEMACHT FÜR KLEINE HÄNDE
 • Große Tasten, wenig Text, ruhige Stimme
-• Kein Zeitdruck und keine Strafen: Falsche Antworten werden nur ausgegraut
+• Kein Zeitdruck und keine Strafen
 • Mit jedem Stern werden die Aufgaben Schritt für Schritt etwas schwieriger
 • Für iPhone und iPad, auch mit VoiceOver und „Bewegung reduzieren“
 
@@ -41,7 +42,7 @@ FÜR ELTERN
 • Spiele einzeln ein- und ausschalten
 • Vorlesen, Stimme, Musik, Lautstärke und Vibration einstellen
 
-SICHER UND KOSTENLOS
+SPIELEN OHNE WERBUNG
 • Keine Werbung, keine In-App-Käufe, kein Abo, keine Anmeldung
 • Keine Datenerfassung, keine Cookies, keine Tracker, kein Internet nötig
 • Kein Mikrofon, keine Kamera

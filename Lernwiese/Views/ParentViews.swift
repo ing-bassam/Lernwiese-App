@@ -137,6 +137,7 @@ struct ParentAreaView: View {
         NavigationStack {
             Form {
                 screenTimeSection
+                Lernblick()
 
                 Section {
                     Toggle("Ruhige Musik", isOn: $settings.musicEnabled)
@@ -186,7 +187,7 @@ struct ParentAreaView: View {
                             Toggle(isOn: Binding(get: { settings.isVisible(game) },
                                                  set: { settings.setVisible($0, game) })) {
                                 HStack(spacing: 12) {
-                                    Text(game.emoji).font(.title2)
+                                    Image("Spiel-" + game.rawValue).resizable().scaledToFill().frame(width: 40, height: 36).clipShape(RoundedRectangle(cornerRadius: 9)).accessibilityHidden(true)
                                     VStack(alignment: .leading, spacing: 2) {
                                         Text(game.title)
                                         Text(game.skill).font(.caption).foregroundColor(.secondary)
@@ -211,7 +212,7 @@ struct ParentAreaView: View {
                 }
 
                 Section("Über Lernwiese") {
-                    Text("Lernwiese ist ein kostenloses Lernspiel für Kinder von 4 bis 8 Jahren: Zahlen, Tiere, Natur und Knobeln in \(GameID.allCases.count) kleinen Spielen mit dem Igel Pieks. Es gibt keinen Zeitdruck und keine Strafen.")
+                    Text("Lernwiese ist ein kostenloses Lernspiel für Kinder von 4 bis 8 Jahren: Zahlen, Tiere, Natur, Knobeln und ein Abenteuer ab sechs Jahren in \(GameID.allCases.count) kleinen Spielen mit dem Igel Pieks. Es gibt keinen Zeitdruck und keine Strafen.")
                     Text("Keine Werbung, keine In-App-Käufe, keine Anmeldung, keine Cookies, keine Tracker und keine Datenerfassung. Die App funktioniert vollständig offline; Spielzeit und Sterne bleiben nur auf diesem Gerät.")
                 }
 
@@ -287,7 +288,7 @@ struct ParentAreaView: View {
             Text("""
             Kinderärztinnen und Kinderärzte empfehlen für 3- bis 6-Jährige höchstens 30 Minuten und für 6- bis 9-Jährige höchstens 30 bis 45 Minuten Bildschirmzeit, und das nicht jeden Tag – am besten gemeinsam mit Ihnen (Leitlinie AWMF 027-075, 2023). Die WHO rät für 2- bis 4-Jährige zu höchstens einer Stunde, weniger ist besser.
 
-            5 Minuten vor Ende sagt Pieks freundlich Bescheid. Danach erscheint ein Pausen-Bildschirm mit einer Idee für Bewegung oder Spiel ohne Bildschirm. Mehr Zeit gibt es nur über die Rechenaufgabe für Erwachsene. Gezählt wird nur, solange Lernwiese geöffnet ist.
+            5 Minuten vor Ende sagt Pieks freundlich Bescheid. Danach erscheint ein Pausen-Bildschirm mit einer Idee für Bewegung oder Spiel ohne Bildschirm. Mehr Zeit gibt es nur über die Rechenaufgabe für Erwachsene. Im Elternbereich und während der Pause steht die Spieluhr still.
             """)
         }
     }

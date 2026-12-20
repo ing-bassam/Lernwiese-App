@@ -159,3 +159,74 @@ nie umbenennen – Sterne und ausgeblendete Spiele hängen daran. Store-Text „
 5. Musik bei Stummschalter: weiterspielen oder stumm (F5)?
 6. Higgsfield-Grafiken: ja/nein, welches Budget?
 7. Neue Welt „Buchstaben“ (Anlaute, Silben, Reime) gewünscht?
+
+## 20.12.2026 · Neustart im Zweig codex/lernwiese-neustart
+
+App Store Connect zeigt Version 1.0 (21) als abgelehnt. Apple bittet um Antworten
+zu Richtlinie 1.3 (Analyse, Werbung, Weitergabe und weitere Datenverwendung).
+Build 21 hatte noch keine Zeitbegrenzung. Bei einem neuen Build zusätzlich die lokal
+gespeicherten Zeitwerte und Einstellungen erklären. Vor der erneuten Einreichung
+die Rückfrage im Prüfverlauf beantworten und die ausgewählte Buildnummer prüfen.
+
+Der eigene Zweig ab main ergänzt das 16. Spiel „Käfer verteilen“, die Themenwahl
+und eine Korrektur für F7. Der offene Entwurf #5 ist nicht integriert.
+Beim Zusammenführen besonders die geänderten Spielansichten und Sprachfassungen prüfen.
+Lokal mit Xcode 15.2 testen. Für die Einreichung den vorhandenen Ablauf mit Xcode 26 verwenden.
+
+Die Elternübersicht „Entdeckte Spiele“ leitet die Anzahl je Thema aus den Sternen ab.
+Es gibt keine neuen Datenfelder. Jede Zeile enthält eine gemeinsame Spielidee für zu Hause.
+
+### Vergleich im deutschen App Store am 20.12.2026
+
+- [Thinkrolls 2](https://apps.apple.com/de/app/thinkrolls-2/id968707176) – 6,99 €, 4,5 bei 1.799 Bewertungen. Ein Prinzip zunächst einfach erleben, dann mit größeren Herausforderungen wiederholen.
+- [Petterssons Erfindungen](https://apps.apple.com/de/app/petterssons-erfindungen/id524685220) – 5,99 €, 4,3 bei 151 Bewertungen. Gesprochene Hinweise und Aufgaben mit unterschiedlicher Komplexität.
+- [Fiete Math](https://apps.apple.com/de/app/fiete-math-kinder-mathe-spiel/id1052109508) – Vollversion als In-App-Kauf. Mengen durch Verschieben begreifen.
+
+Die Käferaufgabe nutzt eine eigene Darstellung. Die Summe bleibt erhalten, die
+Teilmenge verändert sich mit jedem Schritt. Die Sprachausgabe benennt die neue
+Anzahl und bei der Lösung beide Teilmengen. Es gibt keinen Zeitdruck und keinen Abzug.
+
+## 20.12.2026 · Illustrationen und erneute Einreichung
+
+Apple hat die Antwort zu Richtlinie 1.3 für Build 21 am 20.12. im Prüfverlauf erhalten.
+Der neue Stand enthält ein eigenes App-Symbol, den Wiesenpfad, 16 Spielkacheln und
+64 Einzelmotive. Die Illustrationen wurden über Higgsfield erzeugt und liegen lokal
+im Asset-Katalog. Keine Netzwerkanbindung der App. Die Reihenfolge der Motive steht
+in Wiesenbild.swift. Beim Austausch des Symbols nicht das alte Symbol neu erzeugen.
+
+67 Tests mit Xcode 15.2 und iOS 17.2 auf dem simulierten iPhone SE bestanden.
+Die automatische Veröffentlichung nach Freigabe ist in App Store Connect aktiviert.
+
+## 20.12.2026 · Richtlinie 2.3.7
+
+Apple hat nach der Antwort zu 1.3 den Preisverweis im Untertitel beanstandet.
+Der deutsche Untertitel wurde in App Store Connect und im Repository durch
+„Zählen, Tiere und Knobeln“ ersetzt. Die Preisstufe bleibt null.
+Build 41 (5310b36) wurde erfolgreich zu TestFlight übertragen. Der erste Lauf wurde
+vor dem Versand der alten Metadaten abgebrochen. Die erneute Einreichung verwendet
+denselben Build und lokal geprüfte Aufnahmen.
+
+### Ergebnis der Einreichung am 20.12.2026
+
+Version 1.0 (41) steht in App Store Connect auf „Warten auf Prüfung“.
+Automatische Veröffentlichung nach der Genehmigung. Keine erneute Übermittlung starten.
+Der GitHub-Lauf für den Build war beim Simulatorstart hängen geblieben. Der gesonderte
+Metadatenlauf wurde nach wiederholten HTTP-500-Antworten von Apple gestoppt.
+Die Einreichung wurde direkt in App Store Connect abgeschlossen, einschließlich
+des fehlenden iPad-Zählbilds. Je acht Aufnahmen für iPhone und iPad sind hinterlegt.
+Der Zweig codex/lernwiese-store-41 ist nur für diese Einreichung und darf nicht in
+den regulären Veröffentlichungsablauf übernommen werden.
+
+Vertrieb in 174 Regionen. Festlandchina ist vorerst ausgenommen, weil Apple für diese
+Region einen Sicherheitsbericht und Angaben zu KI-generierten Inhalten verlangt.
+Prüfverlauf: https://appstoreconnect.apple.com/apps/6829281617/distribution/reviewsubmissions/details/1a6d98a5-f936-406e-b99f-50c1cc527101
+
+## 20.12.2026 · Version 1.1
+
+- Glühwürmchenpfad ab sechs Jahren mit Hase Fini, neun Sprüngen und drei Zahlenfolgen. Eigener Einstieg auf der Wiese, über die Elternschranke abschaltbar. Kein Zeitlimit im Lauf, die tägliche Spielzeit gilt weiter.
+- Hintergrund für dieses Spiel mit Higgsfield erstellt (1,5 Credits laut Kostenvoranschlag), Spielfigur und bewegliche Teile nativ gezeichnet.
+- Sanftere, langsamere deutsche Vorleseansagen mit Satzpausen und ausgesprochenen Rechenzeichen für alle Spiele. Stimme abhängig vom Gerät und der Elternauswahl. VoiceOver bleibt vorrangig.
+- Lokal mit Xcode 15.2 und iPhone SE getestet, 70 Tests bestanden, davon 96 simulierte Spielverläufe in einem Test. Kein Hörtest am echten Gerät.
+- Version 1.0 Build 41 in Prüfung belassen. Erst nach Freigabe den TestFlight-Build der Version 1.1 als Update für den Store auswählen.
+
+Apple hat Version 1.1 Build 61 aus Commit a030b70 über den signierten GitHub-Lauf 50649151025 erhalten. In TestFlight am 20.12. um 17:20 Uhr „Verarbeitung läuft“. Noch keine App-Store-Einreichung von 1.1, da Version 1.0 auf Prüfung wartet.

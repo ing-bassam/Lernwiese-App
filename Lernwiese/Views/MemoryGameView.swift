@@ -113,10 +113,10 @@ struct MemoryGameView: View {
         case .ignored:
             Speaker.shared.say(card.picture.name)
         case .first:
-            Haptics.tap()
+            Task { @MainActor in Haptics.tap() }
             Speaker.shared.say(card.picture.name)
         case .match(let pairID):
-            Haptics.success()
+            Task { @MainActor in Haptics.success() }
             MusicPlayer.shared.playCorrect()
             burst += 1
             Speaker.shared.say("\(card.picture.name). \(Phrases.randomPraise()) \(deck.facts[pairID])")
@@ -127,7 +127,7 @@ struct MemoryGameView: View {
                 }
             }
         case .mismatch:
-            Haptics.gentle()
+            Task { @MainActor in Haptics.gentle() }
             MusicPlayer.shared.playTryAgain()
             Speaker.shared.say("\(card.picture.name). Das passt nicht zusammen.")
             mismatchToken += 1
@@ -173,8 +173,7 @@ struct MemoryCardView: View {
     private var front: some View {
         let shape = RoundedRectangle(cornerRadius: 20, style: .continuous)
         return VStack(spacing: size.width * 0.04) {
-            Text(card.picture.emoji)
-                .font(.system(size: size.width * 0.5))
+            Wiesenbild(motiv: card.picture, seite: min(size.width * 0.72, size.height * 0.64))
             Text(card.picture.name)
                 .font(.rounded(max(13, size.width * 0.14), .heavy))
                 .foregroundColor(Palette.ink)

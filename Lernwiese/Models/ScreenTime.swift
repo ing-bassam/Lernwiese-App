@@ -143,11 +143,18 @@ final class PlayTimeStore: ObservableObject {
         save()
     }
 
-    /// Counts while the app is in the foreground.
+    var elternbereichOffen = false
+
+    func tick(einstellungen: AppSettings) {
+        guard !elternbereichOffen, status(settings: einstellungen) != .over else { return }
+        add(seconds: 1)
+    }
+
+    /// Die Uhr bleibt aktiv, damit nach Mitternacht ein neuer Spieltag beginnt.
     func startCounting() {
         guard timer == nil else { return }
         let timer = Timer(timeInterval: 1, repeats: true) { [weak self] _ in
-            self?.add(seconds: 1)
+            self?.tick(einstellungen: .shared)
         }
         RunLoop.main.add(timer, forMode: .common)
         self.timer = timer

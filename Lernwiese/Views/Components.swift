@@ -6,7 +6,7 @@ enum Palette {
     static let hillBack = Color(red: 0.56, green: 0.81, blue: 0.40)
     static let hillFront = Color(red: 0.40, green: 0.71, blue: 0.31)
     static let sun = Color(red: 1.00, green: 0.82, blue: 0.24)
-    static let ink = Color(red: 0.15, green: 0.19, blue: 0.27)
+    static let ink = Color(red: 0.07, green: 0.24, blue: 0.25)
     static let correct = Color(red: 0.20, green: 0.66, blue: 0.32)
     static let star = Color(red: 1.00, green: 0.75, blue: 0.08)
     static let starEmpty = Color(red: 0.82, green: 0.85, blue: 0.89)
@@ -17,7 +17,7 @@ extension Tint {
         switch self {
         case .green: return Color(red: 0.33, green: 0.70, blue: 0.30)
         case .yellow: return Color(red: 0.97, green: 0.76, blue: 0.16)
-        case .orange: return Color(red: 0.97, green: 0.56, blue: 0.20)
+        case .orange: return Color(red: 0.24, green: 0.49, blue: 0.66)
         case .blue: return Color(red: 0.27, green: 0.56, blue: 0.94)
         case .red: return Color(red: 0.92, green: 0.31, blue: 0.33)
         case .purple: return Color(red: 0.60, green: 0.43, blue: 0.89)
@@ -33,46 +33,21 @@ extension Font {
     }
 }
 
-/// Sky, sun, a cloud and two green hills – drawn with plain shapes.
+/// Im Spiel wird die Wiese für einen ruhigeren Hintergrund aufgehellt.
 struct MeadowBackground: View {
     var showsSun = true
 
     var body: some View {
         GeometryReader { geo in
-            let width = geo.size.width
-            let height = geo.size.height
-            ZStack {
-                LinearGradient(colors: [Palette.skyTop, Palette.skyBottom], startPoint: .top, endPoint: .bottom)
-                if showsSun {
-                    Circle().fill(Palette.sun.opacity(0.3)).frame(width: 190, height: 190).position(x: width - 54, y: 40)
-                    Circle().fill(Palette.sun).frame(width: 120, height: 120).position(x: width - 54, y: 40)
-                }
-                Cloud().frame(width: 140, height: 52).position(x: width * 0.24, y: 74).opacity(0.9)
-                Cloud().frame(width: 100, height: 38).position(x: width * 0.72, y: 140).opacity(0.7)
-                Ellipse().fill(Palette.hillBack)
-                    .frame(width: width * 1.3, height: max(height * 0.3, 170))
-                    .position(x: width * 0.2, y: height + 10)
-                Ellipse().fill(Palette.hillFront)
-                    .frame(width: width * 1.4, height: max(height * 0.26, 150))
-                    .position(x: width * 0.9, y: height + 34)
-            }
+            Image("Wiesenpfad")
+                .resizable()
+                .scaledToFill()
+                .frame(width: geo.size.width, height: geo.size.height, alignment: .bottom)
+                .clipped()
+                .overlay(Color.white.opacity(showsSun ? 0.06 : 0.43))
         }
         .ignoresSafeArea()
         .accessibilityHidden(true)
-    }
-}
-
-struct Cloud: View {
-    var body: some View {
-        GeometryReader { geo in
-            let width = geo.size.width
-            let height = geo.size.height
-            ZStack {
-                Capsule().fill(Color.white).frame(width: width, height: height * 0.6).position(x: width / 2, y: height * 0.7)
-                Circle().fill(Color.white).frame(width: height * 0.85, height: height * 0.85).position(x: width * 0.38, y: height * 0.45)
-                Circle().fill(Color.white).frame(width: height * 0.65, height: height * 0.65).position(x: width * 0.63, y: height * 0.52)
-            }
-        }
     }
 }
 
@@ -196,8 +171,8 @@ struct StarBurst: View {
 }
 
 /// A number of emoji in rows, like on a ten frame. The last `leaving` items are shown fading away (minus).
-struct EmojiCluster: View {
-    let emoji: String
+struct Mengengruppe: View {
+    let motiv: Picture
     let count: Int
     let columns: Int
     let size: CGSize
@@ -212,8 +187,7 @@ struct EmojiCluster: View {
                 HStack(spacing: item * 0.12) {
                     ForEach((row * perRow)..<min(count, (row + 1) * perRow), id: \.self) { index in
                         let isLeaving = index >= count - leaving
-                        Text(emoji)
-                            .font(.system(size: item * 0.8))
+                        Wiesenbild(motiv: motiv, seite: item)
                             .frame(width: item, height: item)
                             .opacity(isLeaving ? 0.25 : 1)
                             .offset(y: isLeaving ? -item * 0.18 : 0)
